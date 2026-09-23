@@ -1,15 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Inter, Roboto_Flex } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+// Body, labels, captions.
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+// Headings (always SemiBold via the type-* utilities / h1–h6 base styles).
+const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-heading" })
+
+export const metadata: Metadata = {
+  title: "OnlineJobsPH Design System",
+  description: "Tokens, components, and usage rules for OnlineJobsPH products.",
+}
 
 export default function RootLayout({
   children,
@@ -17,13 +23,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
-    >
+    <html lang="en" className={cn(inter.variable, robotoFlex.variable)}>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <TooltipProvider>{children}</TooltipProvider>
+        <Toaster />
       </body>
     </html>
   )

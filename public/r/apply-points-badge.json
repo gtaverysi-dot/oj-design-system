@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "apply-points-badge",
+  "title": "Apply Points Badge",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json",
+    "http://localhost:3000/r/badge.json",
+    "http://localhost:3000/r/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/apply-points-badge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CoinsIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\n/**\n * ApplyPointsBadge — how many apply points a worker spent on an application.\n *\n * Workers spend apply points to apply for a job post, so points signal intent:\n * the more they spend, the more they want the role. Hover or keyboard-focus\n * the badge to see that explanation.\n */\nfunction ApplyPointsBadge({\n  points,\n  className,\n}: {\n  points: number\n  className?: string\n}) {\n  const label = `${points} apply point${points === 1 ? \"\" : \"s\"}`\n\n  // Own provider so it works even if the app root has none.\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild>\n          <Badge asChild variant=\"info\" className={cn(\"cursor-help\", className)}>\n            <button\n              type=\"button\"\n              data-slot=\"apply-points-badge\"\n              aria-label={`${label}. What are apply points?`}\n            >\n              <CoinsIcon data-icon=\"inline-start\" />\n              {points} AP\n            </button>\n          </Badge>\n        </TooltipTrigger>\n        <TooltipContent className=\"max-w-64 flex-col items-start gap-1 py-2\">\n          <span className=\"font-semibold\">{label}</span>\n          <span>\n            Workers spend apply points to apply for a job post. The more points\n            they spend, the more they want this role.\n          </span>\n        </TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n\nexport { ApplyPointsBadge }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

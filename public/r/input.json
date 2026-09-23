@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/**\n * Shared text-field surface — used by Input, Textarea, SelectTrigger, and\n * InputGroup so every field looks and behaves the same.\n *\n * States\n *   default   #F7F7F7 fill, 1px black @ 5% border\n *   hover     border darkens to black @ 16%\n *   focus     white fill, brand-blue border, 2px blue halo\n *   invalid   red border (+ red halo on focus) — set aria-invalid on the control\n *   disabled  #EEEEEE fill, no border, muted text, not-allowed cursor\n *   read-only white fill, divider border, no focus halo\n *\n * Fill comes from --field-fill: #F7F7F7 on white surfaces, white on tinted\n * ones. The nearest ancestor with data-surface=\"tinted\" | \"default\" wins\n * (Card sets it automatically), so a white card inside a tinted area keeps\n * gray fields.\n *\n * Height comes from --field-h: 48px by default, 40px inside any ancestor with\n * data-density=\"compact\" (filter sidebars, toolbars, dense forms).\n */\nconst fieldSurface = cn(\n  \"w-full min-w-0 rounded-xl border border-field-border bg-(--field-fill) text-base text-foreground transition-[color,background-color,border-color,box-shadow] outline-none\",\n  \"placeholder:text-field-placeholder\",\n  // Hover is scoped with :not() so it never competes with focus/invalid.\n  \"enabled:hover:not-focus-visible:not-aria-invalid:border-field-border-hover\",\n  \"focus-visible:border-primary focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/10\",\n  \"aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/10\",\n  \"disabled:cursor-not-allowed disabled:border-transparent disabled:bg-field-disabled disabled:text-muted-foreground\",\n  // Attribute selector, not :read-only — :read-only also matches buttons and\n  // disabled inputs.\n  \"[&[readonly]]:border-border [&[readonly]]:bg-background [&[readonly]]:focus-visible:border-border [&[readonly]]:focus-visible:ring-0\"\n)\n\nfunction Input({ className, type, ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        fieldSurface,\n        \"h-(--field-h) px-(--field-px) py-0 file:mr-3 file:inline-flex file:h-full file:border-0 file:bg-transparent file:text-sm file:font-semibold file:text-primary\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Input, fieldSurface }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

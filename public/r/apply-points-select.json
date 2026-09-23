@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "apply-points-select",
+  "title": "Apply Points Select",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/apply-points-select.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CoinsIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\nimport { RadioGroup as RadioGroupPrimitive } from \"radix-ui\"\n\n/**\n * ApplyPointsSelect — jobseeker chooses how many apply points to spend on an\n * application. Employers see the number as a signal of intent (see\n * ApplyPointsBadge), so more points = \"I really want this role\".\n *\n * A radio group of tiles: click or use arrow keys. Tiles above the worker's\n * balance are disabled.\n */\nfunction ApplyPointsSelect({\n  value,\n  onValueChange,\n  balance,\n  max = 5,\n  className,\n}: {\n  value: number\n  onValueChange: (value: number) => void\n  balance: number\n  max?: number\n  className?: string\n}) {\n  const id = React.useId()\n  const options = Array.from({ length: max }, (_, i) => i + 1)\n\n  return (\n    <div data-slot=\"apply-points-select\" className={cn(\"flex flex-col gap-3\", className)}>\n      <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n        <span id={`${id}-label`} className=\"type-label\">\n          Apply points to spend\n        </span>\n        <span className=\"flex items-center gap-1.5 type-caption text-muted-foreground\">\n          <CoinsIcon aria-hidden=\"true\" className=\"size-3.5\" />\n          You have <span className=\"font-semibold text-foreground\">{balance}</span>\n        </span>\n      </div>\n\n      <RadioGroupPrimitive.Root\n        aria-labelledby={`${id}-label`}\n        aria-describedby={`${id}-help`}\n        orientation=\"horizontal\"\n        value={String(value)}\n        onValueChange={(v) => onValueChange(Number(v))}\n        className=\"grid grid-cols-5 gap-2\"\n      >\n        {options.map((n) => (\n          <RadioGroupPrimitive.Item\n            key={n}\n            value={String(n)}\n            disabled={n > balance}\n            aria-label={`${n} apply point${n === 1 ? \"\" : \"s\"}`}\n            className=\"flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl border bg-background text-foreground transition-colors outline-none hover:border-field-border-hover focus-visible:ring-2 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:bg-field-disabled disabled:text-muted-foreground data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:text-primary data-[state=checked]:ring-1 data-[state=checked]:ring-primary\"\n          >\n            <span className=\"text-xl font-semibold\">{n}</span>\n            <span className=\"type-caption\">AP</span>\n          </RadioGroupPrimitive.Item>\n        ))}\n      </RadioGroupPrimitive.Root>\n\n      <p id={`${id}-help`} className=\"type-body-sm text-muted-foreground\">\n        Employers see how many points you spend. More points tell them this is a\n        role you really want. You&rsquo;ll have{\" \"}\n        <span className=\"font-semibold text-foreground\">{Math.max(balance - value, 0)}</span>{\" \"}\n        left after applying.\n      </p>\n    </div>\n  )\n}\n\nexport { ApplyPointsSelect }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

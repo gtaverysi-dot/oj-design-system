@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "title": "Rating",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/rating.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { StarIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\nimport { RadioGroup as RadioGroupPrimitive } from \"radix-ui\"\n\n/**\n * Rating — 1–5 stars. Interactive by default (a radio group: click, or arrow\n * keys when focused), or display-only with `readOnly`.\n *\n * Filled stars are solid amber, empty stars are gray outlines, so the value\n * reads by shape as well as color.\n *\n *   size  default = 24px stars (panels, forms), sm = 20px (filters, lists)\n */\nfunction Rating({\n  value: valueProp,\n  defaultValue = 0,\n  onValueChange,\n  max = 5,\n  readOnly = false,\n  size = \"default\",\n  label = \"Rating\",\n  className,\n}: {\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  max?: number\n  readOnly?: boolean\n  size?: \"default\" | \"sm\"\n  label?: string\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const [hover, setHover] = React.useState<number | null>(null)\n  const value = valueProp ?? internal\n  const shown = readOnly ? value : (hover ?? value)\n  const stars = Array.from({ length: max }, (_, i) => i + 1)\n\n  const star = (n: number) => (\n    <StarIcon\n      aria-hidden=\"true\"\n      data-filled={n <= shown || undefined}\n      className={cn(\n        \"shrink-0 fill-transparent text-gray-500 transition-colors duration-150 data-filled:fill-amber-500 data-filled:text-amber-500\",\n        size === \"sm\" ? \"size-5\" : \"size-6\"\n      )}\n    />\n  )\n\n  if (readOnly) {\n    return (\n      <div\n        role=\"img\"\n        data-slot=\"rating\"\n        aria-label={`${label}: ${value} out of ${max}`}\n        className={cn(\"flex items-center gap-0.5\", className)}\n      >\n        {stars.map((n) => (\n          <React.Fragment key={n}>{star(n)}</React.Fragment>\n        ))}\n      </div>\n    )\n  }\n\n  return (\n    <RadioGroupPrimitive.Root\n      data-slot=\"rating\"\n      aria-label={label}\n      orientation=\"horizontal\"\n      value={value ? String(value) : \"\"}\n      onValueChange={(v) => {\n        const n = Number(v)\n        setInternal(n)\n        onValueChange?.(n)\n      }}\n      onMouseLeave={() => setHover(null)}\n      className={cn(\"flex items-center\", className)}\n    >\n      {stars.map((n) => (\n        <RadioGroupPrimitive.Item\n          key={n}\n          value={String(n)}\n          aria-label={`${n} star${n === 1 ? \"\" : \"s\"}`}\n          onMouseEnter={() => setHover(n)}\n          className=\"cursor-pointer rounded-md p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/20\"\n        >\n          {star(n)}\n        </RadioGroupPrimitive.Item>\n      ))}\n    </RadioGroupPrimitive.Root>\n  )\n}\n\nexport { Rating }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

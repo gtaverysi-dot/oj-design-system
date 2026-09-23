@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-roboto-flex",
+  "title": "Roboto Flex (headings)",
+  "type": "registry:font",
+  "font": {
+    "family": "'Roboto Flex Variable', sans-serif",
+    "provider": "google",
+    "import": "Roboto_Flex",
+    "variable": "--font-heading",
+    "dependency": "@fontsource-variable/roboto-flex"
+  }
+}

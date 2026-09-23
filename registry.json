@@ -1,0 +1,1580 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ojph",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "ojph-theme",
+      "type": "registry:theme",
+      "title": "OJPH Theme",
+      "description": "OnlineJobsPH color, radius, and typography tokens (brand blue #024570, accent green #73B743).",
+      "registryDependencies": [
+        "http://localhost:3000/r/font-inter.json",
+        "http://localhost:3000/r/font-roboto-flex.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-blue-50": "#f5f9fa",
+          "color-blue-100": "#e6f0f5",
+          "color-blue-200": "#c5dce8",
+          "color-blue-300": "#94bdd4",
+          "color-blue-400": "#5b96b8",
+          "color-blue-500": "#2c7099",
+          "color-blue-600": "#0f5a87",
+          "color-blue-700": "#024570",
+          "color-blue-800": "#01375a",
+          "color-blue-900": "#012a45",
+          "color-blue-950": "#001b2e",
+          "color-green-50": "#f7faf5",
+          "color-green-100": "#eaf4e2",
+          "color-green-200": "#d3e9c2",
+          "color-green-300": "#b2d899",
+          "color-green-400": "#92c86e",
+          "color-green-500": "#73b743",
+          "color-green-600": "#5a9a31",
+          "color-green-700": "#447a25",
+          "color-green-800": "#34601d",
+          "color-green-900": "#243f15",
+          "color-gray-50": "#fafafa",
+          "color-gray-100": "#f7f7f7",
+          "color-gray-200": "#eeeeee",
+          "color-gray-300": "#e0e0e0",
+          "color-gray-400": "#c2c2c2",
+          "color-gray-500": "#8f8f8f",
+          "color-gray-600": "#6b6b6b",
+          "color-gray-700": "#4d4d4d",
+          "color-gray-800": "#333333",
+          "color-gray-900": "#1a1a1a",
+          "color-red-50": "#fef3f2",
+          "color-red-100": "#fee4e2",
+          "color-red-200": "#fecdca",
+          "color-red-500": "#f04438",
+          "color-red-600": "#d92d20",
+          "color-red-700": "#b42318",
+          "color-amber-50": "#fffaeb",
+          "color-amber-100": "#fef0c7",
+          "color-amber-200": "#fedf89",
+          "color-amber-500": "#f79009",
+          "color-amber-600": "#dc6803",
+          "color-amber-700": "#b54708",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-active": "var(--primary-active)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-highlight": "var(--highlight)",
+          "color-highlight-foreground": "var(--highlight-foreground)",
+          "color-highlight-hover": "var(--highlight-hover)",
+          "color-highlight-subtle": "var(--highlight-subtle)",
+          "color-highlight-subtle-foreground": "var(--highlight-subtle-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-subtle": "var(--destructive-subtle)",
+          "color-destructive-border": "var(--destructive-border)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-subtle": "var(--success-subtle)",
+          "color-success-border": "var(--success-border)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-subtle": "var(--warning-subtle)",
+          "color-warning-border": "var(--warning-border)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-subtle": "var(--info-subtle)",
+          "color-info-border": "var(--info-border)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-overlay": "var(--overlay)",
+          "color-field": "var(--field)",
+          "color-field-border": "var(--field-border)",
+          "color-field-border-hover": "var(--field-border-hover)",
+          "color-field-disabled": "var(--field-disabled)",
+          "color-field-placeholder": "var(--field-placeholder)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "radius-sm": "0.25rem",
+          "radius-md": "0.375rem",
+          "radius-lg": "0.5rem",
+          "radius-xl": "0.75rem",
+          "radius-2xl": "1rem",
+          "radius-3xl": "1.5rem",
+          "radius-4xl": "2rem"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#ffffff",
+          "foreground": "#1a1a1a",
+          "card": "#ffffff",
+          "card-foreground": "#1a1a1a",
+          "popover": "#ffffff",
+          "popover-foreground": "#1a1a1a",
+          "primary": "#024570",
+          "primary-foreground": "#ffffff",
+          "primary-hover": "#01375a",
+          "primary-active": "#012a45",
+          "secondary": "#f5f9fa",
+          "secondary-foreground": "#024570",
+          "secondary-hover": "#e6f0f5",
+          "highlight": "#5a9a31",
+          "highlight-foreground": "#ffffff",
+          "highlight-hover": "#447a25",
+          "highlight-subtle": "#f7faf5",
+          "highlight-subtle-foreground": "#34601d",
+          "muted": "#f7f7f7",
+          "muted-foreground": "#6b6b6b",
+          "accent": "#e6f0f5",
+          "accent-foreground": "#024570",
+          "destructive": "#d92d20",
+          "destructive-foreground": "#ffffff",
+          "destructive-hover": "#b42318",
+          "destructive-subtle": "#fef3f2",
+          "destructive-border": "#fecdca",
+          "success": "#447a25",
+          "success-foreground": "#ffffff",
+          "success-subtle": "#f7faf5",
+          "success-border": "#d3e9c2",
+          "warning": "#b54708",
+          "warning-foreground": "#ffffff",
+          "warning-subtle": "#fffaeb",
+          "warning-border": "#fedf89",
+          "info": "#0f5a87",
+          "info-foreground": "#ffffff",
+          "info-subtle": "#f5f9fa",
+          "info-border": "#c5dce8",
+          "border": "#eeeeee",
+          "input": "#a3a3a3",
+          "ring": "#024570",
+          "overlay": "rgb(0 0 0 / 0.5)",
+          "field": "#f7f7f7",
+          "field-border": "rgb(0 0 0 / 0.05)",
+          "field-border-hover": "rgb(0 0 0 / 0.16)",
+          "field-disabled": "#eeeeee",
+          "field-placeholder": "#8f8f8f",
+          "field-fill": "var(--field)",
+          "field-h": "3rem",
+          "field-px": "1rem",
+          "chart-1": "#024570",
+          "chart-2": "#73b743",
+          "chart-3": "#5b96b8",
+          "chart-4": "#b2d899",
+          "chart-5": "#8f8f8f",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "#1a1a1a",
+          "sidebar-primary": "#024570",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#f5f9fa",
+          "sidebar-accent-foreground": "#024570",
+          "sidebar-border": "#eeeeee",
+          "sidebar-ring": "#024570"
+        }
+      },
+      "css": {
+        "@utility type-display": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "2.5rem",
+          "line-height": "3rem",
+          "letter-spacing": "-0.02em",
+          "@media (width >= 48rem)": {
+            "font-size": "3.5rem",
+            "line-height": "4rem"
+          }
+        },
+        "@utility type-h1": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "2rem",
+          "line-height": "2.5rem",
+          "letter-spacing": "-0.02em",
+          "@media (width >= 48rem)": {
+            "font-size": "2.5rem",
+            "line-height": "3rem"
+          }
+        },
+        "@utility type-h2": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.75rem",
+          "line-height": "2.25rem",
+          "letter-spacing": "-0.01em",
+          "@media (width >= 48rem)": {
+            "font-size": "2rem",
+            "line-height": "2.5rem"
+          }
+        },
+        "@utility type-h3": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "letter-spacing": "-0.01em"
+        },
+        "@utility type-h4": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.25rem",
+          "line-height": "1.75rem"
+        },
+        "@utility type-h5": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.125rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-h6": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-body-lg": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "1.125rem",
+          "line-height": "1.75rem"
+        },
+        "@utility type-body": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "1rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-body-sm": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "0.875rem",
+          "line-height": "1.25rem"
+        },
+        "@utility type-caption": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "0.75rem",
+          "line-height": "1rem"
+        },
+        "@utility type-label": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "500",
+          "font-size": "0.875rem",
+          "line-height": "1.25rem"
+        },
+        "@layer base": {
+          "h1, h2, h3, h4, h5, h6": {
+            "font-family": "var(--font-heading)",
+            "font-weight": "600"
+          },
+          "[data-surface=\"tinted\"]": {
+            "--field-fill": "var(--background)"
+          },
+          "[data-surface=\"default\"]": {
+            "--field-fill": "var(--field)"
+          },
+          "[data-density=\"compact\"]": {
+            "--field-h": "2.5rem",
+            "--field-px": "0.875rem"
+          },
+          "[data-density=\"default\"]": {
+            "--field-h": "3rem",
+            "--field-px": "1rem"
+          }
+        }
+      }
+    },
+    {
+      "name": "font-inter",
+      "type": "registry:font",
+      "title": "Inter (body)",
+      "font": {
+        "family": "'Inter Variable', sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-roboto-flex",
+      "type": "registry:font",
+      "title": "Roboto Flex (headings)",
+      "font": {
+        "family": "'Roboto Flex Variable', sans-serif",
+        "provider": "google",
+        "import": "Roboto_Flex",
+        "variable": "--font-heading",
+        "dependency": "@fontsource-variable/roboto-flex"
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/label.json",
+        "http://localhost:3000/r/separator.json",
+        "http://localhost:3000/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "dependencies": [
+        "cn",
+        "sonner",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "worker-profile-card",
+      "type": "registry:ui",
+      "title": "Worker Profile Card",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/card.json",
+        "http://localhost:3000/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/worker-profile-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "job-post-card",
+      "type": "registry:ui",
+      "title": "Job Post Card",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/card.json",
+        "http://localhost:3000/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/job-post-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "upgrade-banner",
+      "type": "registry:ui",
+      "title": "Upgrade Banner",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/upgrade-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "dependencies": [
+        "cn",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-row",
+      "type": "registry:ui",
+      "title": "Message Row",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "apply-points-badge",
+      "type": "registry:ui",
+      "title": "Apply Points Badge",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/apply-points-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "detail-list",
+      "type": "registry:ui",
+      "title": "Detail List",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/detail-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "apply-points-select",
+      "type": "registry:ui",
+      "title": "Apply Points Select",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/apply-points-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "job-listing-card",
+      "type": "registry:ui",
+      "title": "Job Listing Card",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/job-listing-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site Header",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/dropdown-menu.json",
+        "http://localhost:3000/r/input-group.json",
+        "http://localhost:3000/r/navigation-menu.json",
+        "http://localhost:3000/r/separator.json",
+        "http://localhost:3000/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/site-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "dependencies": [
+        "cn",
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-composer",
+      "type": "registry:ui",
+      "title": "Message Composer",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/input-group.json",
+        "http://localhost:3000/r/separator.json",
+        "http://localhost:3000/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message-composer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "dependencies": [
+        "cn",
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "dependencies": [
+        "cn",
+        "class-variance-authority",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/ojph-theme.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/separator.json",
+        "http://localhost:3000/r/sheet.json",
+        "http://localhost:3000/r/skeleton.json",
+        "http://localhost:3000/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:theme",
+      "title": "Everything",
+      "description": "The OJPH theme, fonts, and every component.",
+      "registryDependencies": [
+        "http://localhost:3000/r/font-inter.json",
+        "http://localhost:3000/r/font-roboto-flex.json",
+        "http://localhost:3000/r/alert.json",
+        "http://localhost:3000/r/alert-dialog.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/card.json",
+        "http://localhost:3000/r/checkbox.json",
+        "http://localhost:3000/r/dialog.json",
+        "http://localhost:3000/r/dropdown-menu.json",
+        "http://localhost:3000/r/field.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/input-group.json",
+        "http://localhost:3000/r/label.json",
+        "http://localhost:3000/r/popover.json",
+        "http://localhost:3000/r/progress.json",
+        "http://localhost:3000/r/radio-group.json",
+        "http://localhost:3000/r/select.json",
+        "http://localhost:3000/r/separator.json",
+        "http://localhost:3000/r/skeleton.json",
+        "http://localhost:3000/r/sonner.json",
+        "http://localhost:3000/r/spinner.json",
+        "http://localhost:3000/r/switch.json",
+        "http://localhost:3000/r/tabs.json",
+        "http://localhost:3000/r/textarea.json",
+        "http://localhost:3000/r/tooltip.json",
+        "http://localhost:3000/r/worker-profile-card.json",
+        "http://localhost:3000/r/job-post-card.json",
+        "http://localhost:3000/r/upgrade-banner.json",
+        "http://localhost:3000/r/item.json",
+        "http://localhost:3000/r/collapsible.json",
+        "http://localhost:3000/r/navigation-menu.json",
+        "http://localhost:3000/r/empty.json",
+        "http://localhost:3000/r/message-row.json",
+        "http://localhost:3000/r/apply-points-badge.json",
+        "http://localhost:3000/r/detail-list.json",
+        "http://localhost:3000/r/apply-points-select.json",
+        "http://localhost:3000/r/job-listing-card.json",
+        "http://localhost:3000/r/pagination.json",
+        "http://localhost:3000/r/site-header.json",
+        "http://localhost:3000/r/rating.json",
+        "http://localhost:3000/r/message.json",
+        "http://localhost:3000/r/message-scroller.json",
+        "http://localhost:3000/r/message-composer.json",
+        "http://localhost:3000/r/sheet.json",
+        "http://localhost:3000/r/carousel.json",
+        "http://localhost:3000/r/sidebar.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-blue-50": "#f5f9fa",
+          "color-blue-100": "#e6f0f5",
+          "color-blue-200": "#c5dce8",
+          "color-blue-300": "#94bdd4",
+          "color-blue-400": "#5b96b8",
+          "color-blue-500": "#2c7099",
+          "color-blue-600": "#0f5a87",
+          "color-blue-700": "#024570",
+          "color-blue-800": "#01375a",
+          "color-blue-900": "#012a45",
+          "color-blue-950": "#001b2e",
+          "color-green-50": "#f7faf5",
+          "color-green-100": "#eaf4e2",
+          "color-green-200": "#d3e9c2",
+          "color-green-300": "#b2d899",
+          "color-green-400": "#92c86e",
+          "color-green-500": "#73b743",
+          "color-green-600": "#5a9a31",
+          "color-green-700": "#447a25",
+          "color-green-800": "#34601d",
+          "color-green-900": "#243f15",
+          "color-gray-50": "#fafafa",
+          "color-gray-100": "#f7f7f7",
+          "color-gray-200": "#eeeeee",
+          "color-gray-300": "#e0e0e0",
+          "color-gray-400": "#c2c2c2",
+          "color-gray-500": "#8f8f8f",
+          "color-gray-600": "#6b6b6b",
+          "color-gray-700": "#4d4d4d",
+          "color-gray-800": "#333333",
+          "color-gray-900": "#1a1a1a",
+          "color-red-50": "#fef3f2",
+          "color-red-100": "#fee4e2",
+          "color-red-200": "#fecdca",
+          "color-red-500": "#f04438",
+          "color-red-600": "#d92d20",
+          "color-red-700": "#b42318",
+          "color-amber-50": "#fffaeb",
+          "color-amber-100": "#fef0c7",
+          "color-amber-200": "#fedf89",
+          "color-amber-500": "#f79009",
+          "color-amber-600": "#dc6803",
+          "color-amber-700": "#b54708",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-active": "var(--primary-active)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-highlight": "var(--highlight)",
+          "color-highlight-foreground": "var(--highlight-foreground)",
+          "color-highlight-hover": "var(--highlight-hover)",
+          "color-highlight-subtle": "var(--highlight-subtle)",
+          "color-highlight-subtle-foreground": "var(--highlight-subtle-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-subtle": "var(--destructive-subtle)",
+          "color-destructive-border": "var(--destructive-border)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-subtle": "var(--success-subtle)",
+          "color-success-border": "var(--success-border)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-subtle": "var(--warning-subtle)",
+          "color-warning-border": "var(--warning-border)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-subtle": "var(--info-subtle)",
+          "color-info-border": "var(--info-border)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-overlay": "var(--overlay)",
+          "color-field": "var(--field)",
+          "color-field-border": "var(--field-border)",
+          "color-field-border-hover": "var(--field-border-hover)",
+          "color-field-disabled": "var(--field-disabled)",
+          "color-field-placeholder": "var(--field-placeholder)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "radius-sm": "0.25rem",
+          "radius-md": "0.375rem",
+          "radius-lg": "0.5rem",
+          "radius-xl": "0.75rem",
+          "radius-2xl": "1rem",
+          "radius-3xl": "1.5rem",
+          "radius-4xl": "2rem"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#ffffff",
+          "foreground": "#1a1a1a",
+          "card": "#ffffff",
+          "card-foreground": "#1a1a1a",
+          "popover": "#ffffff",
+          "popover-foreground": "#1a1a1a",
+          "primary": "#024570",
+          "primary-foreground": "#ffffff",
+          "primary-hover": "#01375a",
+          "primary-active": "#012a45",
+          "secondary": "#f5f9fa",
+          "secondary-foreground": "#024570",
+          "secondary-hover": "#e6f0f5",
+          "highlight": "#5a9a31",
+          "highlight-foreground": "#ffffff",
+          "highlight-hover": "#447a25",
+          "highlight-subtle": "#f7faf5",
+          "highlight-subtle-foreground": "#34601d",
+          "muted": "#f7f7f7",
+          "muted-foreground": "#6b6b6b",
+          "accent": "#e6f0f5",
+          "accent-foreground": "#024570",
+          "destructive": "#d92d20",
+          "destructive-foreground": "#ffffff",
+          "destructive-hover": "#b42318",
+          "destructive-subtle": "#fef3f2",
+          "destructive-border": "#fecdca",
+          "success": "#447a25",
+          "success-foreground": "#ffffff",
+          "success-subtle": "#f7faf5",
+          "success-border": "#d3e9c2",
+          "warning": "#b54708",
+          "warning-foreground": "#ffffff",
+          "warning-subtle": "#fffaeb",
+          "warning-border": "#fedf89",
+          "info": "#0f5a87",
+          "info-foreground": "#ffffff",
+          "info-subtle": "#f5f9fa",
+          "info-border": "#c5dce8",
+          "border": "#eeeeee",
+          "input": "#a3a3a3",
+          "ring": "#024570",
+          "overlay": "rgb(0 0 0 / 0.5)",
+          "field": "#f7f7f7",
+          "field-border": "rgb(0 0 0 / 0.05)",
+          "field-border-hover": "rgb(0 0 0 / 0.16)",
+          "field-disabled": "#eeeeee",
+          "field-placeholder": "#8f8f8f",
+          "field-fill": "var(--field)",
+          "field-h": "3rem",
+          "field-px": "1rem",
+          "chart-1": "#024570",
+          "chart-2": "#73b743",
+          "chart-3": "#5b96b8",
+          "chart-4": "#b2d899",
+          "chart-5": "#8f8f8f",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "#1a1a1a",
+          "sidebar-primary": "#024570",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#f5f9fa",
+          "sidebar-accent-foreground": "#024570",
+          "sidebar-border": "#eeeeee",
+          "sidebar-ring": "#024570"
+        }
+      },
+      "css": {
+        "@utility type-display": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "2.5rem",
+          "line-height": "3rem",
+          "letter-spacing": "-0.02em",
+          "@media (width >= 48rem)": {
+            "font-size": "3.5rem",
+            "line-height": "4rem"
+          }
+        },
+        "@utility type-h1": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "2rem",
+          "line-height": "2.5rem",
+          "letter-spacing": "-0.02em",
+          "@media (width >= 48rem)": {
+            "font-size": "2.5rem",
+            "line-height": "3rem"
+          }
+        },
+        "@utility type-h2": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.75rem",
+          "line-height": "2.25rem",
+          "letter-spacing": "-0.01em",
+          "@media (width >= 48rem)": {
+            "font-size": "2rem",
+            "line-height": "2.5rem"
+          }
+        },
+        "@utility type-h3": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.5rem",
+          "line-height": "2rem",
+          "letter-spacing": "-0.01em"
+        },
+        "@utility type-h4": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.25rem",
+          "line-height": "1.75rem"
+        },
+        "@utility type-h5": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1.125rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-h6": {
+          "font-family": "var(--font-heading)",
+          "font-weight": "600",
+          "font-size": "1rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-body-lg": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "1.125rem",
+          "line-height": "1.75rem"
+        },
+        "@utility type-body": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "1rem",
+          "line-height": "1.5rem"
+        },
+        "@utility type-body-sm": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "0.875rem",
+          "line-height": "1.25rem"
+        },
+        "@utility type-caption": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "400",
+          "font-size": "0.75rem",
+          "line-height": "1rem"
+        },
+        "@utility type-label": {
+          "font-family": "var(--font-sans)",
+          "font-weight": "500",
+          "font-size": "0.875rem",
+          "line-height": "1.25rem"
+        },
+        "@layer base": {
+          "h1, h2, h3, h4, h5, h6": {
+            "font-family": "var(--font-heading)",
+            "font-weight": "600"
+          },
+          "[data-surface=\"tinted\"]": {
+            "--field-fill": "var(--background)"
+          },
+          "[data-surface=\"default\"]": {
+            "--field-fill": "var(--field)"
+          },
+          "[data-density=\"compact\"]": {
+            "--field-h": "2.5rem",
+            "--field-px": "0.875rem"
+          },
+          "[data-density=\"default\"]": {
+            "--field-h": "3rem",
+            "--field-px": "1rem"
+          }
+        }
+      }
+    }
+  ]
+}

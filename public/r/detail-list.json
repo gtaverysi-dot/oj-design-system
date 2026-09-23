@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "detail-list",
+  "title": "Detail List",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/detail-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/**\n * DetailList — key facts as icon + label + value (job overview, worker facts,\n * employer summary).\n *\n *   layout=\"stack\"  one column (sidebars, panels)\n *   layout=\"grid\"   two columns from sm (wide cards)\n *\n * Labels are small and muted; values carry the weight (Refactoring UI: labels\n * are secondary). Icons sit in a tinted circle so they read as markers, not\n * content.\n */\nfunction DetailList({\n  layout = \"stack\",\n  className,\n  ...props\n}: React.ComponentProps<\"dl\"> & { layout?: \"stack\" | \"grid\" }) {\n  return (\n    <dl\n      data-slot=\"detail-list\"\n      data-layout={layout}\n      className={cn(\n        \"flex flex-col gap-4 data-[layout=grid]:grid data-[layout=grid]:gap-x-6 data-[layout=grid]:sm:grid-cols-2\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction DetailItem({\n  icon: Icon,\n  label,\n  children,\n  className,\n}: {\n  icon?: React.ComponentType<{ className?: string }>\n  label: React.ReactNode\n  children: React.ReactNode\n  className?: string\n}) {\n  return (\n    <div data-slot=\"detail-item\" className={cn(\"flex gap-3\", className)}>\n      {Icon && (\n        <span className=\"flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary\">\n          <Icon className=\"size-4\" />\n        </span>\n      )}\n      <div className=\"flex min-w-0 flex-col\">\n        <dt className=\"type-caption text-muted-foreground\">{label}</dt>\n        <dd className=\"type-body-sm font-medium text-foreground\">{children}</dd>\n      </div>\n    </div>\n  )\n}\n\nexport { DetailList, DetailItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,430 @@
+"use client"
+
+import * as React from "react"
+import {
+  BanknoteIcon,
+  ChevronDownIcon,
+  CircleHelpIcon,
+  HeartIcon,
+  LogOutIcon,
+  MenuIcon,
+  NewspaperIcon,
+  PinIcon,
+  PlusIcon,
+  ReceiptIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  SendIcon,
+  SettingsIcon,
+  TimerIcon,
+  UserCheckIcon,
+  UserIcon,
+} from "lucide-react"
+import { cn } from "cn"
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+import { Separator } from "@/components/ui/separator"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+
+/**
+ * SiteHeader — the OnlineJobs.ph top bar in its three states.
+ *
+ *   audience="public"     logged out: nav + Post a job / Find jobs + Log in / Sign up
+ *   audience="employer"   resume search, nav with Messages count, Post a job, Account
+ *     plan="pro"          (default) full nav, including Pricing
+ *     plan="premium"      same, minus Pricing — they’re already on the top plan
+ *   audience="jobseeker"  job search, Job board, Create invoice, Account
+ *
+ * Responds to its own width (container queries): nav links from 64rem; the
+ * search appears when there’s room (jobseeker 48rem, employer 72rem); below
+ * that everything moves into a menu sheet.
+ * `href` overrides every link (useful for demos); omit it for real routes.
+ */
+type Audience = "public" | "employer" | "jobseeker"
+
+type MenuLink = { label: string; href: string; icon: React.ComponentType }
+
+type NavLink = {
+  label: string
+  href: string
+  children?: { label: string; href: string; description: string }[]
+}
+
+const howItWorks: NavLink = {
+  label: "How it works",
+  href: "/how-it-works",
+  children: [
+    { label: "For employers", href: "/how-it-works/employers", description: "Post a job, review applicants, hire directly." },
+    { label: "For jobseekers", href: "/how-it-works/jobseekers", description: "Build a profile and apply to remote jobs." },
+    { label: "Staying safe", href: "/safety", description: "How we protect both sides from scams." },
+  ],
+}
+
+const config: Record<
+  Audience,
+  // searchAt: container width at which the search field appears (full class
+  // string so Tailwind can see it). Fewer links = room for search sooner.
+  // account: groups of menu links, separated in the Account dropdown.
+  { links: NavLink[]; search?: string; searchAt?: string; account?: MenuLink[][] }
+> = {
+  public: {
+    links: [howItWorks, { label: "Pricing", href: "/pricing" }, { label: "Real results", href: "/real-results" }],
+  },
+  employer: {
+    search: "Search for resumes",
+    searchAt: "@6xl/topnav:block",
+    links: [
+      { label: "Pricing", href: "/pricing" },
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Messages", href: "/messages" },
+      { label: "Education", href: "/education" },
+      { label: "Timeproof", href: "/timeproof" },
+    ],
+    account: [
+      [{ label: "Need help hiring?", href: "/help/hiring", icon: CircleHelpIcon }],
+      [
+        { label: "Job posts", href: "/job-posts", icon: NewspaperIcon },
+        { label: "Pinned workers", href: "/pinned", icon: PinIcon },
+        { label: "My hired workers", href: "/hired", icon: UserCheckIcon },
+        { label: "Timeproof", href: "/timeproof", icon: TimerIcon },
+        { label: "Easypay", href: "/easypay", icon: BanknoteIcon },
+      ],
+      [
+        { label: "Billing", href: "/billing", icon: ReceiptIcon },
+        { label: "Update plan / features", href: "/plans", icon: RefreshCwIcon },
+        { label: "Referral program", href: "/referrals", icon: HeartIcon },
+        { label: "Account settings", href: "/settings", icon: SettingsIcon },
+      ],
+    ],
+  },
+  jobseeker: {
+    search: "Search for a job title or company",
+    searchAt: "@3xl/topnav:block",
+    links: [{ label: "How it works", href: "/how-it-works" }],
+    account: [
+      [
+        { label: "My profile", href: "/profile", icon: UserIcon },
+        { label: "Applications", href: "/applications", icon: SendIcon },
+        { label: "Invoices", href: "/invoices", icon: ReceiptIcon },
+      ],
+      [{ label: "Account settings", href: "/settings", icon: SettingsIcon }],
+    ],
+  },
+}
+
+/** Text wordmark stand-in — swap for the official logo asset. */
+function OjWordmark() {
+  return (
+    <span className="flex items-center gap-1.5 font-heading text-xl font-semibold text-primary">
+      OnlineJobs
+      <span aria-hidden="true" className="h-5 w-px bg-primary" />
+      <span className="font-normal">ph</span>
+    </span>
+  )
+}
+
+/** Compact monogram stand-in for logged-in headers. */
+function OjMark() {
+  return (
+    <span className="flex size-10 items-center justify-center rounded-full bg-primary font-heading text-sm font-semibold text-primary-foreground">
+      OJ
+    </span>
+  )
+}
+
+function Search({ id, placeholder }: { id: string; placeholder: string }) {
+  return (
+    <InputGroup data-density="compact">
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupInput id={id} aria-label={placeholder} placeholder={placeholder} />
+    </InputGroup>
+  )
+}
+
+function LinkLabel({ label, count }: { label: string; count?: number }) {
+  return (
+    <>
+      {label}
+      {label === "Messages" && count ? (
+        <Badge variant="count">
+          {count}
+          <span className="sr-only"> unread</span>
+        </Badge>
+      ) : null}
+    </>
+  )
+}
+
+function Actions({
+  audience,
+  link,
+  stacked = false,
+}: {
+  audience: Audience
+  link: (href: string) => string
+  stacked?: boolean
+}) {
+  const w = stacked ? "w-full" : undefined
+  if (audience === "public") {
+    return (
+      <>
+        <Button size="sm" variant="secondary" className={w} asChild>
+          <a href={link("/post-a-job")}>Post a job</a>
+        </Button>
+        <Button size="sm" variant="highlight-subtle" className={w} asChild>
+          <a href={link("/jobs")}>Find jobs</a>
+        </Button>
+        {!stacked && <Separator orientation="vertical" className="h-6" />}
+        <Button size="sm" variant="ghost" className={w} asChild>
+          <a href={link("/login")}>Log in</a>
+        </Button>
+        <Button size="sm" variant="ghost" className={w} asChild>
+          <a href={link("/signup")}>Sign up</a>
+        </Button>
+      </>
+    )
+  }
+  if (audience === "employer") {
+    return (
+      <Button size="sm" className={w} asChild>
+        <a href={link("/post-a-job")}>
+          <PlusIcon data-icon="inline-start" />
+          Post a job
+        </a>
+      </Button>
+    )
+  }
+  return (
+    <>
+      <Button size="sm" variant="highlight" className={w} asChild>
+        <a href={link("/jobs")}>Job board</a>
+      </Button>
+      <Button size="sm" variant="outline" className={w} asChild>
+        <a href={link("/invoices/new")}>
+          <PlusIcon data-icon="inline-start" />
+          Create invoice
+        </a>
+      </Button>
+    </>
+  )
+}
+
+function SiteHeader({
+  audience,
+  plan = "pro",
+  active,
+  messagesCount = 0,
+  userName = "John Doe",
+  showSearch = true,
+  href,
+  className,
+}: {
+  audience: Audience
+  /** Employer plan. Premium hides the Pricing link. */
+  plan?: "pro" | "premium"
+  active?: string
+  messagesCount?: number
+  userName?: string
+  /** Hide the header search on pages that have their own (e.g. job search). */
+  showSearch?: boolean
+  href?: string
+  className?: string
+}) {
+  const { searchAt, account } = config[audience]
+  const search = showSearch ? config[audience].search : undefined
+  const links =
+    audience === "employer" && plan === "premium"
+      ? config.employer.links.filter((l) => l.label !== "Pricing")
+      : config[audience].links
+  const link = (to: string) => href ?? to
+  const loggedIn = audience !== "public"
+  const initials = userName
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+
+  return (
+    <div data-slot="site-header" data-audience={audience} data-plan={audience === "employer" ? plan : undefined} className={cn("@container/topnav", className)}>
+      <header className="flex h-16 items-center gap-3 border-b bg-background px-4 @3xl/topnav:gap-6 @3xl/topnav:px-6">
+        {/* Menu sheet for narrow widths */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="Open menu" className="@5xl/topnav:hidden">
+              <MenuIcon />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-80">
+            <SheetHeader>
+              <SheetTitle>
+                <OjWordmark />
+              </SheetTitle>
+            </SheetHeader>
+            <div className="flex flex-col gap-4 px-4">
+              {search && <Search id={`${audience}-search-mobile`} placeholder={search} />}
+              <nav aria-label="Main" className="flex flex-col gap-1">
+                {links.flatMap((l): { label: string; href: string }[] => l.children ?? [l]).map((l) => (
+                  <a
+                    key={l.label}
+                    href={link(l.href)}
+                    aria-current={active === l.label ? "page" : undefined}
+                    className="flex h-10 items-center gap-2 rounded-lg px-3 type-body-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+                  >
+                    <LinkLabel label={l.label} count={messagesCount} />
+                  </a>
+                ))}
+              </nav>
+              <Separator />
+              <div className="flex flex-col gap-2">
+                <Actions audience={audience} link={link} stacked />
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        <a href={link("/")} aria-label="OnlineJobs.ph home" className="shrink-0">
+          {loggedIn ? <OjMark /> : <OjWordmark />}
+        </a>
+
+        {search && (
+          <div className={cn("hidden w-full max-w-xs", searchAt)}>
+            <Search id={`${audience}-search`} placeholder={search} />
+          </div>
+        )}
+
+        <div className="ml-auto flex items-center gap-3">
+          <NavigationMenu viewport={false} className="hidden @5xl/topnav:flex">
+            <NavigationMenuList className="gap-1">
+              {links.map((l) => (
+                <NavigationMenuItem key={l.label}>
+                  {l.children ? (
+                    <>
+                      <NavigationMenuTrigger className={navigationMenuTriggerStyle()}>
+                        {l.label}
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="flex w-72 flex-col gap-1">
+                          {l.children.map((c) => (
+                            <li key={c.label}>
+                              <NavigationMenuLink asChild>
+                                <a href={link(c.href)} className="flex-col items-start gap-0.5 px-3 py-2">
+                                  <span className="type-label">{c.label}</span>
+                                  <span className="type-caption text-muted-foreground">{c.description}</span>
+                                </a>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </NavigationMenuContent>
+                    </>
+                  ) : (
+                    <NavigationMenuLink asChild active={active === l.label} className={navigationMenuTriggerStyle()}>
+                      <a href={link(l.href)} aria-current={active === l.label ? "page" : undefined}>
+                        <LinkLabel label={l.label} count={messagesCount} />
+                      </a>
+                    </NavigationMenuLink>
+                  )}
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+
+          <div className="hidden items-center gap-3 @xl/topnav:flex">
+            <Actions audience={audience} link={link} />
+          </div>
+
+          {loggedIn && account && (
+            <>
+              <Separator orientation="vertical" className="hidden h-6 @xl/topnav:block" />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="gap-2 px-2">
+                    <Avatar className="size-8">
+                      <AvatarFallback className="bg-blue-100 type-caption font-semibold text-primary">
+                        {initials}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="hidden @3xl/topnav:inline">Account</span>
+                    <ChevronDownIcon />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-60">
+                  <DropdownMenuLabel className="flex items-center gap-2 px-3 py-2">
+                    <span className="type-h6 text-foreground">
+                      {audience === "employer" ? "Employer" : "Jobseeker"}
+                    </span>
+                    {audience === "employer" && (
+                      <Badge variant={plan === "premium" ? "highlight" : "default"}>
+                        {plan === "premium" ? "Premium" : "Pro"}
+                      </Badge>
+                    )}
+                    <span className="sr-only">, signed in as {userName}</span>
+                  </DropdownMenuLabel>
+                  {account.map((group, i) => (
+                    <React.Fragment key={i}>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuGroup>
+                        {group.map((item) => (
+                          <DropdownMenuItem key={item.label} asChild>
+                            <a href={link(item.href)}>
+                              <item.icon />
+                              {item.label}
+                            </a>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuGroup>
+                    </React.Fragment>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem asChild>
+                      <a href={link("/logout")}>
+                        <LogOutIcon />
+                        Log out
+                      </a>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          )}
+        </div>
+      </header>
+    </div>
+  )
+}
+
+export { SiteHeader, OjWordmark, OjMark, type Audience }

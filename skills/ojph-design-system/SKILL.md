@@ -1,0 +1,243 @@
+---
+name: ojph-design-system
+description: OnlineJobsPH (OJPH) design system rules for building UI with shadcn/ui + Tailwind CSS v4. Use whenever creating, editing, or reviewing any OnlineJobsPH screen, component, form, modal, card, or page — including picking colors, fonts, button sizes, text-field states, or spacing. Also use when installing OJPH components from the @ojph registry.
+---
+
+# OnlineJobsPH Design System
+
+Build every OJPH interface from the `@ojph` shadcn registry components and the
+semantic tokens below. Never hard-code hex values, font families, or radii.
+
+## Setup (once per app)
+
+```jsonc
+// components.json
+"registries": { "@ojph": "https://<docs-deployment>/r/{name}.json" }
+```
+
+```bash
+npx shadcn@latest add @ojph/all        # theme + fonts + every component
+npx shadcn@latest add @ojph/button     # or one at a time
+```
+
+Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
+`<TooltipProvider>` once in the root layout.
+
+## Color tokens (use as Tailwind utilities)
+
+| Need | Class | Value |
+|---|---|---|
+| Primary CTA / links / active | `bg-primary` `text-primary` | #024570 |
+| Primary hover / pressed | `bg-primary-hover` / `bg-primary-active` | #01375A / #012A45 |
+| Soft button, tinted section bg | `bg-secondary` + `text-secondary-foreground` | #F5F9FA + #024570 |
+| Brand accent (promo, upgrade, featured) | `bg-highlight` + `text-highlight-foreground` | #5A9A31 + #FFFFFF |
+| Accent-tinted background | `bg-highlight-subtle` | #F7FAF5 |
+| Body & heading text | `text-foreground` | #1A1A1A |
+| Descriptions, captions, helper text | `text-muted-foreground` | #6B6B6B |
+| Dividers, card borders | `border-border` / `<Separator />` | #EEEEEE |
+| Text-field fill / border | `bg-field` / `border-field-border` | #F7F7F7 / black 5% |
+| Modal backdrop | `bg-overlay` | black 50% |
+| Success | `text-success` `bg-success-subtle` `border-success-border` | #447A25 / #F7FAF5 / #D3E9C2 |
+| Warning | `text-warning` `bg-warning-subtle` `border-warning-border` | #B54708 / #FFFAEB / #FEDF89 |
+| Error / destructive | `text-destructive` `bg-destructive-subtle` `border-destructive-border` | #D92D20 / #FEF3F2 / #FECDCA |
+| Info | `text-info` `bg-info-subtle` `border-info-border` | #0F5A87 / #F5F9FA / #C5DCE8 |
+
+Gotchas:
+- **`bg-highlight` + `text-highlight-foreground` is white-on-green at 3.4:1** — passes AA Large (3:1) but not full WCAG AA (4.5:1). Use it for short, bold labels (badges, CTAs), not for anything accessibility-critical or paragraph-length.
+- shadcn's `accent` token is the **menu hover surface** (#E6F0F5), not the brand green. The green is `highlight`.
+- Tailwind's `blue-*`, `green-*`, `gray-*`, `red-*`, `amber-*` scales are replaced with brand values (e.g. `blue-700` = #024570). Prefer semantic tokens; primitives are for illustration only.
+
+## Typography
+
+Headings: **Roboto Flex SemiBold** (`font-heading`). Everything else: **Inter** (`font-sans`, the default).
+Use the composite `type-*` utilities — they set family, weight, size, line-height, tracking:
+
+| Class | Spec | Use |
+|---|---|---|
+| `type-display` | 56/64 (40/48 mobile) | Hero headline |
+| `type-h1` | 40/48 (32/40 mobile) | Page title |
+| `type-h2` | 32/40 (28/36 mobile) | Section title |
+| `type-h3` | 24/32 | Sub-section |
+| `type-h4` | 20/28 | Card & modal titles |
+| `type-h5` / `type-h6` | 18/24 · 16/24 | Small group titles |
+| `type-body-lg` | 18/28 | Lead paragraphs |
+| `type-body` | 16/24 | Default body, field values |
+| `type-body-sm` | 14/20 | Card descriptions, helper text |
+| `type-label` | 14/20 medium | Form labels |
+| `type-caption` | 12/16 | Metadata, timestamps |
+
+Pair with a color: `className="type-body-sm text-muted-foreground"`.
+
+## Radius & spacing
+
+- `rounded-xl` = **12px** → buttons (lg/md/sm), cards, text fields, modals, menus.
+- `rounded-lg` = 8px → xs buttons, menu items. `rounded-full` → badges, avatars.
+- Card & modal padding 24px (`p-6`), small card 16px. Stack with `flex flex-col gap-*` — never `space-y-*`.
+
+## Button
+
+`import { Button } from "@/components/ui/button"`
+
+| size | height | when |
+|---|---|---|
+| `lg` | 56px | Standalone CTA in a page section with **no container** |
+| `md` (default) | 48px | CTA **inside** a card, modal, form, or any container |
+| `sm` | 40px | Secondary / toolbar / table actions |
+| `xs` | 32px | Dense UI only |
+| `icon-lg` `icon` `icon-sm` `icon-xs` | 56/48/40/32 square | Icon-only (always add `aria-label`) |
+
+Variants: `default` (blue, **one per view**), `secondary` (#F5F9FA), `outline`
+(blue border — cancel/alternative), `ghost`, `highlight` (green — promo/upgrade),
+`highlight-subtle` (soft green — jobseeker-side secondary, e.g. "Find jobs"),
+`destructive` (confirming a delete), `link`.
+
+```tsx
+<Button size="lg">Post a job</Button>              // hero / section
+<Button>Apply now</Button>                          // inside a card
+<Button><PlusIcon data-icon="inline-start" />Add</Button>
+<Button disabled><Spinner data-icon="inline-start" />Saving…</Button> // loading
+```
+
+No `isLoading` prop. No sizing classes on icons inside buttons.
+
+Press feedback is built in: buttons scale to 0.98 on `:active` (press: 200ms `ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`; release: 350ms `ease-in-out` = `cubic-bezier(0.77, 0, 0.175, 1)`); hover/color changes stay fast at 150ms `ease`, disabled for `link` and under `prefers-reduced-motion`. Don't add extra press animations.
+
+## Text fields
+
+48px tall, `bg-field` #F7F7F7, 1px black/5% border, 12px radius. States are
+built in — drive them with attributes, not classes:
+
+| State | How |
+|---|---|
+| Hover | automatic (border → black/16%) |
+| Focused | automatic (white fill, #024570 border, 2px blue/10% ring) |
+| Error | `aria-invalid` on the control + `data-invalid` on `Field` + `<FieldError>` |
+| Disabled | `disabled` on the control + `data-disabled` on `Field` (#EEEEEE fill) |
+| Read-only | `readOnly` (white fill, divider border) |
+| Required | `<FieldLabel required>` **and** `required` on the control |
+| Optional | `<FieldLabel optional>` → “(Optional)” |
+| Helper icon by label | `<FieldLabel info="Tooltip text">` |
+| Helper icon in field | `<InputGroupAddon align="inline-end"><FieldInfo>…</FieldInfo></InputGroupAddon>` |
+| Helper text | `<FieldDescription>` |
+
+```tsx
+<FieldGroup>
+  <Field data-invalid>
+    <FieldLabel htmlFor="email" required info="We never share your email.">Email</FieldLabel>
+    <InputGroup>
+      <InputGroupAddon><MailIcon /></InputGroupAddon>
+      <InputGroupInput id="email" type="email" aria-invalid required />
+    </InputGroup>
+    <FieldError>Enter a valid email address.</FieldError>
+  </Field>
+</FieldGroup>
+```
+
+- Forms: `FieldGroup` + `Field`. Checkbox/radio groups: `FieldSet` + `FieldLegend`.
+- Icons/buttons/prefixes inside a field → `InputGroup` + `InputGroupAddon` + `InputGroupInput` (never raw `Input` inside `InputGroup`).
+- `Select` (`SelectTrigger`) and `Textarea` share the exact same field surface.
+- **Compact density (40px).** Put `data-density="compact"` on a filter sidebar, toolbar, or dense form and every Input/Select/Textarea/InputGroup inside becomes 40px (default is 48px). Use `size="sm"` (40px) buttons in the same area. Don't set field heights with `h-*` classes.
+- **On tinted/colored backgrounds, fields turn white.** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
+
+## Card
+
+```tsx
+<Card>                    {/* white, #EEEEEE border, 12px radius, 24px padding */}
+  <CardHeader>
+    <CardTitle>Senior Virtual Assistant</CardTitle>   {/* type-h4 */}
+    <CardDescription>Posted 2 days ago</CardDescription>
+    <CardAction><Badge variant="success">Active</Badge></CardAction>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter><Button>View applicants</Button></CardFooter>  {/* md buttons */}
+</Card>
+```
+
+`variant="secondary"` → #F5F9FA tinted card, no border. `size="sm"` → 16px padding.
+
+## Worker profile card
+
+For worker search results. `import { WorkerProfileCard } from "@/components/ui/worker-profile-card"`
+
+```tsx
+<WorkerProfileCard
+  name={worker.name} nameHidden={!isPaid} title={worker.title}
+  avatarSrc={worker.photoUrl} idProofScore={worker.idProof}
+  lookingFor="Full-time work (8 hours/day) at $6.25/hour ($1100/month)"
+  education="Bachelors Degree" lastActive="Yesterday"
+  description={worker.bio} skills={[{ name: "Graphic Design", experience: "< 6 months" }]}
+  profileHref={`/workers/${worker.id}`} pinned={pinned} onPinnedChange={setPinned}
+/>
+```
+
+- Stack results with `flex flex-col gap-4`.
+- `nameHidden` only blurs visually — for free accounts, send a placeholder name from the server, not the real one.
+
+## Job post card
+
+Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/components/ui/job-post-card"`
+
+```tsx
+<JobPostCard title="…" status="active" onStatusChange={setStatus}
+  applicants={25} hits={418} postedOn="May 13, 2021" newApplications={3}
+  applicationsHref="/jobs/123/applications"
+  menu={<><DropdownMenuItem>Edit post</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem></>} />
+```
+
+- `status`: `active` (green) / `paused` (amber) / `closed` (gray). Pass `onStatusChange` to make the badge a dropdown.
+- Several posts → `Carousel` (`opts={{ align: "start", slidesToScroll: "auto" }}`) or a grid. Delete lives in the ••• menu, confirmed with AlertDialog.
+
+## App shell: Sidebar, list items, upgrade banner
+
+- **Sidebar** (shadcn `Sidebar`): 40px rows, `isActive` for the current page, `SidebarMenuBadge` renders a red count pill, secondary links after `SidebarSeparator` or in a `Collapsible`, account switcher in `SidebarFooter`.
+- **List rows** (shadcn `Item`): inbox, notifications, settings. `<Item asChild><a …>` for clickable rows; `ItemMedia` (Avatar) + `ItemContent` (`ItemTitle`, `ItemDescription`); `ItemSeparator` between rows.
+- **UpgradeBanner** (`@/components/ui/upgrade-banner`): one per page max, CTA is `<Button variant="highlight">`. It's a tinted surface — secondary text is light blue, never white-at-opacity.
+- **Count badge**: `<Badge variant="count">3</Badge>` — solid red pill for unread counts (add `<span className="sr-only"> new</span>`).
+- **Alert with action**: `<AlertAction><Button variant="outline" size="xs">View plans</Button></AlertAction>` — sits in its own column from `sm`, drops under the text on mobile.
+
+## Inbox: top navigation, message rows, empty states
+
+- **Top navigation** — `<SiteHeader audience="public" | "employer" | "jobseeker" />` (`@/components/ui/site-header`). Logged out: soft `secondary` "Post a job" + `highlight-subtle` "Find jobs", ghost Log in / Sign up. Employer: resume search, Messages count, solid "Post a job"; `plan="pro"` (default) shows Pricing, `plan="premium"` hides it. The Account menu is built in: "Employer" + plan badge (Pro blue, Premium green), then grouped line-icon links (help · hiring tools · billing & account) and Log out — edit the `account` groups in `site-header.tsx`, don't build a separate menu. Jobseeker: job search, solid green `highlight` "Job board", outline "Create invoice". Pass `active` for the current link. Never build a one-off header.
+- **MessageRow** (`@/components/ui/message-row`): one conversation. `unread` (tint + semibold + dot), `pinned`/`onPinnedChange`, `selected`/`onSelectedChange`, `badges` for application count and labels. Wrap rows in `role="list"`.
+- **Apply points** (`@/components/ui/apply-points-badge`): `<ApplyPointsBadge points={n} />` next to an applicant's name. Apply points are what workers spend to apply for a job post — more points = higher intent. The badge shows "n AP" and explains the term in a tooltip on hover/focus; don't use "AP" anywhere without it.
+- **Conversation thread**: shadcn `MessageScrollerProvider` > `MessageScroller` > `MessageScrollerViewport` > `MessageScrollerContent` > `MessageScrollerItem` (`scrollAnchor` on your own messages) > `Message` (`MessageAvatar className="self-start"`, `MessageContent`, `MessageHeader`). Email-style: no bubbles, body in `max-w-prose whitespace-pre-line`. Add `<MessageScrollerButton />` for jump-to-latest.
+- **MessageComposer** (`@/components/ui/message-composer`): `<MessageComposer onSend={(text) => …} placeholder="Reply to Jaimie…" />`. Toolbar inserts Markdown at the cursor; Undo/Redo use the native stack; Ctrl/⌘+Enter sends; Send is disabled while empty.
+- **Rating** (`@/components/ui/rating`): `<Rating value={v} onValueChange={setV} label="Your rating" />`; `size="sm"` in filters; `readOnly` to display. Always pass a `label`.
+- **Select all**: `<Checkbox checked={all ? true : some ? "indeterminate" : false} />`; when anything is selected, swap the title for "N selected" + ghost `size="xs"` bulk actions (Archive, Mark as read, Label).
+- **Empty state** (shadcn `Empty`): `EmptyMedia variant="icon"` + `EmptyTitle` + one-sentence `EmptyDescription` + optional action. Use for empty folders, lists, search.
+
+## Jobseeker: job search & job post
+
+- **JobListingCard** (`@/components/ui/job-listing-card`): one job in results. `title`, `href`, `employer`, `employerVerified`, `type`, `salary`, `hours`, `posted`, `excerpt`, `skills` (max 4 shown), `isNew` / `applied`, `saved` + `onSavedChange`, optional `onOpen` for client routing. Stack with `flex flex-col gap-4`.
+- **ApplyPointsSelect** (`@/components/ui/apply-points-select`): `<ApplyPointsSelect value={n} onValueChange={setN} balance={12} />` inside the Apply dialog. Tiles above the balance are disabled; it previews the remaining balance. Pair with a required cover letter `Textarea` (min length + `FieldError`).
+- **DetailList** (`@/components/ui/detail-list`): `<DetailList><DetailItem icon={ClockIcon} label="Hours">8 hrs/day</DetailItem></DetailList>` for any icon + label + value facts; `layout="grid"` for two columns.
+- **Pagination** (shadcn): 40px page buttons, current page outlined. Real `href`s; for client-side paging `preventDefault` and set state.
+- Search pages: filters in a compact (`data-density="compact"`) sidebar card, a `Sheet` below 56rem; removable filter chips + "Clear all"; `Empty` with a "Clear all filters" action when nothing matches. Pass `showSearch={false}` to `SiteHeader` on pages with their own search.
+- Job post: one solid "Apply now"; Save is an outline toggle; always show the "Never pay to get a job" warning `Alert` in the sidebar.
+
+## Modals
+
+Overlay is black 50% (built in). 12px radius, 24px padding, md (48px) buttons.
+
+- **Confirmation** → `AlertDialog`. Destructive confirm: `<AlertDialogAction variant="destructive">Delete</AlertDialogAction>` + `<AlertDialogCancel>`; optional `<AlertDialogMedia className="bg-destructive-subtle text-destructive">` icon. `size="sm"` for short, centered confirmations.
+- **Forms / content** → `Dialog` with `DialogHeader/Title/Description`, body, `DialogFooter`.
+- Every modal needs a Title. Button labels name the action (“Delete”, “Log out”), never “OK”/“Yes”.
+
+## Feedback
+
+- `Alert` variants: `info` `success` `warning` `destructive` — always an icon first child.
+- `Badge` variants: `default` `secondary` `highlight` `success` `warning` `destructive` `info` `outline` `neutral`.
+- Toasts: `toast.success/error/warning/info()` from `sonner` for confirmations of a just-taken action.
+- `Skeleton` for loading placeholders, `Spinner` for inline loading, `Progress` for completion.
+
+## Do / Don't
+
+- ✅ Semantic tokens only (`bg-primary`, `text-muted-foreground`). ❌ `bg-[#024570]`, `text-gray-500`.
+- ✅ One blue primary button per view. ❌ Two blue CTAs side by side — make one `secondary`/`outline`.
+- ✅ `size="lg"` only for section-level CTAs. ❌ `lg` inside cards/modals.
+- ✅ Add a variant to the component for new styles. ❌ Override component colors via `className`.
+- ✅ `Separator` / `border-border` for dividers. ❌ `<hr>` or custom border colors.
+- ✅ `gap-*` for spacing. ❌ `space-x-*` / `space-y-*`.
+
+Living reference with every state rendered: the docs site (this repo, `npm run dev`).
