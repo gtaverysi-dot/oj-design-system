@@ -26,12 +26,12 @@ import {
 /**
  * JobPostCard — one of the employer's job posts (dashboard, job posts list).
  *
- *   status            active | paused | closed. With onStatusChange the badge
+ *   status            active | paused | archived. With onStatusChange the badge
  *                     becomes a dropdown to switch status.
  *   newApplications   unread applications — shown as a red count on the CTA
  *   menu              DropdownMenuItem elements for the ••• menu (edit, delete…)
  */
-type JobPostStatus = "active" | "paused" | "closed"
+type JobPostStatus = "active" | "paused" | "archived"
 
 const statusMeta: Record<
   JobPostStatus,
@@ -39,7 +39,7 @@ const statusMeta: Record<
 > = {
   active: { label: "Active", variant: "success" },
   paused: { label: "Paused", variant: "warning" },
-  closed: { label: "Closed", variant: "neutral" },
+  archived: { label: "Archived", variant: "neutral" },
 }
 
 type JobPostCardProps = Omit<React.ComponentProps<"div">, "title"> & {

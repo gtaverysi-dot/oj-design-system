@@ -139,19 +139,27 @@ export function ColorsSection() {
                 </span>
                 <Badge variant={s.key}>{s.name}</Badge>
               </div>
-              <div className="flex gap-2">
-                {[s.solid, s.subtle, s.border].map((hex) => (
-                  <span
-                    key={hex}
-                    className="size-8 rounded-lg border border-black/5"
-                    style={{ backgroundColor: hex }}
-                    title={hex}
-                  />
+              <dl className="flex flex-col gap-2">
+                {[
+                  { role: "Text & icon", cls: `text-${s.key}`, hex: s.solid },
+                  { role: "Background", cls: `bg-${s.key}-subtle`, hex: s.subtle },
+                  { role: "Border", cls: `border-${s.key}-border`, hex: s.border },
+                ].map((c) => (
+                  <div key={c.role} className="flex items-center gap-3">
+                    <span
+                      className="size-8 shrink-0 rounded-lg border border-black/10"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                    <div className="flex min-w-0 flex-col">
+                      <dt className="type-caption text-foreground/70">{c.role}</dt>
+                      <dd className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="type-label uppercase tabular-nums">{c.hex}</span>
+                        <code className="type-caption text-foreground/70">{c.cls}</code>
+                      </dd>
+                    </div>
+                  </div>
                 ))}
-              </div>
-              <code className="type-caption text-foreground/70">
-                text-{s.key} · bg-{s.key}-subtle · border-{s.key}-border
-              </code>
+              </dl>
               <p className="type-caption text-foreground/70">{s.usage}</p>
               <ContrastTag hex={s.solid} />
             </div>

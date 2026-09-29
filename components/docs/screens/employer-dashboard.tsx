@@ -74,7 +74,7 @@ const initialPosts: {
   { id: "p2", title: "Social Media Manager for an E-commerce Brand", status: "active", applicants: 41, hits: 902, postedOn: "May 10, 2021", newApplications: 0 },
   { id: "p3", title: "Full-time Virtual Assistant (US Hours)", status: "paused", applicants: 12, hits: 230, postedOn: "May 2, 2021", newApplications: 0 },
   { id: "p4", title: "Graphic Designer for Product Packaging", status: "active", applicants: 8, hits: 157, postedOn: "Apr 28, 2021", newApplications: 1 },
-  { id: "p5", title: "Customer Support Specialist — Live Chat", status: "closed", applicants: 63, hits: 1204, postedOn: "Apr 11, 2021", newApplications: 0 },
+  { id: "p5", title: "Customer Support Specialist — Live Chat", status: "archived", applicants: 63, hits: 1204, postedOn: "Apr 11, 2021", newApplications: 0 },
 ]
 
 const messages = [

@@ -5,8 +5,11 @@ import {
   BanknoteIcon,
   ChevronDownIcon,
   CircleHelpIcon,
+  FileTextIcon,
   HeartIcon,
+  HomeIcon,
   LogOutIcon,
+  MessageSquareTextIcon,
   MenuIcon,
   NewspaperIcon,
   PinIcon,
@@ -14,7 +17,6 @@ import {
   ReceiptIcon,
   RefreshCwIcon,
   SearchIcon,
-  SendIcon,
   SettingsIcon,
   TimerIcon,
   UserCheckIcon,
@@ -61,15 +63,19 @@ import {
  * SiteHeader — the OnlineJobs.ph top bar in its three states.
  *
  *   audience="public"     logged out: nav + Post a job / Find jobs + Log in / Sign up
- *   audience="employer"   resume search, nav with Messages count, Post a job, Account
+ *   audience="employer"   logo, talent search, nav with Messages count, Post a job, Account
  *     plan="pro"          (default) full nav, including Pricing
  *     plan="premium"      same, minus Pricing — they’re already on the top plan
- *   audience="jobseeker"  job search, Job board, Create invoice, Account
+ *   audience="jobseeker"  job search, Job board, Payments, Account
  *
+ * Jobseeker Account menu: name + role, then Dashboard · My Profile · Job Applications ·
+ * Bookmarked Jobs · Account Settings · Support, then Log out.
  * Responds to its own width (container queries): nav links from 64rem; the
- * search appears when there’s room (jobseeker 48rem, employer 72rem); below
+ * search appears when there’s room (jobseeker 64rem, employer 80rem); below
  * that everything moves into a menu sheet.
  * `href` overrides every link (useful for demos); omit it for real routes.
+ * `logoSrc` points at the official logo (every header). The registry
+ * can't ship images — copy `public/brand/onlinejobs-logo.png` into your app.
  */
 type Audience = "public" | "employer" | "jobseeker"
 
@@ -87,7 +93,7 @@ const howItWorks: NavLink = {
   children: [
     { label: "For employers", href: "/how-it-works/employers", description: "Post a job, review applicants, hire directly." },
     { label: "For jobseekers", href: "/how-it-works/jobseekers", description: "Build a profile and apply to remote jobs." },
-    { label: "Staying safe", href: "/safety", description: "How we protect both sides from scams." },
+    { label: "Learn to Outsource", href: "/learn-to-outsource", description: "Guides to hiring and working with remote staff." },
   ],
 }
 
@@ -102,11 +108,10 @@ const config: Record<
     links: [howItWorks, { label: "Pricing", href: "/pricing" }, { label: "Real results", href: "/real-results" }],
   },
   employer: {
-    search: "Search for resumes",
-    searchAt: "@6xl/topnav:block",
+    search: "Search for talent",
+    searchAt: "@7xl/topnav:block",
     links: [
       { label: "Pricing", href: "/pricing" },
-      { label: "How it works", href: "/how-it-works" },
       { label: "Messages", href: "/messages" },
       { label: "Education", href: "/education" },
       { label: "Timeproof", href: "/timeproof" },
@@ -130,20 +135,30 @@ const config: Record<
   },
   jobseeker: {
     search: "Search for a job title or company",
-    searchAt: "@3xl/topnav:block",
+    searchAt: "@5xl/topnav:block",
     links: [{ label: "How it works", href: "/how-it-works" }],
     account: [
       [
-        { label: "My profile", href: "/profile", icon: UserIcon },
-        { label: "Applications", href: "/applications", icon: SendIcon },
-        { label: "Invoices", href: "/invoices", icon: ReceiptIcon },
+        { label: "Dashboard", href: "/dashboard", icon: HomeIcon },
+        { label: "My Profile", href: "/profile", icon: UserIcon },
+        { label: "Job Applications", href: "/applications", icon: FileTextIcon },
+        { label: "Bookmarked Jobs", href: "/bookmarks", icon: HeartIcon },
+        { label: "Account Settings", href: "/settings", icon: SettingsIcon },
+        { label: "Support", href: "/support", icon: MessageSquareTextIcon },
       ],
-      [{ label: "Account settings", href: "/settings", icon: SettingsIcon }],
     ],
   },
 }
 
-/** Text wordmark stand-in — swap for the official logo asset. */
+/** Official OnlineJobs.ph logo (1869×432 PNG, shown 40px tall). */
+function OjLogo({ src = "/brand/onlinejobs-logo.png" }: { src?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- registry component, framework-agnostic
+    <img src={src} alt="OnlineJobs.ph" width={173} height={40} className="h-10 w-auto" />
+  )
+}
+
+/** Text wordmark fallback, e.g. inside the narrow-screen menu sheet. */
 function OjWordmark() {
   return (
     <span className="flex items-center gap-1.5 font-heading text-xl font-semibold text-primary">
@@ -207,7 +222,7 @@ function Actions({
         <Button size="sm" variant="highlight-subtle" className={w} asChild>
           <a href={link("/jobs")}>Find jobs</a>
         </Button>
-        {!stacked && <Separator orientation="vertical" className="h-6" />}
+        {!stacked && <Separator orientation="vertical" className="h-6 data-vertical:self-center" />}
         <Button size="sm" variant="ghost" className={w} asChild>
           <a href={link("/login")}>Log in</a>
         </Button>
@@ -233,10 +248,7 @@ function Actions({
         <a href={link("/jobs")}>Job board</a>
       </Button>
       <Button size="sm" variant="outline" className={w} asChild>
-        <a href={link("/invoices/new")}>
-          <PlusIcon data-icon="inline-start" />
-          Create invoice
-        </a>
+        <a href={link("/payments")}>Payments</a>
       </Button>
     </>
   )
@@ -248,6 +260,7 @@ function SiteHeader({
   active,
   messagesCount = 0,
   userName = "John Doe",
+  logoSrc,
   showSearch = true,
   href,
   className,
@@ -258,6 +271,8 @@ function SiteHeader({
   active?: string
   messagesCount?: number
   userName?: string
+  /** Official logo URL. */
+  logoSrc?: string
   /** Hide the header search on pages that have their own (e.g. job search). */
   showSearch?: boolean
   href?: string
@@ -279,7 +294,7 @@ function SiteHeader({
 
   return (
     <div data-slot="site-header" data-audience={audience} data-plan={audience === "employer" ? plan : undefined} className={cn("@container/topnav", className)}>
-      <header className="flex h-16 items-center gap-3 border-b bg-background px-4 @3xl/topnav:gap-6 @3xl/topnav:px-6">
+      <header className="flex h-16 items-center gap-3 border-b bg-background px-4 @3xl/topnav:gap-6 @3xl/topnav:px-6 @7xl/topnav:px-16">
         {/* Menu sheet for narrow widths */}
         <Sheet>
           <SheetTrigger asChild>
@@ -316,11 +331,11 @@ function SiteHeader({
         </Sheet>
 
         <a href={link("/")} aria-label="OnlineJobs.ph home" className="shrink-0">
-          {loggedIn ? <OjMark /> : <OjWordmark />}
+          <OjLogo src={logoSrc} />
         </a>
 
         {search && (
-          <div className={cn("hidden w-full max-w-xs", searchAt)}>
+          <div className={cn("hidden w-full", audience === "employer" ? "max-w-60" : "max-w-xs", searchAt)}>
             <Search id={`${audience}-search`} placeholder={search} />
           </div>
         )}
@@ -368,31 +383,36 @@ function SiteHeader({
 
           {loggedIn && account && (
             <>
-              <Separator orientation="vertical" className="hidden h-6 @xl/topnav:block" />
+              <Separator orientation="vertical" className="hidden h-6 data-vertical:self-center @xl/topnav:block" />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="gap-2 px-2">
-                    <Avatar className="size-8">
-                      <AvatarFallback className="bg-blue-100 type-caption font-semibold text-primary">
-                        {initials}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="hidden @3xl/topnav:inline">Account</span>
+                    {audience === "jobseeker" && (
+                      <Avatar className="size-8">
+                        <AvatarFallback className="bg-blue-100 type-caption font-semibold text-primary">
+                          {initials}
+                        </AvatarFallback>
+                      </Avatar>
+                    )}
+                    <span className={audience === "jobseeker" ? "hidden @3xl/topnav:inline" : undefined}>Account</span>
                     <ChevronDownIcon />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-60">
-                  <DropdownMenuLabel className="flex items-center gap-2 px-3 py-2">
-                    <span className="type-h6 text-foreground">
-                      {audience === "employer" ? "Employer" : "Jobseeker"}
-                    </span>
-                    {audience === "employer" && (
+                  {audience === "employer" ? (
+                    <DropdownMenuLabel className="flex items-center gap-2 px-3 py-2">
+                      <span className="type-h6 text-foreground">Employer</span>
                       <Badge variant={plan === "premium" ? "highlight" : "default"}>
                         {plan === "premium" ? "Premium" : "Pro"}
                       </Badge>
-                    )}
-                    <span className="sr-only">, signed in as {userName}</span>
-                  </DropdownMenuLabel>
+                      <span className="sr-only">, signed in as {userName}</span>
+                    </DropdownMenuLabel>
+                  ) : (
+                    <DropdownMenuLabel className="flex flex-col items-start gap-0.5 px-3 py-2">
+                      <span className="type-h6 text-primary">{userName}</span>
+                      <span className="type-body-sm font-normal text-muted-foreground">Jobseeker</span>
+                    </DropdownMenuLabel>
+                  )}
                   {account.map((group, i) => (
                     <React.Fragment key={i}>
                       <DropdownMenuSeparator />
@@ -427,4 +447,4 @@ function SiteHeader({
   )
 }
 
-export { SiteHeader, OjWordmark, OjMark, type Audience }
+export { SiteHeader, OjLogo, OjWordmark, OjMark, type Audience }

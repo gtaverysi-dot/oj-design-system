@@ -15,11 +15,7 @@ import {
 } from "@/components/docs/screens/worker-profile"
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Switch } from "@/components/ui/switch"
-import {
-  WorkerSearchShortlist,
-  WorkerSearchSidebar,
-  WorkerSearchTopBar,
-} from "@/components/docs/screens/worker-search"
+import { WorkerSearchSidebar } from "@/components/docs/screens/worker-search"
 import {
   Tabs,
   TabsContent,
@@ -27,26 +23,6 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs"
 
-const layouts = [
-  {
-    value: "sidebar",
-    label: "A · Sidebar filters",
-    note: "Filters always visible on the left; best when employers refine a lot.",
-    Screen: WorkerSearchSidebar,
-  },
-  {
-    value: "topbar",
-    label: "B · Top filter bar",
-    note: "One row of filters above full-width results, with removable filter chips.",
-    Screen: WorkerSearchTopBar,
-  },
-  {
-    value: "shortlist",
-    label: "C · Hero + shortlist",
-    note: "Search-first hero; filters tucked in a popover; All / Pinned tabs for shortlisting.",
-    Screen: WorkerSearchShortlist,
-  },
-]
 
 const profileLayouts = [
   {
@@ -199,31 +175,12 @@ export function UsageSection() {
 
       <div id="worker-search" className="scroll-mt-24">
         <Screen
-          title="Worker search — 3 layout options"
-          description="Same WorkerProfileCard results, three ways to arrange search and filters. Pin a few profiles — each layout keeps its own pins."
+          title="Worker search"
+          description="Filter sidebar (salary, hours, employment type, ID Proof, assessments, DISC) with a testimonial, keyword search, sort, and WorkerProfileCard results."
         >
-          <Tabs defaultValue="sidebar" className="gap-4">
-            <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
-              {layouts.map((l) => (
-                <TabsTrigger key={l.value} value={l.value}>
-                  {l.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-            {layouts.map(({ value, note, Screen: Layout }) => (
-              <TabsContent
-                key={value}
-                value={value}
-                forceMount
-                className="flex flex-col gap-3 data-[state=inactive]:hidden"
-              >
-                <p className="type-body-sm text-muted-foreground">{note}</p>
-                <div data-surface="tinted" className="rounded-xl bg-secondary px-4 py-10 md:px-8">
-                  <Layout />
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
+          <div data-surface="tinted" className="rounded-xl bg-secondary px-4 py-10 md:px-8">
+            <WorkerSearchSidebar />
+          </div>
         </Screen>
       </div>
     </DocSection>

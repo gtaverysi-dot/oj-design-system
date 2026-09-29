@@ -47,7 +47,7 @@ import {
   SidebarMenuSubItem,
   SidebarSeparator,
 } from "@/components/ui/sidebar"
-import { OjWordmark } from "@/components/ui/site-header"
+import { OjLogo } from "@/components/ui/site-header"
 
 const primaryNav = [
   { label: "Inbox", icon: InboxIcon, count: 3 },
@@ -78,7 +78,7 @@ export function EmployerSidebar({
     <Sidebar {...props}>
       <SidebarHeader className="px-4 pt-6 pb-4">
         <a href="#employer-dashboard" aria-label="OnlineJobs.ph home">
-          <OjWordmark />
+          <OjLogo />
         </a>
       </SidebarHeader>
 
@@ -122,7 +122,7 @@ export function EmployerSidebar({
                   </CollapsibleTrigger>
                   <CollapsibleContent>
                     <SidebarMenuSub>
-                      {["For employers", "Hiring guide", "Staying safe"].map((label) => (
+                      {["For employers", "Hiring guide", "Learn to Outsource"].map((label) => (
                         <SidebarMenuSubItem key={label}>
                           <SidebarMenuSubButton href="#employer-dashboard">
                             <span>{label}</span>

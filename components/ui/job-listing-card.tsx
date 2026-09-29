@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BadgeCheckIcon, BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react"
+import { BookmarkIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -14,25 +14,25 @@ import { Card } from "@/components/ui/card"
  *
  * The whole card opens the job (stretched link on the title); Save sits above
  * it as its own toggle. Salary is the most important fact after the title, so
- * it gets the weight — type, hours and skills stay quiet.
+ * it gets the weight — type and skills stay quiet. Rows sit on one even 8px
+ * rhythm inside 24px padding.
  *
+ *   posted                  "YYYY-MM-DD HH:mm:ss" — the card adds "Posted on";
+ *                           never a relative time ("3 hours ago")
+ *   isNew                   "New" pill next to the title
  *   saved / onSavedChange   bookmark toggle (aria-pressed)
- *   applied                 shows an "Applied" badge instead of "New"
  *   onOpen                  optional click handler for client-side routing
  */
 type JobListingCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: string
   href: string
   employer: string
-  employerVerified?: boolean
   type: string
   salary: string
-  hours?: string
   posted: string
   excerpt: string
   skills: string[]
   isNew?: boolean
-  applied?: boolean
   saved?: boolean
   onSavedChange?: (saved: boolean) => void
   onOpen?: (event: React.MouseEvent<HTMLAnchorElement>) => void
@@ -44,15 +44,12 @@ function JobListingCard({
   title,
   href,
   employer,
-  employerVerified = false,
   type,
   salary,
-  hours,
   posted,
   excerpt,
   skills,
   isNew = false,
-  applied = false,
   saved = false,
   onSavedChange,
   onOpen,
@@ -69,12 +66,12 @@ function JobListingCard({
     <Card
       data-slot="job-listing-card"
       className={cn(
-        "@container/job relative gap-4 transition-colors hover:border-primary/30",
+        "@container/job relative gap-2 p-6 transition-colors hover:border-primary/30",
         className
       )}
       {...props}
     >
-      <div className="flex items-start gap-4 px-(--card-spacing)">
+      <div className="flex items-start gap-4">
         <Avatar className="hidden size-12 rounded-xl after:rounded-xl @md/job:flex">
           <AvatarFallback className="rounded-xl bg-blue-100 type-label font-semibold text-primary">
             {initials}
@@ -92,27 +89,12 @@ function JobListingCard({
                 {title}
               </a>
             </h3>
-            {applied ? (
-              <Badge variant="success">
-                <CheckIcon data-icon="inline-start" />
-                Applied
-              </Badge>
-            ) : isNew ? (
-              <Badge variant="info">New</Badge>
-            ) : null}
+            {isNew && <Badge variant="info">New</Badge>}
           </div>
           <p className="flex flex-wrap items-center gap-x-1.5 type-body-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              {employer}
-              {employerVerified && (
-                <BadgeCheckIcon aria-label="Verified employer" className="size-4 text-primary" />
-              )}
-            </span>
+            <span>{employer}</span>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1">
-              <ClockIcon aria-hidden="true" className="size-3.5" />
-              {posted}
-            </span>
+            <span>Posted on {posted}</span>
           </p>
         </div>
 
@@ -130,11 +112,10 @@ function JobListingCard({
         )}
       </div>
 
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
+      <>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="type-body font-semibold text-foreground">{salary}</span>
           <Badge variant="secondary">{type}</Badge>
-          {hours && <span className="type-body-sm text-muted-foreground">{hours}</span>}
         </div>
         <p className="line-clamp-2 type-body-sm text-muted-foreground">{excerpt}</p>
         <ul className="flex flex-wrap gap-1.5" aria-label="Skills">
@@ -149,7 +130,7 @@ function JobListingCard({
             </li>
           )}
         </ul>
-      </div>
+      </>
     </Card>
   )
 }

@@ -185,7 +185,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
           <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem></>} />
 ```
 
-- `status`: `active` (green) / `paused` (amber) / `closed` (gray). Pass `onStatusChange` to make the badge a dropdown.
+- `status`: `active` (green) / `paused` (amber) / `archived` (gray). Pass `onStatusChange` to make the badge a dropdown.
 - Several posts → `Carousel` (`opts={{ align: "start", slidesToScroll: "auto" }}`) or a grid. Delete lives in the ••• menu, confirmed with AlertDialog.
 
 ## App shell: Sidebar, list items, upgrade banner
@@ -198,7 +198,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 
 ## Inbox: top navigation, message rows, empty states
 
-- **Top navigation** — `<SiteHeader audience="public" | "employer" | "jobseeker" />` (`@/components/ui/site-header`). Logged out: soft `secondary` "Post a job" + `highlight-subtle` "Find jobs", ghost Log in / Sign up. Employer: resume search, Messages count, solid "Post a job"; `plan="pro"` (default) shows Pricing, `plan="premium"` hides it. The Account menu is built in: "Employer" + plan badge (Pro blue, Premium green), then grouped line-icon links (help · hiring tools · billing & account) and Log out — edit the `account` groups in `site-header.tsx`, don't build a separate menu. Jobseeker: job search, solid green `highlight` "Job board", outline "Create invoice". Pass `active` for the current link. Never build a one-off header.
+- **Top navigation** — `<SiteHeader audience="public" | "employer" | "jobseeker" />` (`@/components/ui/site-header`). Logged out: soft `secondary` "Post a job" + `highlight-subtle` "Find jobs", ghost Log in / Sign up. Every header shows the official logo (`logoSrc`, default `/brand/onlinejobs-logo.png` — the registry can't ship images, so copy `public/brand/onlinejobs-logo.png` into your app). Employer: "Search for talent" (240px max), nav = Pricing (Pro only) · Messages (with count) · Education · Timeproof — no "How it works" once logged in, solid "Post a job", divider, text-only "Account ▾" (no avatar); `plan="pro"` (default) shows Pricing, `plan="premium"` hides it. The Account menu is built in: "Employer" + plan badge (Pro blue, Premium green), then grouped line-icon links (help · hiring tools · billing & account) and Log out — edit the `account` groups in `site-header.tsx`, don't build a separate menu. Jobseeker: job search, solid green `highlight` "Job board", outline "Payments" (text only). Pass `active` for the current link. Never build a one-off header.
 - **MessageRow** (`@/components/ui/message-row`): one conversation. `unread` (tint + semibold + dot), `pinned`/`onPinnedChange`, `selected`/`onSelectedChange`, `badges` for application count and labels. Wrap rows in `role="list"`.
 - **Apply points** (`@/components/ui/apply-points-badge`): `<ApplyPointsBadge points={n} />` next to an applicant's name. Apply points are what workers spend to apply for a job post — more points = higher intent. The badge shows "n AP" and explains the term in a tooltip on hover/focus; don't use "AP" anywhere without it.
 - **Conversation thread**: shadcn `MessageScrollerProvider` > `MessageScroller` > `MessageScrollerViewport` > `MessageScrollerContent` > `MessageScrollerItem` (`scrollAnchor` on your own messages) > `Message` (`MessageAvatar className="self-start"`, `MessageContent`, `MessageHeader`). Email-style: no bubbles, body in `max-w-prose whitespace-pre-line`. Add `<MessageScrollerButton />` for jump-to-latest.
@@ -209,7 +209,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 
 ## Jobseeker: job search & job post
 
-- **JobListingCard** (`@/components/ui/job-listing-card`): one job in results. `title`, `href`, `employer`, `employerVerified`, `type`, `salary`, `hours`, `posted`, `excerpt`, `skills` (max 4 shown), `isNew` / `applied`, `saved` + `onSavedChange`, optional `onOpen` for client routing. Stack with `flex flex-col gap-4`.
+- **JobListingCard** (`@/components/ui/job-listing-card`): one job in results. `title`, `href`, `employer`, `type`, `salary`, `posted`, `excerpt`, `skills` (max 4 shown), `isNew` (blue "New" pill — the only pill by the title), `saved` + `onSavedChange`, optional `onOpen` for client routing. `posted` is the absolute timestamp `YYYY-MM-DD HH:mm:ss` and the card adds "Posted on" — never a relative time ("3 hours ago"); there is no hours-per-day field. 24px padding, rows on an even 8px gap. Stack with `flex flex-col gap-4`.
 - **ApplyPointsSelect** (`@/components/ui/apply-points-select`): `<ApplyPointsSelect value={n} onValueChange={setN} balance={12} />` inside the Apply dialog. Tiles above the balance are disabled; it previews the remaining balance. Pair with a required cover letter `Textarea` (min length + `FieldError`).
 - **DetailList** (`@/components/ui/detail-list`): `<DetailList><DetailItem icon={ClockIcon} label="Hours">8 hrs/day</DetailItem></DetailList>` for any icon + label + value facts; `layout="grid"` for two columns.
 - **Pagination** (shadcn): 40px page buttons, current page outlined. Real `href`s; for client-side paging `preventDefault` and set state.

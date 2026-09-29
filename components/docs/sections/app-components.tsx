@@ -78,7 +78,7 @@ export function JobPostCardSection() {
   const [statuses, setStatuses] = React.useState<JobPostStatus[]>([
     "active",
     "paused",
-    "closed",
+    "archived",
   ])
   const samples = [
     { title: "Seeking a Frontend Developer for a React Application", applicants: 25, hits: 418, newApplications: 3 },
@@ -97,7 +97,7 @@ export function JobPostCardSection() {
         className="grid items-stretch gap-4 bg-secondary md:grid-cols-3"
         code={`<JobPostCard
   title="Seeking a Frontend Developer for a React Application"
-  status={status}                 // "active" | "paused" | "closed"
+  status={status}                 // "active" | "paused" | "archived"
   onStatusChange={setStatus}      // omit for a read-only badge
   applicants={25}
   hits={418}
@@ -245,7 +245,7 @@ export function ListItemSection() {
             ))}
           </ItemGroup>
         </Example>
-        <Example title="Outline & sizes" className="flex-col items-stretch">
+        <Example title="Outline & sizes" className="flex-col flex-nowrap items-stretch">
           <Item variant="outline">
             <ItemContent>
               <ItemTitle>Email notifications</ItemTitle>

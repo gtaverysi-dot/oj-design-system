@@ -1,11 +1,9 @@
 import {
   BadgeCheckIcon,
-  BriefcaseIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   InfoIcon,
   MapPinIcon,
-  StarIcon,
   TriangleAlertIcon,
 } from "lucide-react"
 
@@ -36,7 +34,6 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field"
-import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -180,29 +177,21 @@ export function CardsSection() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Senior Virtual Assistant</CardTitle>
-            <CardDescription>Posted 2 days ago · 24 applicants</CardDescription>
+            <CardTitle>Card title</CardTitle>
+            <CardDescription>Optional one-line description.</CardDescription>
             <CardAction>
-              <Badge variant="success">Active</Badge>
+              <Badge variant="neutral">Action slot</Badge>
             </CardAction>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-x-4 gap-y-1 type-body-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5"><BriefcaseIcon className="size-4" /> Full-time</span>
-              <span className="flex items-center gap-1.5"><StarIcon className="size-4" /> $700–$900 / mo</span>
-            </div>
-            <Separator />
-            <div className="flex flex-col gap-2">
-              <div className="flex justify-between type-body-sm">
-                <span className="text-muted-foreground">Hiring progress</span>
-                <span className="type-label">60%</span>
-              </div>
-              <Progress value={60} aria-label="Hiring progress" />
-            </div>
+          <CardContent>
+            <p className="type-body-sm text-muted-foreground">
+              Anatomy: CardHeader (title, description, action), CardContent,
+              CardFooter. Buttons in the footer use the default 48px size.
+            </p>
           </CardContent>
           <CardFooter>
-            <Button variant="outline" className="flex-1">Edit</Button>
-            <Button className="flex-1">View applicants</Button>
+            <Button variant="outline" className="flex-1">Secondary</Button>
+            <Button className="flex-1">Primary</Button>
           </CardFooter>
         </Card>
 
@@ -343,7 +332,7 @@ export function FeedbackSection() {
           <Badge variant="destructive">Rejected</Badge>
           <Badge variant="info">Interview</Badge>
           <Badge variant="outline">Draft</Badge>
-          <Badge variant="neutral">Closed</Badge>
+          <Badge variant="neutral">Archived</Badge>
           <Badge variant="count">3</Badge>
         </Example>
         <Example title="Toasts" description="Bottom-right, auto-dismiss. Use for confirmations of an action the user just took.">
@@ -357,11 +346,11 @@ export function FeedbackSection() {
             <TabsList>
               <TabsTrigger value="all">All jobs</TabsTrigger>
               <TabsTrigger value="active">Active</TabsTrigger>
-              <TabsTrigger value="closed">Closed</TabsTrigger>
+              <TabsTrigger value="archived">Archived</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-2 type-body-sm text-muted-foreground">12 job posts</TabsContent>
             <TabsContent value="active" className="pt-2 type-body-sm text-muted-foreground">4 active</TabsContent>
-            <TabsContent value="closed" className="pt-2 type-body-sm text-muted-foreground">8 closed</TabsContent>
+            <TabsContent value="archived" className="pt-2 type-body-sm text-muted-foreground">8 archived</TabsContent>
           </Tabs>
           <Tabs defaultValue="overview" className="w-full">
             <TabsList variant="line">

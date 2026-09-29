@@ -30,22 +30,20 @@ export function JobListingCardSection() {
       id="job-listing-card"
       eyebrow="Components"
       title="Job listing card"
-      description="One job in the jobseeker’s search results. The whole card opens the job; Save is its own toggle. Salary gets the weight after the title — type, hours and skills stay quiet."
+      description="One job in the jobseeker’s search results. The whole card opens the job; Save is its own toggle. Salary gets the weight after the title — type and skills stay quiet."
     >
       <Example
-        className="flex-col items-stretch bg-secondary"
+        className="flex-col flex-nowrap items-stretch bg-secondary"
         code={`<JobListingCard
   title="Graphic Designer for E-commerce Brand"
   href="/jobs/123"
   employer="Brightside Goods"
-  employerVerified
   type="Full-time"
   salary="$900–$1,100/mo"
-  hours="8 hrs/day"
-  posted="3 hours ago"
+  posted="2026-09-29 13:45:03"
   excerpt="We sell home goods online and need a designer…"
   skills={["Graphic Design", "Canva", "Figma", "Photoshop", "Email Design"]}
-  isNew                     // or applied
+  isNew
   saved={saved}
   onSavedChange={setSaved}
 />`}
@@ -54,11 +52,9 @@ export function JobListingCardSection() {
           title="Graphic Designer for E-commerce Brand"
           href="#job-listing-card"
           employer="Brightside Goods"
-          employerVerified
           type="Full-time"
           salary="$900–$1,100/mo"
-          hours="8 hrs/day"
-          posted="3 hours ago"
+          posted="2026-09-29 13:45:03"
           excerpt="We sell home goods online and need a designer to own our social graphics, product images and email banners."
           skills={["Graphic Design", "Canva", "Figma", "Photoshop", "Email Design"]}
           isNew
@@ -71,18 +67,16 @@ export function JobListingCardSection() {
           employer="Keystone Realty"
           type="Full-time"
           salary="$700–$800/mo"
-          hours="8 hrs/day"
-          posted="Sep 15"
+          posted="2026-09-20 09:30:12"
           excerpt="Keep listings, contracts and our CRM up to date for a busy team of five agents."
           skills={["Virtual Assistant", "Data Entry", "CRM"]}
-          applied
           onSavedChange={() => {}}
         />
       </Example>
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">
-          Mark <code>employerVerified</code> only for ID-verified employers — the
-          check icon is a trust signal.
+          Use <code>isNew</code> for jobs posted in the last 24 hours — it’s the
+          only pill next to the title.
         </Rule>
         <Rule kind="dont">
           Show more than four skill chips; the card collapses the rest into
@@ -145,7 +139,7 @@ export function DetailListSection() {
           <DetailList layout="grid">
             <DetailItem icon={CircleDollarSignIcon} label="Pay">$900–$1,100/mo</DetailItem>
             <DetailItem icon={ClockIcon} label="Hours">8 hrs/day</DetailItem>
-            <DetailItem icon={CalendarIcon} label="Posted">3 hours ago</DetailItem>
+            <DetailItem icon={CalendarIcon} label="Posted">2026-09-29 13:45:03</DetailItem>
             <DetailItem icon={UsersIcon} label="Applicants">18 so far</DetailItem>
           </DetailList>
         </Example>

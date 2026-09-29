@@ -41,7 +41,7 @@ export function TopNavSection() {
       id="top-nav"
       eyebrow="Components"
       title="Top navigation"
-      description="SiteHeader — one component: logged out, employer (Pro or Premium), and jobseeker. Gray links that turn blue when current, one solid action per state, and a menu sheet when narrow. It responds to its own width, so the resume/job search only appears when there’s room."
+      description="SiteHeader — one component: logged out, employer (Pro or Premium), and jobseeker. Gray links that turn blue when current, one solid action per state, and a menu sheet when narrow. It responds to its own width, so the talent/job search only appears when there’s room. Every header uses the official logo."
     >
       <Example
         title="Logged out"
@@ -54,7 +54,7 @@ export function TopNavSection() {
       </Example>
       <Example
         title="Employer · Pro"
-        description="Resume search, Messages with unread count, solid “Post a job”. Pricing stays in the nav so Pro employers can upgrade."
+        description="Official logo, “Search for talent”, Messages with unread count, solid “Post a job”, then a divider and a text-only Account menu. Pricing stays in the nav so Pro employers can upgrade."
         className="block p-0 [&_header]:rounded-t-xl"
         clip={false}
         code={`<SiteHeader audience="employer" plan="pro" active="Messages" messagesCount={9} />`}
@@ -63,7 +63,7 @@ export function TopNavSection() {
       </Example>
       <Example
         title="Employer · Premium"
-        description="Same as Pro, without Pricing — they’re already on the top plan."
+        description="Same layout as Pro, without Pricing — they’re already on the top plan. The Account menu shows a green Premium badge."
         className="block p-0 [&_header]:rounded-t-xl"
         clip={false}
         code={`<SiteHeader audience="employer" plan="premium" active="Messages" messagesCount={9} />`}
@@ -72,7 +72,7 @@ export function TopNavSection() {
       </Example>
       <Example
         title="Jobseeker"
-        description="Job search, solid green “Job board” (green is the jobseeker side), outline “Create invoice”."
+        description="Job search, solid green “Job board” (green is the jobseeker side), outline “Payments”."
         className="block p-0 [&_header]:rounded-t-xl"
         clip={false}
         code={`<SiteHeader audience="jobseeker" userName="Maria Santos" />`}

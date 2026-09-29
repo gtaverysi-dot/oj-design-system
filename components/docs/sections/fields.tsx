@@ -190,7 +190,7 @@ export function FieldsSection() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Example
           title="Icons & actions"
-          className="flex-col items-stretch"
+          className="flex-col flex-nowrap items-stretch"
           code={`<InputGroup>
   <InputGroupAddon>
     <SearchIcon />
@@ -209,7 +209,7 @@ export function FieldsSection() {
 
         <Example
           title="Select & textarea"
-          className="flex-col items-stretch"
+          className="flex-col flex-nowrap items-stretch"
           code={`<Select>
   <SelectTrigger id="type">
     <SelectValue placeholder="Select employment type" />

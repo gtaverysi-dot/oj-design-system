@@ -6,11 +6,8 @@ import {
   PlayIcon,
   PlusIcon,
   SearchIcon,
-  SlidersHorizontalIcon,
-  XIcon,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -28,11 +25,6 @@ import {
   InputGroupText,
 } from "@/components/ui/input-group"
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import {
   Select,
   SelectContent,
   SelectGroup,
@@ -41,7 +33,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { WorkerProfileCard } from "@/components/ui/worker-profile-card"
 
 /* -------------------------------------------------------------------------- */
@@ -143,24 +134,6 @@ function EmploymentSelect({ id }: { id: string }) {
           <SelectItem value="full">Full-time</SelectItem>
           <SelectItem value="part">Part-time</SelectItem>
           <SelectItem value="gig">Gig / project</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  )
-}
-
-function IdProofSelect({ id }: { id: string }) {
-  return (
-    <Select>
-      <SelectTrigger id={id} aria-label="ID Proof score">
-        <SelectValue placeholder="Select ID Proof Score" />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        <SelectGroup>
-          <SelectItem value="0">Any ID Proof</SelectItem>
-          <SelectItem value="50">ID Proof 50+</SelectItem>
-          <SelectItem value="75">ID Proof 75+</SelectItem>
-          <SelectItem value="90">ID Proof 90+</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>
@@ -464,131 +437,6 @@ export function WorkerSearchSidebar() {
           <Results {...pinState} />
         </div>
       </div>
-    </div>
-  )
-}
-
-/* -------------------------------------------------------------------------- */
-/* B — Top filter bar                                                         */
-/* -------------------------------------------------------------------------- */
-
-export function WorkerSearchTopBar() {
-  const pinState = usePins()
-  const [chips, setChips] = React.useState(["Graphic Design", "Full-time"])
-  return (
-    <div className="flex flex-col gap-6">
-      <h2 className="type-h2">Find workers</h2>
-
-      <Card size="sm">
-        <CardContent className="flex flex-col gap-4">
-          <div className="grid gap-3 md:grid-cols-[1fr_200px_180px_auto]">
-            <SearchInput id="b-search" />
-            <EmploymentSelect id="b-type" />
-            <IdProofSelect id="b-id" />
-            <Button>Search</Button>
-          </div>
-          <div className="flex">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="ghost" size="xs">
-                  <SlidersHorizontalIcon data-icon="inline-start" />
-                  More filters
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent align="start" className="w-80">
-                <SearchFilters prefix="b-more" submitLabel="Apply filters" />
-              </PopoverContent>
-            </Popover>
-          </div>
-          {chips.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="type-body-sm text-muted-foreground">
-                Active filters:
-              </span>
-              {chips.map((chip) => (
-                <Badge key={chip} variant="secondary" className="pr-1">
-                  {chip}
-                  <button
-                    type="button"
-                    aria-label={`Remove ${chip}`}
-                    onClick={() => setChips((c) => c.filter((x) => x !== chip))}
-                    className="inline-flex size-4 items-center justify-center rounded-full hover:bg-secondary-hover"
-                  >
-                    <XIcon />
-                  </button>
-                </Badge>
-              ))}
-              <Button variant="link" size="xs" onClick={() => setChips([])}>
-                Clear all
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <ResultCount />
-        <SortSelect id="b-sort" />
-      </div>
-      <Results {...pinState} />
-    </div>
-  )
-}
-
-/* -------------------------------------------------------------------------- */
-/* C — Search hero + shortlist tabs, filters in a popover                     */
-/* -------------------------------------------------------------------------- */
-
-export function WorkerSearchShortlist() {
-  const pinState = usePins()
-  const [tab, setTab] = React.useState("all")
-  return (
-    <div className="flex flex-col gap-6">
-      <div data-surface="tinted" className="flex flex-col items-center gap-4 rounded-xl bg-primary px-6 py-10 text-center text-primary-foreground">
-        <h2 className="type-h2">Find your next hire</h2>
-        <p className="type-body text-blue-100">
-          Over 1M Filipino professionals, filtered by skill and ID Proof.
-        </p>
-        <div className="flex w-full max-w-xl gap-3">
-          <div className="flex-1 text-foreground">
-            <SearchInput id="c-search" />
-          </div>
-          <Button variant="highlight">Search</Button>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b">
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabsList variant="line">
-            <TabsTrigger value="all">All results</TabsTrigger>
-            <TabsTrigger value="pinned">
-              Pinned
-              {pinState.pins.size > 0 && (
-                <Badge variant="default" className="h-5 px-1.5">
-                  {pinState.pins.size}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <div className="flex items-center gap-3 pb-2">
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="outline" size="sm">
-                <SlidersHorizontalIcon data-icon="inline-start" />
-                Filters
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="max-h-[70vh] w-80 overflow-y-auto">
-              <SearchFilters prefix="c" submitLabel="Apply filters" />
-            </PopoverContent>
-          </Popover>
-          <SortSelect id="c-sort" />
-        </div>
-      </div>
-
-      {tab === "all" && <ResultCount />}
-      <Results {...pinState} onlyPinned={tab === "pinned"} />
     </div>
   )
 }
