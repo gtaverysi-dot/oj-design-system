@@ -152,7 +152,7 @@ const items = [
     type: "registry:theme",
     title: "OJPH Theme",
     description:
-      "OnlineJobsPH color, radius, and typography tokens (brand blue #024570, accent green #73B743).",
+      "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
     registryDependencies: [url("font-inter"), url("font-roboto-flex")],
     ...themePayload,
   },

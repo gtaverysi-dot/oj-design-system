@@ -158,6 +158,18 @@ export function ButtonsSection() {
             <Button size="lg" variant="outline">See pricing</Button>
           </div>
         </Example>
+        <Example
+          title="On a dark surface — inverse"
+          description="White with blue text when the background is brand blue (banners, promo sections). Never a green or blue button on blue."
+          className="flex-col items-start gap-4 bg-primary"
+          code={`<Button variant="inverse">Upgrade my account</Button>`}
+        >
+          <h3 className="type-h4 text-white">Unlock messaging</h3>
+          <div data-surface="tinted" className="flex flex-wrap gap-3">
+            <Button variant="inverse">Upgrade my account</Button>
+            <Button variant="inverse" disabled>Upgrade my account</Button>
+          </div>
+        </Example>
         <Example title="In a card — 48px" className="bg-gray-50">
           <Card className="w-full">
             <CardHeader>

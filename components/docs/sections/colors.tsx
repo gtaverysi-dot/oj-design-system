@@ -174,7 +174,7 @@ export function ColorsSection() {
         </Rule>
         <Rule kind="dont">
           Rely on <code>bg-highlight</code> + <code>text-highlight-foreground</code>{" "}
-          (white on #5A9A31, 3.4:1) to carry meaning on its own — it passes
+          (white on #4A9A35, 3.5:1) to carry meaning on its own — it passes
           AA Large but not full WCAG AA. Keep the label short/bold or add an icon.
         </Rule>
         <Rule kind="do">

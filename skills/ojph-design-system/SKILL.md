@@ -27,25 +27,25 @@ Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
 
 | Need | Class | Value |
 |---|---|---|
-| Primary CTA / links / active | `bg-primary` `text-primary` | #024570 |
-| Primary hover / pressed | `bg-primary-hover` / `bg-primary-active` | #01375A / #012A45 |
-| Soft button, tinted section bg | `bg-secondary` + `text-secondary-foreground` | #F5F9FA + #024570 |
-| Brand accent (promo, upgrade, featured) | `bg-highlight` + `text-highlight-foreground` | #5A9A31 + #FFFFFF |
+| Primary CTA / links / active | `bg-primary` `text-primary` | #003399 |
+| Primary hover / pressed | `bg-primary-hover` / `bg-primary-active` | #00297A / #002060 |
+| Soft button, tinted section bg | `bg-secondary` + `text-secondary-foreground` | #F5F9FA + #003399 |
+| Brand accent (promo, upgrade, featured) | `bg-highlight` + `text-highlight-foreground` | #4A9A35 + #FFFFFF |
 | Accent-tinted background | `bg-highlight-subtle` | #F7FAF5 |
 | Body & heading text | `text-foreground` | #1A1A1A |
 | Descriptions, captions, helper text | `text-muted-foreground` | #6B6B6B |
 | Dividers, card borders | `border-border` / `<Separator />` | #EEEEEE |
 | Text-field fill / border | `bg-field` / `border-field-border` | #F7F7F7 / black 5% |
 | Modal backdrop | `bg-overlay` | black 50% |
-| Success | `text-success` `bg-success-subtle` `border-success-border` | #447A25 / #F7FAF5 / #D3E9C2 |
+| Success | `text-success` `bg-success-subtle` `border-success-border` | #397D29 / #F7FAF5 / #C9E6BD |
 | Warning | `text-warning` `bg-warning-subtle` `border-warning-border` | #B54708 / #FFFAEB / #FEDF89 |
 | Error / destructive | `text-destructive` `bg-destructive-subtle` `border-destructive-border` | #D92D20 / #FEF3F2 / #FECDCA |
-| Info | `text-info` `bg-info-subtle` `border-info-border` | #0F5A87 / #F5F9FA / #C5DCE8 |
+| Info | `text-info` `bg-info-subtle` `border-info-border` | #0D45A8 / #F5F9FA / #C7D5EF |
 
 Gotchas:
-- **`bg-highlight` + `text-highlight-foreground` is white-on-green at 3.4:1** — passes AA Large (3:1) but not full WCAG AA (4.5:1). Use it for short, bold labels (badges, CTAs), not for anything accessibility-critical or paragraph-length.
-- shadcn's `accent` token is the **menu hover surface** (#E6F0F5), not the brand green. The green is `highlight`.
-- Tailwind's `blue-*`, `green-*`, `gray-*`, `red-*`, `amber-*` scales are replaced with brand values (e.g. `blue-700` = #024570). Prefer semantic tokens; primitives are for illustration only.
+- **`bg-highlight` + `text-highlight-foreground` is white-on-green at 3.5:1** — passes AA Large (3:1) but not full WCAG AA (4.5:1). Use it for short, bold labels (badges, CTAs), not for anything accessibility-critical or paragraph-length.
+- shadcn's `accent` token is the **menu hover surface** (#E6EDF8), not the brand green. The green is `highlight`.
+- Tailwind's `blue-*`, `green-*`, `gray-*`, `red-*`, `amber-*` scales are replaced with brand values (e.g. `blue-700` = #003399). Prefer semantic tokens; primitives are for illustration only.
 
 ## Typography
 
@@ -89,6 +89,7 @@ Pair with a color: `className="type-body-sm text-muted-foreground"`.
 Variants: `default` (blue, **one per view**), `secondary` (#F5F9FA), `outline`
 (blue border — cancel/alternative), `ghost`, `highlight` (green — promo/upgrade),
 `highlight-subtle` (soft green — jobseeker-side secondary, e.g. "Find jobs"),
+`inverse` (white with blue text — the CTA on brand-blue surfaces such as UpgradeBanner),
 `destructive` (confirming a delete), `link`.
 
 ```tsx
@@ -110,7 +111,7 @@ built in — drive them with attributes, not classes:
 | State | How |
 |---|---|
 | Hover | automatic (border → black/16%) |
-| Focused | automatic (white fill, #024570 border, 2px blue/10% ring) |
+| Focused | automatic (white fill, #003399 border, 2px blue/10% ring) |
 | Error | `aria-invalid` on the control + `data-invalid` on `Field` + `<FieldError>` |
 | Disabled | `disabled` on the control + `data-disabled` on `Field` (#EEEEEE fill) |
 | Read-only | `readOnly` (white fill, divider border) |
@@ -192,7 +193,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 
 - **Sidebar** (shadcn `Sidebar`): 40px rows, `isActive` for the current page, `SidebarMenuBadge` renders a red count pill, secondary links after `SidebarSeparator` or in a `Collapsible`, account switcher in `SidebarFooter`.
 - **List rows** (shadcn `Item`): inbox, notifications, settings. `<Item asChild><a …>` for clickable rows; `ItemMedia` (Avatar) + `ItemContent` (`ItemTitle`, `ItemDescription`); `ItemSeparator` between rows.
-- **UpgradeBanner** (`@/components/ui/upgrade-banner`): one per page max, CTA is `<Button variant="highlight">`. It's a tinted surface — secondary text is light blue, never white-at-opacity.
+- **UpgradeBanner** (`@/components/ui/upgrade-banner`): one per page max, CTA is `<Button variant="inverse">` (white with blue text — no green on the blue). It's a tinted surface — secondary text is light blue, never white-at-opacity.
 - **Count badge**: `<Badge variant="count">3</Badge>` — solid red pill for unread counts (add `<span className="sr-only"> new</span>`).
 - **Alert with action**: `<AlertAction><Button variant="outline" size="xs">View plans</Button></AlertAction>` — sits in its own column from `sm`, drops under the text on mobile.
 
@@ -233,7 +234,7 @@ Overlay is black 50% (built in). 12px radius, 24px padding, md (48px) buttons.
 
 ## Do / Don't
 
-- ✅ Semantic tokens only (`bg-primary`, `text-muted-foreground`). ❌ `bg-[#024570]`, `text-gray-500`.
+- ✅ Semantic tokens only (`bg-primary`, `text-muted-foreground`). ❌ `bg-[#003399]`, `text-gray-500`.
 - ✅ One blue primary button per view. ❌ Two blue CTAs side by side — make one `secondary`/`outline`.
 - ✅ `size="lg"` only for section-level CTAs. ❌ `lg` inside cards/modals.
 - ✅ Add a variant to the component for new styles. ❌ Override component colors via `className`.

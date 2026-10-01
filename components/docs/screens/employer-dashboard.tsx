@@ -375,7 +375,7 @@ export function EmployerDashboardScreen() {
         <UpgradeBanner
           title="Upgrade to hire staff"
           illustration={<StaffIllustration />}
-          action={<Button variant="highlight">Upgrade my account</Button>}
+          action={<Button variant="inverse">Upgrade my account</Button>}
         >
           <p>
             <strong>Note:</strong> You can&rsquo;t hire from a free account — it

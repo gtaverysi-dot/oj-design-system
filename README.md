@@ -11,9 +11,9 @@ Tokens, components, and usage rules for OnlineJobsPH products, built on
 
 | | |
 |---|---|
-| Primary | `#024570` (`bg-primary`), hover `#01375A` |
+| Primary | `#003399` (`bg-primary`), hover `#00297A` |
 | Lightest blue | `#F5F9FA` (`bg-secondary`) — backgrounds, secondary buttons |
-| Accent | `#5A9A31` (`bg-highlight`) with white text; tint `#F7FAF5` |
+| Accent | `#4A9A35` (`bg-highlight`) with white text; tint `#F7FAF5` |
 | Text | `#1A1A1A` (`text-foreground`), `#6B6B6B` (`text-muted-foreground`) |
 | Divider | `#EEEEEE` (`border-border`) |
 | Headings | Roboto Flex SemiBold (`type-h1` … `type-h6`) |

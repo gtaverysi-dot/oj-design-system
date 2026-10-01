@@ -79,7 +79,7 @@ export function FieldsSection() {
             </Field>
           </StateCell>
 
-          <StateCell state="Focused (clicked)" spec="bg white · border #024570 · 2px blue/10% ring">
+          <StateCell state="Focused (clicked)" spec="bg white · border #003399 · 2px blue/10% ring">
             <Field>
               <FieldLabel htmlFor="s-focus">Email address</FieldLabel>
               <Input

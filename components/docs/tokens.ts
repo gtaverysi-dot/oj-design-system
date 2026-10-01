@@ -9,16 +9,16 @@ export const palettes: { name: string; token: string; swatches: Swatch[] }[] = [
     token: "blue",
     swatches: [
       { name: "50", hex: "#F5F9FA", note: "Backgrounds, secondary button" },
-      { name: "100", hex: "#E6F0F5", note: "Hover surface" },
-      { name: "200", hex: "#C5DCE8" },
-      { name: "300", hex: "#94BDD4" },
-      { name: "400", hex: "#5B96B8" },
-      { name: "500", hex: "#2C7099" },
-      { name: "600", hex: "#0F5A87", note: "Info" },
-      { name: "700", hex: "#024570", note: "Primary" },
-      { name: "800", hex: "#01375A", note: "Primary hover" },
-      { name: "900", hex: "#012A45", note: "Primary pressed" },
-      { name: "950", hex: "#001B2E" },
+      { name: "100", hex: "#E6EDF8", note: "Hover surface" },
+      { name: "200", hex: "#C7D5EF" },
+      { name: "300", hex: "#96AFE0" },
+      { name: "400", hex: "#5B80CC" },
+      { name: "500", hex: "#2A5BB8" },
+      { name: "600", hex: "#0D45A8", note: "Info" },
+      { name: "700", hex: "#003399", note: "Primary" },
+      { name: "800", hex: "#00297A", note: "Primary hover" },
+      { name: "900", hex: "#002060", note: "Primary pressed" },
+      { name: "950", hex: "#00143D" },
     ],
   },
   {
@@ -26,15 +26,15 @@ export const palettes: { name: string; token: string; swatches: Swatch[] }[] = [
     token: "green",
     swatches: [
       { name: "50", hex: "#F7FAF5", note: "Accent background" },
-      { name: "100", hex: "#EAF4E2" },
-      { name: "200", hex: "#D3E9C2", note: "Success border" },
-      { name: "300", hex: "#B2D899" },
-      { name: "400", hex: "#92C86E" },
-      { name: "500", hex: "#73B743" },
-      { name: "600", hex: "#5A9A31", note: "Accent (highlight)" },
-      { name: "700", hex: "#447A25", note: "Accent hover · Success text" },
-      { name: "800", hex: "#34601D", note: "Accent pressed" },
-      { name: "900", hex: "#243F15" },
+      { name: "100", hex: "#E5F3DF" },
+      { name: "200", hex: "#C9E6BD", note: "Success border" },
+      { name: "300", hex: "#A2D48F" },
+      { name: "400", hex: "#7CC263" },
+      { name: "500", hex: "#5BB346" },
+      { name: "600", hex: "#4A9A35", note: "Accent (highlight)" },
+      { name: "700", hex: "#397D29", note: "Accent hover · Success text" },
+      { name: "800", hex: "#2C6120", note: "Accent pressed" },
+      { name: "900", hex: "#1F4417" },
     ],
   },
   {
@@ -66,11 +66,11 @@ export const semanticGroups: { name: string; tokens: SemanticToken[] }[] = [
   {
     name: "Brand & actions",
     tokens: [
-      { token: "--primary", className: "bg-primary", hex: "#024570", usage: "Primary buttons, links, active states, focus" },
-      { token: "--primary-hover", className: "bg-primary-hover", hex: "#01375A", usage: "Primary hover" },
+      { token: "--primary", className: "bg-primary", hex: "#003399", usage: "Primary buttons, links, active states, focus" },
+      { token: "--primary-hover", className: "bg-primary-hover", hex: "#00297A", usage: "Primary hover" },
       { token: "--secondary", className: "bg-secondary", hex: "#F5F9FA", usage: "Secondary buttons, tinted sections & cards" },
-      { token: "--secondary-foreground", className: "text-secondary-foreground", hex: "#024570", usage: "Text on secondary" },
-      { token: "--highlight", className: "bg-highlight", hex: "#5A9A31", usage: "Accent: promos, upgrades, featured tags. White text — 3.4:1 contrast, AA Large only" },
+      { token: "--secondary-foreground", className: "text-secondary-foreground", hex: "#003399", usage: "Text on secondary" },
+      { token: "--highlight", className: "bg-highlight", hex: "#4A9A35", usage: "Accent: promos, upgrades, featured tags. White text — 3.5:1 contrast, AA Large only" },
       { token: "--highlight-subtle", className: "bg-highlight-subtle", hex: "#F7FAF5", usage: "Accent-tinted backgrounds" },
     ],
   },
@@ -98,10 +98,10 @@ export const semanticGroups: { name: string; tokens: SemanticToken[] }[] = [
 ]
 
 export const statusTokens = [
-  { name: "Success", key: "success", solid: "#447A25", subtle: "#F7FAF5", border: "#D3E9C2", usage: "Hired, verified, saved, payment sent" },
+  { name: "Success", key: "success", solid: "#397D29", subtle: "#F7FAF5", border: "#C9E6BD", usage: "Hired, verified, saved, payment sent" },
   { name: "Warning", key: "warning", solid: "#B54708", subtle: "#FFFAEB", border: "#FEDF89", usage: "Pending review, expiring soon, incomplete profile" },
   { name: "Destructive", key: "destructive", solid: "#D92D20", subtle: "#FEF3F2", border: "#FECDCA", usage: "Errors, delete, reject, cancel subscription" },
-  { name: "Info", key: "info", solid: "#0F5A87", subtle: "#F5F9FA", border: "#C5DCE8", usage: "Tips, neutral system notices" },
+  { name: "Info", key: "info", solid: "#0D45A8", subtle: "#F5F9FA", border: "#C7D5EF", usage: "Tips, neutral system notices" },
 ] as const
 
 export const typeScale = [

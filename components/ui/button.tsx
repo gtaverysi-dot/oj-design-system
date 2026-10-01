@@ -13,13 +13,15 @@ import { Slot } from "radix-ui"
  *   xs  32px /  8px — dense UI only (filters, chips, inline actions)
  *
  * Variants:
- *   default     brand blue #024570 — one primary action per view
+ *   default     brand blue #003399 — one primary action per view
  *   secondary   lightest blue #F5F9FA with blue text — supporting action
  *   outline     white with blue border — alternative / cancel next to primary
  *   ghost       text-only blue, tinted on hover — low-emphasis actions
- *   highlight   accent green #5A9A31 with white text — promotional / upgrade
+ *   highlight   accent green #4A9A35 with white text — promotional / upgrade
  *   highlight-subtle  soft green with dark-green text — jobseeker-side
  *               secondary action (e.g. "Find jobs"), the green twin of secondary
+ *   inverse     white with blue text — the CTA on dark or colored surfaces
+ *               (UpgradeBanner, bg-primary sections)
  *   destructive red — delete / irreversible actions (confirmation modals)
  *   link        inline text link
  */
@@ -40,6 +42,8 @@ const buttonVariants = cva(
           "bg-highlight text-highlight-foreground hover:bg-highlight-hover active:bg-green-800 disabled:bg-field-disabled disabled:text-muted-foreground",
         "highlight-subtle":
           "bg-green-100 text-highlight-subtle-foreground hover:bg-green-200 active:bg-green-300 aria-expanded:bg-green-200 disabled:bg-field-disabled disabled:text-muted-foreground",
+        inverse:
+          "bg-background text-primary hover:bg-blue-100 active:bg-blue-200 focus-visible:ring-white/50 disabled:bg-white/40 disabled:text-primary/60",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-hover focus-visible:ring-destructive/20 disabled:bg-field-disabled disabled:text-muted-foreground",
         link: "h-auto! px-0! active:scale-100 text-primary underline-offset-4 hover:underline disabled:text-muted-foreground",

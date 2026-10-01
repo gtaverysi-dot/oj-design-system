@@ -157,7 +157,7 @@ export function UpgradeBannerSection() {
         code={`<UpgradeBanner
   title="Upgrade to hire staff"
   illustration={<img src="/illustrations/staff.svg" alt="" />}
-  action={<Button variant="highlight">Upgrade my account</Button>}
+  action={<Button variant="inverse">Upgrade my account</Button>}
 >
   <p><strong>Note:</strong> You can't hire from a free account…
     <a href="/safety">This protects you from scams.</a></p>
@@ -165,7 +165,7 @@ export function UpgradeBannerSection() {
       >
         <UpgradeBanner
           title="Upgrade to hire staff"
-          action={<Button variant="highlight">Upgrade my account</Button>}
+          action={<Button variant="inverse">Upgrade my account</Button>}
         >
           <p>
             <strong>Note:</strong> You can&rsquo;t hire from a free account —
@@ -176,8 +176,8 @@ export function UpgradeBannerSection() {
       </Example>
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">
-          Use the <code>highlight</code> button for its CTA — it&rsquo;s the one
-          place green reads as &ldquo;upgrade&rdquo;.
+          Use the <code>inverse</code> button for its CTA — white with blue
+          text stands out on the blue without adding a third color.
         </Rule>
         <Rule kind="dont">
           Use white-at-opacity text on the blue — the banner already uses

@@ -8,7 +8,7 @@ import { cn } from "cn"
  *   eyebrow       small caps line above the title
  *   title         the offer
  *   children      supporting copy; links render white + underlined
- *   action        the CTA — use <Button variant="highlight">
+ *   action        the CTA — use <Button variant="inverse">
  *   illustration  optional art on the right (hidden below md)
  *
  * Text on the blue uses hand-picked light blues, never white-at-opacity
