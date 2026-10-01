@@ -74,6 +74,37 @@ Pair with a color: `className="type-body-sm text-muted-foreground"`.
 - `rounded-lg` = 8px → xs buttons, menu items. `rounded-full` → badges, avatars.
 - Card & modal padding 24px (`p-6`), small card 16px. Stack with `flex flex-col gap-*` — never `space-y-*`.
 
+## Illustration
+
+Standard: **unDraw** (undraw.co) — flat shapes, one accent, soft grays, people doing the task. Nothing else (no 3D, photos, other packs).
+
+- Set unDraw's color picker to **#003399** before downloading; keep its grays. Save as `public/illustrations/<name>.svg`.
+- Render with `<Illustration src="/illustrations/<name>.svg" size="sm" | "md" | "lg" />` (`@/components/ui/illustration`): `sm` 96px in cards/dialogs, `md` 160px page empty states and confirmations (default), `lg` 240px full-page states (404, errors, onboarding). `alt=""` by default — the heading next to it carries the meaning.
+- In empty states put it in `<EmptyMedia>` (default variant); small lists and panels keep `EmptyMedia variant="icon"`.
+- One per screen, always with a heading + one sentence (+ next step). Only on white or #F5F9FA — never on brand blue (UpgradeBanner) or in dense UI (tables, rows, forms, toasts).
+- License: free to use in our products, no attribution. **Don't** add unDraw SVGs to the registry or share them as a pack — each app downloads its own.
+
+Recommended pieces (unDraw title → file → moment):
+
+| unDraw title | File | Use for |
+| --- | --- | --- |
+| Hiring | `hiring.svg` | Employer: job post is live |
+| Resume folder | `resume-folder.svg` | Employer: no applications yet |
+| Person Search | `person-search.svg` | Employer: worker search, no matches |
+| Agreement | `agreement.svg` | Employer: worker hired |
+| Online Payments | `online-payments.svg` | Employer: checkout / payment confirmed (`sm`) |
+| Job hunt | `job-hunt.svg` | Jobseeker: no jobs match filters |
+| Job offers | `job-offers.svg` | Jobseeker: no bookmarked jobs |
+| Online resume | `online-resume.svg` | Jobseeker: complete your profile |
+| Message Sent | `message-sent.svg` | Jobseeker: application sent |
+| Money Received | `money-received.svg` | Jobseeker: payment received |
+| Security On | `security-on.svg` | Jobseeker: safety tips (`sm`) |
+| Welcome Aboard | `welcome-aboard.svg` | Both: first visit (`lg`) |
+| Empty Mailbox | `empty-mailbox.svg` | Both: empty inbox/folder |
+| Online learning | `online-learning.svg` | Both: Education, Learn to Outsource |
+| Time Management | `time-management.svg` | Both: Timeproof, no time logged |
+| Page not found / Server down / Connection lost | `page-not-found.svg` / `server-down.svg` / `connection-lost.svg` | 404 / 500 / offline (`lg`) |
+
 ## Button
 
 `import { Button } from "@/components/ui/button"`

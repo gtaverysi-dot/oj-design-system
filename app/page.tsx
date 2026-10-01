@@ -11,6 +11,7 @@ import {
 } from "@/components/docs/sections/components-misc"
 import { FieldsSection } from "@/components/docs/sections/fields"
 import { ForAiSection } from "@/components/docs/sections/for-ai"
+import { IllustrationSection } from "@/components/docs/sections/illustration"
 import { ShapeSection } from "@/components/docs/sections/shape"
 import { TypographySection } from "@/components/docs/sections/typography"
 import { UsageSection } from "@/components/docs/sections/usage"
@@ -43,6 +44,7 @@ const nav = [
       { id: "colors", label: "Color" },
       { id: "typography", label: "Typography" },
       { id: "shape", label: "Radius, spacing & overlay" },
+      { id: "illustration", label: "Illustration" },
     ],
   },
   {
@@ -187,6 +189,8 @@ export default function Page() {
           <TypographySection />
           <Separator />
           <ShapeSection />
+          <Separator />
+          <IllustrationSection />
           <Separator />
           <ButtonsSection />
           <Separator />

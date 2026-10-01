@@ -38,6 +38,7 @@
     "http://localhost:3000/r/collapsible.json",
     "http://localhost:3000/r/navigation-menu.json",
     "http://localhost:3000/r/empty.json",
+    "http://localhost:3000/r/illustration.json",
     "http://localhost:3000/r/message-row.json",
     "http://localhost:3000/r/apply-points-badge.json",
     "http://localhost:3000/r/detail-list.json",

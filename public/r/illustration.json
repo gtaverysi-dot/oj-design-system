@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "illustration",
+  "title": "Illustration",
+  "dependencies": [
+    "cn",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/illustration.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\n\n/**\n * Illustration — a spot illustration in the unDraw style (undraw.co).\n *\n * unDraw is the standard: flat shapes, one accent color, soft grays, people\n * doing the task. Download each SVG from undraw.co with its color picker set\n * to the primary blue #003399, save it as public/illustrations/<name>.svg and\n * point `src` at it. The registry ships this component, never the art —\n * unDraw's license doesn't allow redistributing illustrations as a pack.\n *\n *   size  sm  96px   inside cards, dialogs and sheets\n *         md  160px  page-level empty states and confirmations (default)\n *         lg  240px  full-page states: 404, errors, onboarding (160px on mobile)\n *   alt   \"\" by default — the art is decorative and the heading next to it\n *         carries the meaning. Only describe it when it adds information.\n */\nconst illustrationVariants = cva(\n  \"pointer-events-none w-auto max-w-full shrink-0 object-contain select-none\",\n  {\n    variants: {\n      size: {\n        sm: \"h-24\",\n        md: \"h-40\",\n        lg: \"h-40 md:h-60\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  }\n)\n\nfunction Illustration({\n  className,\n  size,\n  alt = \"\",\n  ...props\n}: React.ComponentProps<\"img\"> & VariantProps<typeof illustrationVariants>) {\n  return (\n    // eslint-disable-next-line @next/next/no-img-element -- registry component, framework-agnostic\n    <img\n      data-slot=\"illustration\"\n      alt={alt}\n      loading=\"lazy\"\n      decoding=\"async\"\n      draggable={false}\n      className={cn(illustrationVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Illustration, illustrationVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

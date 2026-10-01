@@ -18,7 +18,7 @@ import { Slot } from "radix-ui"
  *   outline     white with blue border — alternative / cancel next to primary
  *   ghost       text-only blue, tinted on hover — low-emphasis actions
  *   highlight   accent green #4A9A35 with white text — promotional / upgrade
- *   highlight-subtle  soft green with dark-green text — jobseeker-side
+ *   highlight-subtle  green-50 #F7FAF5 with dark-green text — jobseeker-side
  *               secondary action (e.g. "Find jobs"), the green twin of secondary
  *   inverse     white with blue text — the CTA on dark or colored surfaces
  *               (UpgradeBanner, bg-primary sections)
@@ -41,7 +41,7 @@ const buttonVariants = cva(
         highlight:
           "bg-highlight text-highlight-foreground hover:bg-highlight-hover active:bg-green-800 disabled:bg-field-disabled disabled:text-muted-foreground",
         "highlight-subtle":
-          "bg-green-100 text-highlight-subtle-foreground hover:bg-green-200 active:bg-green-300 aria-expanded:bg-green-200 disabled:bg-field-disabled disabled:text-muted-foreground",
+          "bg-green-50 text-highlight-subtle-foreground hover:bg-green-100 active:bg-green-200 aria-expanded:bg-green-100 disabled:bg-field-disabled disabled:text-muted-foreground",
         inverse:
           "bg-background text-primary hover:bg-blue-100 active:bg-blue-200 focus-visible:ring-white/50 disabled:bg-white/40 disabled:text-primary/60",
         destructive:

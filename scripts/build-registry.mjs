@@ -106,6 +106,7 @@ const uiDeps = {
   collapsible: { deps: ["radix-ui"] },
   "navigation-menu": { deps: ["class-variance-authority", "radix-ui", "lucide-react"] },
   empty: { deps: ["class-variance-authority"] },
+  illustration: { deps: ["class-variance-authority"] },
   "message-row": { deps: ["lucide-react"], reg: ["avatar", "button", "checkbox"] },
   "apply-points-badge": { deps: ["lucide-react"], reg: ["badge", "tooltip"] },
   "detail-list": {},
