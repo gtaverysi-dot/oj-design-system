@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 /**
- * Badge — status and metadata labels. Pill-shaped, Inter 12px medium.
+ * Badge — status and metadata labels. Pill-shaped, Figtree 12px medium.
  * Use the soft status variants for states (Active, Pending, Rejected…);
  * `default` / `highlight` for emphasis (New, Featured, Pro).
  */

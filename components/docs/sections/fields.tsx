@@ -177,7 +177,7 @@ export function FieldsSection() {
             </Field>
           </StateCell>
 
-          <StateCell state="Helper text" spec="Inter 14/20 · #6B6B6B">
+          <StateCell state="Helper text" spec="Figtree 14/20 · #6B6B6B">
             <Field>
               <FieldLabel htmlFor="s-help">Username</FieldLabel>
               <Input id="s-help" placeholder="mariasantos" />

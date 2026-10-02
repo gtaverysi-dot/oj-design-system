@@ -39,9 +39,9 @@ const buttonVariants = cva(
         ghost:
           "text-primary hover:bg-secondary active:bg-secondary-hover aria-expanded:bg-secondary disabled:text-muted-foreground",
         highlight:
-          "bg-highlight text-highlight-foreground hover:bg-highlight-hover active:bg-green-800 disabled:bg-field-disabled disabled:text-muted-foreground",
+          "bg-highlight text-highlight-foreground hover:bg-highlight-hover active:bg-green-800 focus-visible:ring-highlight/30 disabled:bg-field-disabled disabled:text-muted-foreground",
         "highlight-subtle":
-          "bg-green-50 text-highlight-subtle-foreground hover:bg-green-100 active:bg-green-200 aria-expanded:bg-green-100 disabled:bg-field-disabled disabled:text-muted-foreground",
+          "bg-green-50 text-highlight-subtle-foreground hover:bg-green-100 active:bg-green-200 focus-visible:ring-highlight/30 aria-expanded:bg-green-100 disabled:bg-field-disabled disabled:text-muted-foreground",
         inverse:
           "bg-background text-primary hover:bg-blue-100 active:bg-blue-200 focus-visible:ring-white/50 disabled:bg-white/40 disabled:text-primary/60",
         destructive:

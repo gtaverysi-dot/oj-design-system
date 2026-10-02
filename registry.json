@@ -9,8 +9,7 @@
       "title": "OJPH Theme",
       "description": "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
       "registryDependencies": [
-        "http://localhost:3000/r/font-inter.json",
-        "http://localhost:3000/r/font-roboto-flex.json"
+        "http://localhost:3000/r/font-figtree.json"
       ],
       "cssVars": {
         "theme": {
@@ -130,6 +129,7 @@
         },
         "light": {
           "radius": "0.75rem",
+          "font-heading": "var(--font-sans)",
           "background": "#ffffff",
           "foreground": "#1a1a1a",
           "card": "#ffffff",
@@ -308,27 +308,15 @@
       }
     },
     {
-      "name": "font-inter",
+      "name": "font-figtree",
       "type": "registry:font",
-      "title": "Inter (body)",
+      "title": "Figtree (headings and body)",
       "font": {
-        "family": "'Inter Variable', sans-serif",
+        "family": "'Figtree Variable', sans-serif",
         "provider": "google",
-        "import": "Inter",
+        "import": "Figtree",
         "variable": "--font-sans",
-        "dependency": "@fontsource-variable/inter"
-      }
-    },
-    {
-      "name": "font-roboto-flex",
-      "type": "registry:font",
-      "title": "Roboto Flex (headings)",
-      "font": {
-        "family": "'Roboto Flex Variable', sans-serif",
-        "provider": "google",
-        "import": "Roboto_Flex",
-        "variable": "--font-heading",
-        "dependency": "@fontsource-variable/roboto-flex"
+        "dependency": "@fontsource-variable/figtree"
       }
     },
     {
@@ -1250,8 +1238,7 @@
       "title": "Everything",
       "description": "The OJPH theme, fonts, and every component.",
       "registryDependencies": [
-        "http://localhost:3000/r/font-inter.json",
-        "http://localhost:3000/r/font-roboto-flex.json",
+        "http://localhost:3000/r/font-figtree.json",
         "http://localhost:3000/r/alert.json",
         "http://localhost:3000/r/alert-dialog.json",
         "http://localhost:3000/r/avatar.json",
@@ -1418,6 +1405,7 @@
         },
         "light": {
           "radius": "0.75rem",
+          "font-heading": "var(--font-sans)",
           "background": "#ffffff",
           "foreground": "#1a1a1a",
           "card": "#ffffff",

@@ -105,18 +105,18 @@ export const statusTokens = [
 ] as const
 
 export const typeScale = [
-  { className: "type-display", label: "Display", spec: "56/64 · -2% (40/48 mobile)", font: "Roboto Flex SemiBold", sample: "Hire the best Filipino talent" },
-  { className: "type-h1", label: "Heading 1", spec: "40/48 · -2% (32/40 mobile)", font: "Roboto Flex SemiBold", sample: "Find your next virtual assistant" },
-  { className: "type-h2", label: "Heading 2", spec: "32/40 · -1% (28/36 mobile)", font: "Roboto Flex SemiBold", sample: "Featured job posts" },
-  { className: "type-h3", label: "Heading 3", spec: "24/32 · -1%", font: "Roboto Flex SemiBold", sample: "Senior Graphic Designer" },
-  { className: "type-h4", label: "Heading 4", spec: "20/28", font: "Roboto Flex SemiBold", sample: "Card & modal titles" },
-  { className: "type-h5", label: "Heading 5", spec: "18/24", font: "Roboto Flex SemiBold", sample: "Sub-section title" },
-  { className: "type-h6", label: "Heading 6", spec: "16/24", font: "Roboto Flex SemiBold", sample: "Small group title" },
-  { className: "type-body-lg", label: "Body large", spec: "18/28", font: "Inter Regular", sample: "Lead paragraphs and hero descriptions." },
-  { className: "type-body", label: "Body", spec: "16/24", font: "Inter Regular", sample: "Default paragraph text, field values, and modal descriptions." },
-  { className: "type-body-sm", label: "Body small", spec: "14/20", font: "Inter Regular", sample: "Card descriptions, helper text, and table cells." },
-  { className: "type-label", label: "Label", spec: "14/20 · Medium", font: "Inter Medium", sample: "Form labels" },
-  { className: "type-caption", label: "Caption", spec: "12/16", font: "Inter Regular", sample: "Timestamps, metadata, fine print" },
+  { className: "type-display", label: "Display", spec: "56/64 · -2% (40/48 mobile)", font: "Figtree SemiBold", sample: "Hire the best Filipino talent" },
+  { className: "type-h1", label: "Heading 1", spec: "40/48 · -2% (32/40 mobile)", font: "Figtree SemiBold", sample: "Find your next virtual assistant" },
+  { className: "type-h2", label: "Heading 2", spec: "32/40 · -1% (28/36 mobile)", font: "Figtree SemiBold", sample: "Featured job posts" },
+  { className: "type-h3", label: "Heading 3", spec: "24/32 · -1%", font: "Figtree SemiBold", sample: "Senior Graphic Designer" },
+  { className: "type-h4", label: "Heading 4", spec: "20/28", font: "Figtree SemiBold", sample: "Card & modal titles" },
+  { className: "type-h5", label: "Heading 5", spec: "18/24", font: "Figtree SemiBold", sample: "Sub-section title" },
+  { className: "type-h6", label: "Heading 6", spec: "16/24", font: "Figtree SemiBold", sample: "Small group title" },
+  { className: "type-body-lg", label: "Body large", spec: "18/28", font: "Figtree Regular", sample: "Lead paragraphs and hero descriptions." },
+  { className: "type-body", label: "Body", spec: "16/24", font: "Figtree Regular", sample: "Default paragraph text, field values, and modal descriptions." },
+  { className: "type-body-sm", label: "Body small", spec: "14/20", font: "Figtree Regular", sample: "Card descriptions, helper text, and table cells." },
+  { className: "type-label", label: "Label", spec: "14/20 · Medium", font: "Figtree Medium", sample: "Form labels" },
+  { className: "type-caption", label: "Caption", spec: "12/16", font: "Figtree Regular", sample: "Timestamps, metadata, fine print" },
 ] as const
 
 /** WCAG relative-luminance contrast ratio between two hex colors. */

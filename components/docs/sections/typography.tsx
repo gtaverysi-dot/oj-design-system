@@ -8,7 +8,7 @@ export function TypographySection() {
       id="typography"
       eyebrow="Foundations"
       title="Typography"
-      description="Roboto Flex SemiBold for headings, Inter for everything you read: body, descriptions, labels, and captions."
+      description="One family, Figtree. SemiBold for headings; Regular and Medium for everything you read: body, descriptions, labels, and captions."
     >
       <div className="grid gap-4 md:grid-cols-2">
         <Card variant="secondary">
@@ -17,7 +17,7 @@ export function TypographySection() {
               Headings · <code>font-heading</code>
             </span>
             <span className="font-heading text-5xl font-semibold">Aa</span>
-            <span className="type-h5">Roboto Flex SemiBold (600)</span>
+            <span className="type-h5">Figtree SemiBold (600)</span>
             <span className="type-body-sm text-muted-foreground">
               h1–h6 elements get it automatically.
             </span>
@@ -29,7 +29,7 @@ export function TypographySection() {
               Body · <code>font-sans</code>
             </span>
             <span className="font-sans text-5xl">Aa</span>
-            <span className="type-h5 font-sans">Inter Regular / Medium</span>
+            <span className="type-h5 font-sans">Figtree Regular / Medium</span>
             <span className="type-body-sm text-muted-foreground">
               Default font for the whole app.
             </span>
@@ -82,7 +82,7 @@ export function TypographySection() {
           <code>text-muted-foreground</code> (#6B6B6B) for descriptions.
         </Rule>
         <Rule kind="dont">
-          Set headings in Inter or body copy in Roboto Flex.
+          Add a second typeface — hierarchy comes from weight, size and color.
         </Rule>
       </ul>
     </DocSection>

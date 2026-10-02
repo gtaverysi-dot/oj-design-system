@@ -16,8 +16,8 @@ Tokens, components, and usage rules for OnlineJobsPH products, built on
 | Accent | `#4A9A35` (`bg-highlight`) with white text; tint `#F7FAF5` |
 | Text | `#1A1A1A` (`text-foreground`), `#6B6B6B` (`text-muted-foreground`) |
 | Divider | `#EEEEEE` (`border-border`) |
-| Headings | Roboto Flex SemiBold (`type-h1` … `type-h6`) |
-| Body | Inter (`type-body`, `type-body-sm`, `type-caption`, `type-label`) |
+| Headings | Figtree SemiBold (`type-h1` … `type-h6`) |
+| Body | Figtree (`type-body`, `type-body-sm`, `type-caption`, `type-label`) |
 | Radius | 12px (`rounded-xl`) for buttons, cards, fields, modals |
 | Buttons | `lg` 56px (in a section) · `md` 48px default (in a container) · `sm` 40 · `xs` 32 |
 | Text fields | 48px, `#F7F7F7` fill, 1px black/5% border |

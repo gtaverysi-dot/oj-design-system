@@ -19,12 +19,12 @@ import { Spinner } from "@/components/ui/spinner"
 import { DocSection, Example, Rule } from "@/components/docs/doc-section"
 
 const variants = [
-  { v: "default", label: "Primary", hover: "bg-primary-hover", pressed: "bg-primary-active" },
-  { v: "secondary", label: "Secondary", hover: "bg-secondary-hover", pressed: "bg-blue-200" },
-  { v: "outline", label: "Outline", hover: "bg-secondary", pressed: "bg-secondary-hover" },
-  { v: "ghost", label: "Ghost", hover: "bg-secondary", pressed: "bg-secondary-hover" },
-  { v: "highlight", label: "Highlight", hover: "bg-highlight-hover", pressed: "bg-green-700 text-white" },
-  { v: "destructive", label: "Destructive", hover: "bg-destructive-hover", pressed: "bg-destructive-hover" },
+  { v: "default", label: "Primary", hover: "bg-primary-hover", pressed: "bg-primary-active", focus: "ring-ring/20" },
+  { v: "secondary", label: "Secondary", hover: "bg-secondary-hover", pressed: "bg-blue-200", focus: "ring-ring/20" },
+  { v: "outline", label: "Outline", hover: "bg-secondary", pressed: "bg-secondary-hover", focus: "ring-ring/20" },
+  { v: "ghost", label: "Ghost", hover: "bg-secondary", pressed: "bg-secondary-hover", focus: "ring-ring/20" },
+  { v: "highlight", label: "Highlight", hover: "bg-highlight-hover", pressed: "bg-green-800", focus: "ring-highlight/30" },
+  { v: "destructive", label: "Destructive", hover: "bg-destructive-hover", pressed: "bg-destructive-hover", focus: "ring-destructive/20" },
 ] as const
 
 export function ButtonsSection() {
@@ -33,7 +33,7 @@ export function ButtonsSection() {
       id="buttons"
       eyebrow="Components"
       title="Button"
-      description="12px radius CTAs in Inter SemiBold. Pick the size by context: 56px when the button stands alone in a page section, 48px when it lives inside a card, modal, or form."
+      description="12px radius CTAs in Figtree SemiBold. Pick the size by context: 56px when the button stands alone in a page section, 48px when it lives inside a card, modal, or form."
     >
       <Example
         title="Sizes"
@@ -74,7 +74,7 @@ export function ButtonsSection() {
               </tr>
             </thead>
             <tbody>
-              {variants.map(({ v, label, hover, pressed }) => (
+              {variants.map(({ v, label, hover, pressed, focus }) => (
                 <tr key={v} className="border-t">
                   <td className="px-4 py-4">
                     <div className="flex flex-col">
@@ -85,7 +85,7 @@ export function ButtonsSection() {
                   <td className="px-4 py-4"><Button variant={v}>Button</Button></td>
                   <td className="px-4 py-4"><Button variant={v} className={hover} tabIndex={-1}>Button</Button></td>
                   <td className="px-4 py-4"><Button variant={v} className={pressed} tabIndex={-1}>Button</Button></td>
-                  <td className="px-4 py-4"><Button variant={v} className="ring-2 ring-ring/20" tabIndex={-1}>Button</Button></td>
+                  <td className="px-4 py-4"><Button variant={v} className={`ring-2 ${focus}`} tabIndex={-1}>Button</Button></td>
                   <td className="px-4 py-4"><Button variant={v} disabled>Button</Button></td>
                 </tr>
               ))}

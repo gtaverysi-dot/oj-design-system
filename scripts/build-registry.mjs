@@ -154,31 +154,19 @@ const items = [
     title: "OJPH Theme",
     description:
       "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
-    registryDependencies: [url("font-inter"), url("font-roboto-flex")],
+    registryDependencies: [url("font-figtree")],
     ...themePayload,
   },
   {
-    name: "font-inter",
+    name: "font-figtree",
     type: "registry:font",
-    title: "Inter (body)",
+    title: "Figtree (headings and body)",
     font: {
-      family: "'Inter Variable', sans-serif",
+      family: "'Figtree Variable', sans-serif",
       provider: "google",
-      import: "Inter",
+      import: "Figtree",
       variable: "--font-sans",
-      dependency: "@fontsource-variable/inter",
-    },
-  },
-  {
-    name: "font-roboto-flex",
-    type: "registry:font",
-    title: "Roboto Flex (headings)",
-    font: {
-      family: "'Roboto Flex Variable', sans-serif",
-      provider: "google",
-      import: "Roboto_Flex",
-      variable: "--font-heading",
-      dependency: "@fontsource-variable/roboto-flex",
+      dependency: "@fontsource-variable/figtree",
     },
   },
   ...Object.entries(uiDeps).map(([name, { deps = [], reg = [], extraFiles = [] }]) => ({
@@ -195,8 +183,7 @@ const items = [
     title: "Everything",
     description: "The OJPH theme, fonts, and every component.",
     registryDependencies: [
-      url("font-inter"),
-      url("font-roboto-flex"),
+      url("font-figtree"),
       ...Object.keys(uiDeps).map(url),
     ],
     ...themePayload,

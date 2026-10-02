@@ -4,8 +4,7 @@
   "title": "Everything",
   "description": "The OJPH theme, fonts, and every component.",
   "registryDependencies": [
-    "http://localhost:3000/r/font-inter.json",
-    "http://localhost:3000/r/font-roboto-flex.json",
+    "http://localhost:3000/r/font-figtree.json",
     "http://localhost:3000/r/alert.json",
     "http://localhost:3000/r/alert-dialog.json",
     "http://localhost:3000/r/avatar.json",
@@ -172,6 +171,7 @@
     },
     "light": {
       "radius": "0.75rem",
+      "font-heading": "var(--font-sans)",
       "background": "#ffffff",
       "foreground": "#1a1a1a",
       "card": "#ffffff",

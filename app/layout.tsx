@@ -1,16 +1,13 @@
 import type { Metadata } from "next"
-import { Inter, Roboto_Flex } from "next/font/google"
+import { Figtree } from "next/font/google"
 
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { cn } from "@/lib/utils"
 
-// Body, labels, captions.
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
-
-// Headings (always SemiBold via the type-* utilities / h1–h6 base styles).
-const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-heading" })
+// One family for everything. Headings use the same font at SemiBold
+// (--font-heading points at --font-sans in globals.css).
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
   title: "OnlineJobsPH Design System",
@@ -23,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={cn(inter.variable, robotoFlex.variable)}>
+    <html lang="en" className={figtree.variable}>
       <body>
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster />

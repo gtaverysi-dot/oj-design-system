@@ -49,7 +49,7 @@ Gotchas:
 
 ## Typography
 
-Headings: **Roboto Flex SemiBold** (`font-heading`). Everything else: **Inter** (`font-sans`, the default).
+One family: **Figtree**. Headings: **Figtree SemiBold** (`font-heading`). Everything else: Figtree Regular/Medium (`font-sans`, the default). Never add a second typeface.
 Use the composite `type-*` utilities — they set family, weight, size, line-height, tracking:
 
 | Class | Spec | Use |

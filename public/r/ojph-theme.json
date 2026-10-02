@@ -4,8 +4,7 @@
   "title": "OJPH Theme",
   "description": "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
   "registryDependencies": [
-    "http://localhost:3000/r/font-inter.json",
-    "http://localhost:3000/r/font-roboto-flex.json"
+    "http://localhost:3000/r/font-figtree.json"
   ],
   "cssVars": {
     "theme": {
@@ -125,6 +124,7 @@
     },
     "light": {
       "radius": "0.75rem",
+      "font-heading": "var(--font-sans)",
       "background": "#ffffff",
       "foreground": "#1a1a1a",
       "card": "#ffffff",
