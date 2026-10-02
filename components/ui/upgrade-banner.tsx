@@ -38,10 +38,10 @@ function UpgradeBanner({
       )}
       {...props}
     >
-      {/* Soft shape for depth behind the illustration. */}
+      {/* Blurred glow for depth behind the illustration. */}
       <div
         aria-hidden="true"
-        className="absolute -right-24 -bottom-40 -z-10 size-96 rounded-full bg-blue-600"
+        className="absolute -right-24 -bottom-40 -z-10 size-96 rounded-full bg-blue-600 blur-3xl"
       />
 
       <div className="flex flex-col items-start gap-4 p-6 md:p-8">

@@ -143,7 +143,7 @@ function JobPostsSection() {
             </strong>
           </AlertDescription>
           <AlertAction>
-            <Button variant="outline" size="xs">
+            <Button size="xs">
               View plans
             </Button>
           </AlertAction>

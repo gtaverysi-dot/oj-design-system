@@ -226,7 +226,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 - **List rows** (shadcn `Item`): inbox, notifications, settings. `<Item asChild><a …>` for clickable rows; `ItemMedia` (Avatar) + `ItemContent` (`ItemTitle`, `ItemDescription`); `ItemSeparator` between rows.
 - **UpgradeBanner** (`@/components/ui/upgrade-banner`): one per page max, CTA is `<Button variant="inverse">` (white with blue text — no green on the blue). It's a tinted surface — secondary text is light blue, never white-at-opacity.
 - **Count badge**: `<Badge variant="count">3</Badge>` — solid red pill for unread counts (add `<span className="sr-only"> new</span>`).
-- **Alert with action**: `<AlertAction><Button variant="outline" size="xs">View plans</Button></AlertAction>` — sits in its own column from `sm`, drops under the text on mobile.
+- **Alert with action**: `<AlertAction><Button size="xs">View plans</Button></AlertAction>` — sits in its own column from `sm`, drops under the text on mobile. The button automatically takes the alert's color as a solid CTA (warning → amber, destructive → red, info → blue, success → green); don't set a variant, except `ghost`/`link` for a quiet secondary action.
 
 ## Inbox: top navigation, message rows, empty states
 
@@ -242,6 +242,7 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 ## Jobseeker: job search & job post
 
 - **JobListingCard** (`@/components/ui/job-listing-card`): one job in results. `title`, `href`, `employer`, `type`, `salary`, `posted`, `excerpt`, `skills` (max 4 shown), `isNew` (blue "New" pill — the only pill by the title), `saved` + `onSavedChange`, optional `onOpen` for client routing. `posted` is the absolute timestamp `YYYY-MM-DD HH:mm:ss` and the card adds "Posted on" — never a relative time ("3 hours ago"); there is no hours-per-day field. 24px padding, rows on an even 8px gap. Stack with `flex flex-col gap-4`.
+- **JobTypeBadge** (`@/components/ui/job-type-badge`): `<JobTypeBadge type="Full-time" | "Part-time" | "Gig" />` — blue / green / amber soft pill (no border, so it never reads as a status). JobListingCard renders it from `type`; use it wherever employment type appears. Don't color types with status badges.
 - **ApplyPointsSelect** (`@/components/ui/apply-points-select`): `<ApplyPointsSelect value={n} onValueChange={setN} balance={12} />` inside the Apply dialog. Tiles above the balance are disabled; it previews the remaining balance. Pair with a required cover letter `Textarea` (min length + `FieldError`).
 - **DetailList** (`@/components/ui/detail-list`): `<DetailList><DetailItem icon={ClockIcon} label="Hours">8 hrs/day</DetailItem></DetailList>` for any icon + label + value facts; `layout="grid"` for two columns.
 - **Pagination** (shadcn): 40px page buttons, current page outlined. Real `href`s; for client-side paging `preventDefault` and set state.
@@ -262,6 +263,7 @@ Overlay is black 50% (built in). 12px radius, 24px padding, md (48px) buttons.
 - `Badge` variants: `default` `secondary` `highlight` `success` `warning` `destructive` `info` `outline` `neutral`.
 - Toasts: `toast.success/error/warning/info()` from `sonner` for confirmations of a just-taken action.
 - `Skeleton` for loading placeholders, `Spinner` for inline loading, `Progress` for completion.
+- **Tabs** (shadcn `Tabs`): `<TabsList>` (pill on a tinted track), `<TabsList variant="outline">` (same pill on a faint primary tint with a hairline) or `<TabsList variant="line">` (underline). Use `outline` whenever the tabs sit on a blue-50 surface (`bg-secondary`, e.g. the dashboard page background) — the default track is that same blue-50 and disappears there; keep `default` on white. A count goes inside the trigger as `<span className="font-normal text-muted-foreground">25</span>`. The active indicator slides to the selected tab on its own (400ms `ease-spring` — a small overshoot, then it settles; off under reduced motion) — don't add active backgrounds or underlines to `TabsTrigger`.
 
 ## Do / Don't
 

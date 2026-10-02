@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "job-type-badge",
+  "title": "Job Type Badge",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/ojph-theme.json",
+    "http://localhost:3000/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/job-type-badge.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Badge } from \"@/components/ui/badge\"\n\n/**\n * JobTypeBadge — employment type on job cards and job posts, one color each\n * so types can be told apart while scanning a list:\n *\n *   Full-time  blue\n *   Part-time  green\n *   Gig        amber\n *\n * Soft fill, no border — status badges (Active, Hired…) keep the bordered\n * look, so a type never reads as a state. Any other value falls back to gray.\n */\nconst jobTypeStyles: Record<string, string> = {\n  fulltime: \"bg-blue-100 text-blue-700\",\n  parttime: \"bg-green-100 text-green-800\",\n  gig: \"bg-amber-100 text-amber-700\",\n}\n\nfunction JobTypeBadge({\n  type,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof Badge>, \"variant\" | \"children\"> & {\n  type: string\n}) {\n  const key = type.toLowerCase().replace(/[^a-z]/g, \"\")\n  return (\n    <Badge\n      variant=\"neutral\"\n      data-slot=\"job-type-badge\"\n      data-type={key}\n      className={cn(jobTypeStyles[key], className)}\n      {...props}\n    >\n      {type}\n    </Badge>\n  )\n}\n\nexport { JobTypeBadge }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

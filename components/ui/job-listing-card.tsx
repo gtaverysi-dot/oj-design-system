@@ -8,14 +8,16 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { JobTypeBadge } from "@/components/ui/job-type-badge"
 
 /**
  * JobListingCard — one job in the jobseeker's search results.
  *
  * The whole card opens the job (stretched link on the title); Save sits above
  * it as its own toggle. Salary is the most important fact after the title, so
- * it gets the weight — type and skills stay quiet. Rows sit on one even 8px
- * rhythm inside 24px padding.
+ * it gets the weight — skills stay quiet, and the type pill is color-coded
+ * (JobTypeBadge: Full-time blue, Part-time green, Gig amber). Rows sit on one
+ * even 8px rhythm inside 24px padding.
  *
  *   posted                  "YYYY-MM-DD HH:mm:ss" — the card adds "Posted on";
  *                           never a relative time ("3 hours ago")
@@ -115,7 +117,7 @@ function JobListingCard({
       <>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="type-body font-semibold text-foreground">{salary}</span>
-          <Badge variant="secondary">{type}</Badge>
+          <JobTypeBadge type={type} />
         </div>
         <p className="line-clamp-2 type-body-sm text-muted-foreground">{excerpt}</p>
         <ul className="flex flex-wrap gap-1.5" aria-label="Skills">

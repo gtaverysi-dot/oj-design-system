@@ -315,7 +315,7 @@ export function FeedbackSection() {
           <AlertTitle>You&rsquo;ve reached the 3 job post limit</AlertTitle>
           <AlertDescription>Upgrade your account to post more jobs.</AlertDescription>
           <AlertAction>
-            <Button variant="outline" size="xs">
+            <Button size="xs">
               View plans
             </Button>
           </AlertAction>
@@ -341,7 +341,7 @@ export function FeedbackSection() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Example title="Tabs">
+        <Example title="Tabs" description="Pill on a tinted track by default. On a blue-50 surface use the outline variant, which keeps the track visible.">
           <Tabs defaultValue="all" className="w-full">
             <TabsList>
               <TabsTrigger value="all">All jobs</TabsTrigger>
@@ -352,6 +352,24 @@ export function FeedbackSection() {
             <TabsContent value="active" className="pt-2 type-body-sm text-muted-foreground">4 active</TabsContent>
             <TabsContent value="archived" className="pt-2 type-body-sm text-muted-foreground">8 archived</TabsContent>
           </Tabs>
+          <div className="w-full rounded-xl bg-secondary p-4">
+            <Tabs defaultValue="all">
+              <TabsList variant="outline">
+                <TabsTrigger value="all">
+                  All <span className="font-normal text-muted-foreground">25</span>
+                </TabsTrigger>
+                <TabsTrigger value="new">
+                  New <span className="font-normal text-muted-foreground">3</span>
+                </TabsTrigger>
+                <TabsTrigger value="pinned">
+                  Pinned <span className="font-normal text-muted-foreground">4</span>
+                </TabsTrigger>
+                <TabsTrigger value="rejected">
+                  Not a fit <span className="font-normal text-muted-foreground">2</span>
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
           <Tabs defaultValue="overview" className="w-full">
             <TabsList variant="line">
               <TabsTrigger value="overview">Overview</TabsTrigger>

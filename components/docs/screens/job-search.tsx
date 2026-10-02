@@ -73,6 +73,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { JobListingCard } from "@/components/ui/job-listing-card"
+import { JobTypeBadge } from "@/components/ui/job-type-badge"
 import {
   Pagination,
   PaginationContent,
@@ -476,7 +477,7 @@ function JobPostView({
             <h2 className="type-h2">{job.title}</h2>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="type-h5">{job.salary}</span>
-              <Badge variant="secondary">{job.type}</Badge>
+              <JobTypeBadge type={job.type} />
               <span className="type-body-sm text-muted-foreground">{job.hours}</span>
               <span aria-hidden="true" className="text-muted-foreground">·</span>
               <span className="type-body-sm text-muted-foreground">Posted on {job.posted}</span>

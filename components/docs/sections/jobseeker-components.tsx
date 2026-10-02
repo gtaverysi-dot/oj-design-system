@@ -12,6 +12,7 @@ import {
 import { ApplyPointsSelect } from "@/components/ui/apply-points-select"
 import { DetailItem, DetailList } from "@/components/ui/detail-list"
 import { JobListingCard } from "@/components/ui/job-listing-card"
+import { JobTypeBadge } from "@/components/ui/job-type-badge"
 import {
   Pagination,
   PaginationContent,
@@ -30,7 +31,7 @@ export function JobListingCardSection() {
       id="job-listing-card"
       eyebrow="Components"
       title="Job listing card"
-      description="One job in the jobseeker’s search results. The whole card opens the job; Save is its own toggle. Salary gets the weight after the title — type and skills stay quiet."
+      description="One job in the jobseeker’s search results. The whole card opens the job; Save is its own toggle. Salary gets the weight after the title; the type pill is color-coded and skills stay quiet."
     >
       <Example
         className="flex-col flex-nowrap items-stretch bg-secondary"
@@ -65,13 +66,24 @@ export function JobListingCardSection() {
           title="Admin Assistant for Real Estate Team"
           href="#job-listing-card"
           employer="Keystone Realty"
-          type="Full-time"
-          salary="$700–$800/mo"
+          type="Part-time"
+          salary="$350–$400/mo"
           posted="2026-09-20 09:30:12"
           excerpt="Keep listings, contracts and our CRM up to date for a busy team of five agents."
           skills={["Virtual Assistant", "Data Entry", "CRM"]}
           onSavedChange={() => {}}
         />
+      </Example>
+      <Example
+        title="Employment type colors"
+        description="JobTypeBadge gives each type its own color so a list is easy to scan. The card uses it for you; reuse it on the job post page."
+        code={`<JobTypeBadge type="Full-time" />  // blue
+<JobTypeBadge type="Part-time" />  // green
+<JobTypeBadge type="Gig" />        // amber`}
+      >
+        <JobTypeBadge type="Full-time" />
+        <JobTypeBadge type="Part-time" />
+        <JobTypeBadge type="Gig" />
       </Example>
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">
