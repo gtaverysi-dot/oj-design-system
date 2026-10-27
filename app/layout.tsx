@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Figtree } from "next/font/google"
 
 import "./globals.css"
-import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 // One family for everything. Headings use the same font at SemiBold
@@ -22,8 +21,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={figtree.variable}>
       <body>
+        {/* Each route mounts its own <Toaster /> (the prototype offsets it from its panel). */}
         <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
       </body>
     </html>
   )

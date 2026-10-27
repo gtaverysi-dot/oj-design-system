@@ -13,7 +13,7 @@ const worker = {
     <>
       Full-time work (8 hours/day)
       <br />
-      at $6.25/hour ($1100/month)
+      at $6.25/hr ($1,100/mo)
     </>
   ),
   education: "Bachelors Degree",
@@ -47,7 +47,7 @@ export function WorkerProfileCardSection() {
   title="Graphics Designer / Virtual Assistant"
   avatarSrc={worker.photoUrl}
   idProofScore={93}
-  lookingFor="Full-time work (8 hours/day) at $6.25/hour ($1100/month)"
+  lookingFor="Full-time work (8 hours/day) at $6.25/hr ($1,100/mo)"
   education="Bachelors Degree"
   lastActive="Yesterday"
   description={worker.bio}

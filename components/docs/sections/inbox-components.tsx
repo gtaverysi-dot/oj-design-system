@@ -72,12 +72,12 @@ export function TopNavSection() {
       </Example>
       <Example
         title="Jobseeker"
-        description="Job search, solid green “Job board” (green is the jobseeker side), outline “Payments”."
+        description="Job search, Messages with unread count, solid green “Job board” (green is the jobseeker side), outline “Payments”. When narrow, unread messages put a red dot on the menu button."
         className="block p-0 [&_header]:rounded-t-xl"
         clip={false}
-        code={`<SiteHeader audience="jobseeker" userName="Maria Santos" />`}
+        code={`<SiteHeader audience="jobseeker" userName="Maria Santos" messagesCount={1} />`}
       >
-        <SiteHeader audience="jobseeker" userName="Maria Santos" href="#top-nav" />
+        <SiteHeader audience="jobseeker" userName="Maria Santos" messagesCount={1} href="#top-nav" />
       </Example>
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">

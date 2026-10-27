@@ -1,11 +1,14 @@
 /**
- * Curated unDraw illustrations for OJPH screens. Display data for the docs
+ * Curated unDraw illustrations for OJPH screens (plus the odd `custom` one
+ * drawn to match where unDraw has no fit). Display data for the docs
  * (like tokens.ts) — the SVGs themselves are downloaded per app from
  * undraw.co with the color set to #003399 and saved as /illustrations/<file>.
  */
 export type IllustrationPick = {
-  /** Title exactly as it appears on undraw.co. */
+  /** Title exactly as it appears on undraw.co (or our own name when `custom`). */
   title: string
+  /** Drawn for OJPH in the unDraw style, not an unDraw download — no unDraw link. */
+  custom?: boolean
   file: string
   useFor: string
   size: "sm" | "md" | "lg"
@@ -29,7 +32,7 @@ export const illustrationGroups: { group: string; picks: IllustrationPick[] }[] 
     group: "Jobseeker",
     picks: [
       { title: "Job hunt", file: "job-hunt.svg", useFor: "No jobs match the search filters", size: "md" },
-      { title: "Job offers", file: "job-offers.svg", useFor: "No bookmarked jobs yet", size: "md" },
+      { title: "Saved jobs", file: "saved-jobs.svg", useFor: "No bookmarked jobs yet", size: "md", custom: true },
       { title: "Online resume", file: "online-resume.svg", useFor: "Complete your profile (onboarding)", size: "md" },
       { title: "Message Sent", file: "message-sent.svg", useFor: "Application sent", size: "md" },
       { title: "Money Received", file: "money-received.svg", useFor: "Payment received", size: "md" },

@@ -1,7 +1,17 @@
 "use client"
 
 import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { cn } from "cn"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+
+const toastButton = cn(
+  "h-8! shrink-0 rounded-lg! bg-transparent! px-3! font-sans text-sm! font-semibold!",
+  "transition-colors hover:bg-current/10! active:bg-current/15!",
+  "focus-visible:shadow-none! focus-visible:ring-2! focus-visible:ring-current/30!",
+  // Neutral toasts (no data-type) are dark text on white: the action is brand
+  // blue. Typed toasts take their own tone.
+  "text-primary! in-data-type:text-current!"
+)
 
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
@@ -49,6 +59,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast: "cn-toast font-sans",
+          // Sonner's default action is a black pill. OJPH: a small ghost button
+          // (32px, 8px radius) in the toast's own tone — blue on neutral toasts,
+          // green/red/amber/blue on success/error/warning/info. `!` beats Sonner's
+          // attribute selectors.
+          actionButton: toastButton,
+          cancelButton: cn(toastButton, "font-medium! text-muted-foreground! in-data-type:text-current!"),
         },
       }}
       {...props}

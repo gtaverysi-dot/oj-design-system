@@ -20,6 +20,7 @@ import {
   PinIcon,
   ShieldCheckIcon,
   XIcon,
+  UserRoundIcon,
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -115,6 +116,21 @@ const worker = {
 
 type ProfileProps = { upgraded: boolean }
 
+/** Optional handlers so an app (e.g. the prototype) can route the profile's actions. */
+type ProfileActions = {
+  /** "Message Maria" (upgraded accounts). */
+  onMessage?: () => void
+  /** "Upgrade to contact" / "Upgrade to see" (free accounts). */
+  onUpgrade?: () => void
+  /** Controls with no behaviour in the docs (report, download resume). */
+  onPlaceholderAction?: (label: string) => void
+  /** Controlled Pin (e.g. shared with an app's inbox); the screen keeps its own state when omitted. */
+  pinned?: boolean
+  onPinnedChange?: (pinned: boolean) => void
+}
+
+const ActionsContext = React.createContext<ProfileActions>({})
+
 /* -------------------------------------------------------------------------- */
 /* Shared pieces                                                              */
 /* -------------------------------------------------------------------------- */
@@ -135,11 +151,12 @@ function WorkerName({ upgraded, className }: ProfileProps & { className?: string
   )
 }
 
-function ProfileAvatar({ size = "size-24" }: { size?: string }) {
+/** Free accounts (`hidden`) see a generic person, never the worker's initials. */
+function ProfileAvatar({ size = "size-24", hidden = false }: { size?: string; hidden?: boolean }) {
   return (
     <Avatar className={size}>
-      <AvatarFallback className="bg-blue-100 font-heading text-3xl font-semibold text-primary">
-        {worker.initials}
+      <AvatarFallback className="bg-blue-100 type-h2 text-primary">
+        {hidden ? <UserRoundIcon aria-hidden="true" className="size-1/2" /> : worker.initials}
       </AvatarFallback>
     </Avatar>
   )
@@ -159,22 +176,27 @@ function MetaLine({ className }: { className?: string }) {
 }
 
 function usePin() {
-  const [pinned, setPinned] = React.useState(false)
+  const actions = React.useContext(ActionsContext)
+  const [own, setOwn] = React.useState(false)
+  const controlled = actions.pinned !== undefined
+  const pinned = controlled ? !!actions.pinned : own
   const toggle = () => {
-    setPinned((p) => !p)
+    if (controlled) actions.onPinnedChange?.(!pinned)
+    else setOwn(!pinned)
     toast.success(pinned ? "Removed from pinned workers" : "Added to pinned workers")
   }
   return { pinned, toggle }
 }
 
 function PrimaryAction({ upgraded, className }: ProfileProps & { className?: string }) {
+  const { onMessage, onUpgrade } = React.useContext(ActionsContext)
   return upgraded ? (
-    <Button className={className}>
+    <Button className={className} onClick={onMessage}>
       <MessageSquareIcon data-icon="inline-start" />
       Message {worker.first}
     </Button>
   ) : (
-    <Button variant="highlight" className={className}>
+    <Button variant="highlight" className={className} onClick={onUpgrade}>
       <LockIcon data-icon="inline-start" />
       Upgrade to contact
     </Button>
@@ -204,6 +226,7 @@ function BackgroundCheckButton({ className }: { className?: string }) {
 }
 
 function MoreMenu() {
+  const { onPlaceholderAction } = React.useContext(ActionsContext)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -216,7 +239,7 @@ function MoreMenu() {
           <DropdownMenuItem onSelect={() => toast.success("Profile link copied")}>
             <LinkIcon /> Copy profile link
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => onPlaceholderAction?.("Report profile")}>
             <FlagIcon /> Report profile
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -308,6 +331,7 @@ function Assessments({ columns = "sm:grid-cols-3" }: { columns?: string }) {
 }
 
 function Portfolio({ upgraded }: ProfileProps) {
+  const { onPlaceholderAction } = React.useContext(ActionsContext)
   // Links and file names can reveal identity, so free accounts see them locked.
   if (!upgraded) {
     return (
@@ -356,7 +380,12 @@ function Portfolio({ upgraded }: ProfileProps) {
           <ItemDescription>{worker.resume}</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="ghost" size="icon-xs" aria-label="Download resume">
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Download resume"
+            onClick={() => onPlaceholderAction?.("Download resume")}
+          >
             <DownloadIcon />
           </Button>
         </ItemActions>
@@ -366,6 +395,7 @@ function Portfolio({ upgraded }: ProfileProps) {
 }
 
 function Contact({ upgraded }: ProfileProps) {
+  const { onUpgrade } = React.useContext(ActionsContext)
   if (upgraded) {
     return (
       <dl className="flex flex-col gap-3">
@@ -392,7 +422,7 @@ function Contact({ upgraded }: ProfileProps) {
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/60 p-4 text-center">
         <LockIcon aria-hidden="true" className="size-5 text-primary" />
         <p className="type-label">Contact details are for upgraded accounts</p>
-        <Button variant="highlight" size="sm">
+        <Button variant="highlight" size="sm" onClick={onUpgrade}>
           Upgrade to see
         </Button>
       </div>
@@ -424,7 +454,18 @@ function Section({
 /* A — Summary sidebar                                                        */
 /* -------------------------------------------------------------------------- */
 
-export function WorkerProfileSidebar({ upgraded }: ProfileProps) {
+export function WorkerProfileSidebar({
+  upgraded,
+  ...actions
+}: ProfileProps & ProfileActions) {
+  return (
+    <ActionsContext.Provider value={actions}>
+      <WorkerProfileSidebarLayout upgraded={upgraded} />
+    </ActionsContext.Provider>
+  )
+}
+
+function WorkerProfileSidebarLayout({ upgraded }: ProfileProps) {
   const { pinned, toggle } = usePin()
   const [rating, setRating] = React.useState(0)
 
@@ -434,7 +475,7 @@ export function WorkerProfileSidebar({ upgraded }: ProfileProps) {
         <Card className="@3xl/profile:sticky @3xl/profile:top-20">
           <CardContent className="flex flex-col gap-6">
             <div className="flex flex-col items-center gap-3 text-center">
-              <ProfileAvatar />
+              <ProfileAvatar hidden={!upgraded} />
               <div className="flex flex-col items-center gap-1">
                 <h2 className="type-h4">
                   <WorkerName upgraded={upgraded} />
@@ -490,7 +531,18 @@ export function WorkerProfileSidebar({ upgraded }: ProfileProps) {
 /* B — Header + tabs                                                          */
 /* -------------------------------------------------------------------------- */
 
-export function WorkerProfileTabs({ upgraded }: ProfileProps) {
+export function WorkerProfileTabs({
+  upgraded,
+  ...actions
+}: ProfileProps & ProfileActions) {
+  return (
+    <ActionsContext.Provider value={actions}>
+      <WorkerProfileTabsLayout upgraded={upgraded} />
+    </ActionsContext.Provider>
+  )
+}
+
+function WorkerProfileTabsLayout({ upgraded }: ProfileProps) {
   const { pinned, toggle } = usePin()
   const tiles = [
     { label: "Rate", value: worker.rate, hint: worker.monthly },
@@ -506,7 +558,7 @@ export function WorkerProfileTabs({ upgraded }: ProfileProps) {
         <div className="flex flex-col gap-4 px-6 pb-6">
           <div className="-mt-12 flex flex-wrap items-end justify-between gap-4">
             <div className="rounded-full ring-4 ring-card">
-              <ProfileAvatar />
+              <ProfileAvatar hidden={!upgraded} />
             </div>
             <div className="flex flex-wrap gap-3">
               <PinButton pinned={pinned} onToggle={toggle} />
@@ -634,18 +686,60 @@ function MatchRow({ ok, children }: { ok: boolean; children: React.ReactNode }) 
   )
 }
 
-export function WorkerProfileMatch({ upgraded }: ProfileProps) {
+/** The host app's own job post, preselected in the comparison (e.g. the job the worker applied to). */
+type CurrentJob = { title: string; skill?: string; salary?: string }
+
+export function WorkerProfileMatch({
+  upgraded,
+  currentJob,
+  ...actions
+}: ProfileProps & ProfileActions & { currentJob?: CurrentJob }) {
+  return (
+    <ActionsContext.Provider value={actions}>
+      <WorkerProfileMatchLayout upgraded={upgraded} currentJob={currentJob} />
+    </ActionsContext.Provider>
+  )
+}
+
+type JobPost = (typeof jobPosts)[JobKey] | {
+  title: string
+  required: string[]
+  budget: string
+  withinBudget: boolean
+  type: string
+  fullTime: boolean
+}
+
+/** Job posts to compare with: the docs samples, plus the host's job first when it isn't one of them. */
+function jobOptions(current?: CurrentJob): { posts: Record<string, JobPost>; initial: string } {
+  if (!current) return { posts: jobPosts, initial: "design" }
+  const existing = (Object.keys(jobPosts) as JobKey[]).find((k) => jobPosts[k].title === current.title)
+  if (existing) return { posts: jobPosts, initial: existing }
+  const pay = Number(current.salary?.replace(/[^\d.]/g, "") || 0)
+  const own: JobPost = {
+    title: current.title,
+    required: [...new Set([current.skill ?? "Social Media Marketing", "Canva", "Copywriting"])],
+    budget: current.salary ?? "not set",
+    withinBudget: pay >= 1100,
+    type: "Full-time",
+    fullTime: true,
+  }
+  return { posts: { current: own, ...jobPosts }, initial: "current" }
+}
+
+function WorkerProfileMatchLayout({ upgraded, currentJob }: ProfileProps & { currentJob?: CurrentJob }) {
   const { pinned, toggle } = usePin()
-  const [job, setJob] = React.useState<JobKey>("design")
-  const post = jobPosts[job]
+  const { posts, initial } = React.useMemo(() => jobOptions(currentJob), [currentJob])
+  const [job, setJob] = React.useState(initial)
+  const post = posts[job] ?? posts[initial]
   const matched = post.required.filter((r) => worker.skills.some((s) => s.name === r))
 
   return (
     <div className="@container/profile flex flex-col gap-6">
       <Card>
         <CardContent className="flex flex-wrap items-center gap-4">
-          <ProfileAvatar size="size-16" />
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <ProfileAvatar size="size-16" hidden={!upgraded} />
+          <div className="flex min-w-56 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="type-h4">
                 <WorkerName upgraded={upgraded} />
@@ -670,15 +764,15 @@ export function WorkerProfileMatch({ upgraded }: ProfileProps) {
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
           <div data-density="compact" className="max-w-md">
-            <Select value={job} onValueChange={(v) => setJob(v as JobKey)}>
+            <Select value={job} onValueChange={setJob}>
               <SelectTrigger aria-label="Compare with job post">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper">
                 <SelectGroup>
-                  {(Object.keys(jobPosts) as JobKey[]).map((k) => (
+                  {Object.keys(posts).map((k) => (
                     <SelectItem key={k} value={k}>
-                      {jobPosts[k].title}
+                      {posts[k].title}
                     </SelectItem>
                   ))}
                 </SelectGroup>

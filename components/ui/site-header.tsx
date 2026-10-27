@@ -3,6 +3,7 @@
 import * as React from "react"
 import {
   BanknoteIcon,
+  BookmarkIcon,
   ChevronDownIcon,
   CircleHelpIcon,
   FileTextIcon,
@@ -63,16 +64,19 @@ import {
  * SiteHeader — the OnlineJobs.ph top bar in its three states.
  *
  *   audience="public"     logged out: nav + Post a job / Find jobs + Log in / Sign up
- *   audience="employer"   logo, talent search, nav with Messages count, Post a job, Account
- *     plan="pro"          (default) full nav, including Pricing
+ *   audience="employer"   logo, talent search, Pricing + Messages (with count), Post a job, Account
+ *     plan="pro"          (default) nav includes Pricing
  *     plan="premium"      same, minus Pricing — they’re already on the top plan
- *   audience="jobseeker"  job search, Job board, Payments, Account
+ *                         (Timeproof lives in the Account menu, not the bar)
+ *   audience="jobseeker"  job search, How it works + Messages (with count), Job board, Payments, Account
  *
- * Jobseeker Account menu: name + role, then Dashboard · My Profile · Job Applications ·
- * Bookmarked Jobs · Account Settings · Support, then Log out.
+ * Jobseeker Account menu: name + role, then Dashboard · My Profile · My applications ·
+ * Saved jobs · Account Settings · Support, then Log out.
  * Responds to its own width (container queries): nav links from 64rem; the
- * search appears when there’s room (jobseeker 64rem, employer 80rem); below
+ * search appears with them (64rem for both jobseeker and employer); below
  * that everything moves into a menu sheet.
+ * Below 64rem, `messagesCount > 0` puts a red dot on the menu trigger (and
+ * names the count in its label), since Messages is hidden in the sheet.
  * `href` overrides every link (useful for demos); omit it for real routes.
  * `logoSrc` points at the official logo (every header). The registry
  * can't ship images — copy `public/brand/onlinejobs-logo.png` into your app.
@@ -109,12 +113,10 @@ const config: Record<
   },
   employer: {
     search: "Search for talent",
-    searchAt: "@7xl/topnav:block",
+    searchAt: "@5xl/topnav:block",
     links: [
       { label: "Pricing", href: "/pricing" },
       { label: "Messages", href: "/messages" },
-      { label: "Education", href: "/education" },
-      { label: "Timeproof", href: "/timeproof" },
     ],
     account: [
       [{ label: "Need help hiring?", href: "/help/hiring", icon: CircleHelpIcon }],
@@ -136,13 +138,16 @@ const config: Record<
   jobseeker: {
     search: "Search for a job title or company",
     searchAt: "@5xl/topnav:block",
-    links: [{ label: "How it works", href: "/how-it-works" }],
+    links: [
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Messages", href: "/messages" },
+    ],
     account: [
       [
         { label: "Dashboard", href: "/dashboard", icon: HomeIcon },
         { label: "My Profile", href: "/profile", icon: UserIcon },
-        { label: "Job Applications", href: "/applications", icon: FileTextIcon },
-        { label: "Bookmarked Jobs", href: "/bookmarks", icon: HeartIcon },
+        { label: "My applications", href: "/applications", icon: FileTextIcon },
+        { label: "Saved jobs", href: "/saved-jobs", icon: BookmarkIcon },
         { label: "Account Settings", href: "/settings", icon: SettingsIcon },
         { label: "Support", href: "/support", icon: MessageSquareTextIcon },
       ],
@@ -200,6 +205,17 @@ function LinkLabel({ label, count }: { label: string; count?: number }) {
         </Badge>
       ) : null}
     </>
+  )
+}
+
+/** Small red dot on the menu trigger while Messages has unread conversations. */
+function UnreadDot() {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="site-header-unread-dot"
+      className="absolute top-2 right-2 size-2 rounded-full bg-destructive ring-2 ring-background"
+    />
   )
 }
 
@@ -269,6 +285,7 @@ function SiteHeader({
   /** Employer plan. Premium hides the Pricing link. */
   plan?: "pro" | "premium"
   active?: string
+  /** Unread conversations, shown as a count on Messages (employer and jobseeker). */
   messagesCount?: number
   userName?: string
   /** Official logo URL. */
@@ -286,6 +303,9 @@ function SiteHeader({
       : config[audience].links
   const link = (to: string) => href ?? to
   const loggedIn = audience !== "public"
+  // Messages is hidden in the menu sheet below 64rem, so the trigger carries the signal.
+  const unread = links.some((l) => l.label === "Messages") ? messagesCount : 0
+  const navRef = React.useRef<HTMLElement>(null)
   const initials = userName
     .split(" ")
     .map((w) => w[0])
@@ -298,11 +318,26 @@ function SiteHeader({
         {/* Menu sheet for narrow widths */}
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label="Open menu" className="@5xl/topnav:hidden">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={unread ? `Menu, ${unread} unread conversation${unread === 1 ? "" : "s"}` : "Open menu"}
+              className="relative @5xl/topnav:hidden"
+            >
               <MenuIcon />
+              {unread ? <UnreadDot /> : null}
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-80">
+          <SheetContent
+            side="left"
+            className="w-80"
+            // Focus the first link, not the search field: on phones that
+            // would pop the keyboard over the menu.
+            onOpenAutoFocus={(e) => {
+              e.preventDefault()
+              navRef.current?.querySelector<HTMLElement>("a")?.focus()
+            }}
+          >
             <SheetHeader>
               <SheetTitle>
                 <OjWordmark />
@@ -310,7 +345,7 @@ function SiteHeader({
             </SheetHeader>
             <div className="flex flex-col gap-4 px-4">
               {search && <Search id={`${audience}-search-mobile`} placeholder={search} />}
-              <nav aria-label="Main" className="flex flex-col gap-1">
+              <nav ref={navRef} aria-label="Main" className="flex flex-col gap-1">
                 {links.flatMap((l): { label: string; href: string }[] => l.children ?? [l]).map((l) => (
                   <a
                     key={l.label}
@@ -335,7 +370,7 @@ function SiteHeader({
         </a>
 
         {search && (
-          <div className={cn("hidden w-full", audience === "employer" ? "max-w-60" : "max-w-xs", searchAt)}>
+          <div className={cn("hidden w-full max-w-xs", searchAt)}>
             <Search id={`${audience}-search`} placeholder={search} />
           </div>
         )}

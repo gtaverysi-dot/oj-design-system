@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { Toaster } from "@/components/ui/sonner"
 import { ButtonsSection } from "@/components/docs/sections/buttons"
 import { ColorsSection } from "@/components/docs/sections/colors"
 import {
@@ -117,6 +118,9 @@ export default function Page() {
             <Badge variant="highlight" className="hidden sm:inline-flex">
               v0.1
             </Badge>
+            <Button asChild size="xs" variant="outline">
+              <a href="/prototype">Prototype</a>
+            </Button>
             <Button asChild size="xs" variant="secondary">
               <a href="#for-ai">Install</a>
             </Button>
@@ -244,6 +248,7 @@ export default function Page() {
           </footer>
         </main>
       </div>
+      <Toaster />
     </div>
   )
 }

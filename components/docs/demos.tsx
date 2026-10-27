@@ -182,6 +182,7 @@ export function ToastDemo() {
         onClick={() =>
           toast.success("Application sent", {
             description: "The employer will see it right away.",
+            action: { label: "View", onClick: () => {} },
           })
         }
       >
@@ -194,6 +195,7 @@ export function ToastDemo() {
         onClick={() =>
           toast.error("Payment failed", {
             description: "Check your card details and try again.",
+            action: { label: "Try again", onClick: () => {} },
           })
         }
       >
@@ -204,7 +206,9 @@ export function ToastDemo() {
         className="border-warning-border bg-warning-subtle text-warning hover:bg-warning-border"
         size="sm"
         onClick={() =>
-          toast.warning("Your job post expires in 3 days")
+          toast.warning("Your job post expires in 3 days", {
+            action: { label: "Renew", onClick: () => {} },
+          })
         }
       >
         Warning
@@ -213,7 +217,9 @@ export function ToastDemo() {
         variant="outline"
         className="border-info-border bg-info-subtle text-info hover:bg-info-border"
         size="sm"
-        onClick={() => toast.info("New applicants since your last visit: 12")}
+        onClick={() => toast.info("New applicants since your last visit: 12", {
+            action: { label: "Review", onClick: () => {} },
+          })}
       >
         Info
       </Button>
@@ -221,7 +227,12 @@ export function ToastDemo() {
         variant="outline"
         className="border-border text-foreground hover:bg-muted"
         size="sm"
-        onClick={() => toast("Draft saved")}
+        onClick={() =>
+          toast("Job post archived", {
+            action: { label: "Undo", onClick: () => toast("Job post restored") },
+            cancel: { label: "Dismiss", onClick: () => {} },
+          })
+        }
       >
         Neutral
       </Button>

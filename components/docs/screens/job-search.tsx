@@ -109,9 +109,9 @@ import { Textarea } from "@/components/ui/textarea"
 /* Sample data                                                                */
 /* -------------------------------------------------------------------------- */
 
-type Category = "design" | "va" | "dev" | "support" | "marketing" | "writing"
+export type Category = "design" | "va" | "dev" | "support" | "marketing" | "writing"
 
-const details: Record<Category, { does: string[]; needs: string[] }> = {
+export const details: Record<Category, { does: string[]; needs: string[] }> = {
   design: {
     does: ["Design social posts, ads and email graphics each week", "Keep every asset on-brand using our style guide", "Turn rough briefs into two or three options fast"],
     needs: ["2+ years of design work with a portfolio", "Confident in Figma or Canva", "Good written English for async feedback"],
@@ -138,7 +138,7 @@ const details: Record<Category, { does: string[]; needs: string[] }> = {
   },
 }
 
-type Job = {
+export type Job = {
   id: string
   title: string
   category: Category
@@ -157,11 +157,11 @@ type Job = {
   employerInfo: { memberSince: string; jobsPosted: number; hires: number; lastActive: string }
 }
 
-const jobs: Job[] = [
-  { id: "j1", title: "Graphic Designer for E-commerce Brand", category: "design", employer: "Brightside Goods", verified: true, location: "Austin, USA", type: "Full-time", salaryMonthly: 1000, salary: "$900–$1,100/mo", hours: "8 hrs/day", postedDays: 0, posted: "2026-09-29 13:45:03", excerpt: "We sell home goods online and need a designer to own our social graphics, product images and email banners.", skills: ["Graphic Design", "Canva", "Figma", "Photoshop", "Email Design"], applicants: 18, employerInfo: { memberSince: "2020", jobsPosted: 14, hires: 9, lastActive: "Today" } },
+export const jobs: Job[] = [
+  { id: "j1", title: "Graphic Designer for E-commerce Brand", category: "design", employer: "Brightside Goods", verified: true, location: "Austin, USA", type: "Full-time", salaryMonthly: 1000, salary: "$900–$1,100/mo", hours: "8 hrs/day", postedDays: 0, posted: "2026-09-29 07:45:03", excerpt: "We sell home goods online and need a designer to own our social graphics, product images and email banners.", skills: ["Graphic Design", "Canva", "Figma", "Photoshop", "Email Design"], applicants: 18, employerInfo: { memberSince: "2020", jobsPosted: 14, hires: 9, lastActive: "Today" } },
   { id: "j2", title: "Executive Virtual Assistant (US hours)", category: "va", employer: "Northwind Consulting", verified: true, location: "Denver, USA", type: "Full-time", salaryMonthly: 900, salary: "$800–$1,000/mo", hours: "8 hrs/day", postedDays: 1, posted: "2026-09-28 16:22:41", excerpt: "Support our founder with inbox, calendar, travel and client follow-ups. Long-term role for the right person.", skills: ["Virtual Assistant", "Google Workspace", "Calendar Management", "CRM"], applicants: 42, employerInfo: { memberSince: "2018", jobsPosted: 22, hires: 15, lastActive: "Yesterday" } },
   { id: "j3", title: "React Developer for SaaS Dashboard", category: "dev", employer: "Metric Labs", verified: true, location: "Toronto, Canada", type: "Full-time", salaryMonthly: 1800, salary: "$1,600–$2,000/mo", hours: "8 hrs/day", postedDays: 2, posted: "2026-09-27 14:18:52", excerpt: "Join a small team building analytics dashboards. You’ll ship features weekly and work directly with the founder.", skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Git", "REST APIs"], applicants: 27, employerInfo: { memberSince: "2021", jobsPosted: 6, hires: 4, lastActive: "Today" } },
-  { id: "j4", title: "Customer Support Specialist — Live Chat", category: "support", employer: "Pawprint Supply Co.", verified: false, location: "Sydney, Australia", type: "Part-time", salaryMonthly: 550, salary: "$500–$600/mo", hours: "4 hrs/day", postedDays: 0, posted: "2026-09-29 10:12:36", excerpt: "Answer chats and emails for our pet supplies store. Friendly, fast, and clear writers only.", skills: ["Customer Service", "Zendesk", "Shopify", "Live Chat"], applicants: 35, employerInfo: { memberSince: "2022", jobsPosted: 3, hires: 2, lastActive: "Today" } },
+  { id: "j4", title: "Customer Support Specialist — Live Chat", category: "support", employer: "Pawprint Supply Co.", verified: false, location: "Sydney, Australia", type: "Part-time", salaryMonthly: 550, salary: "$500–$600/mo", hours: "4 hrs/day", postedDays: 0, posted: "2026-09-29 06:12:36", excerpt: "Answer chats and emails for our pet supplies store. Friendly, fast, and clear writers only.", skills: ["Customer Service", "Zendesk", "Shopify", "Live Chat"], applicants: 35, employerInfo: { memberSince: "2022", jobsPosted: 3, hires: 2, lastActive: "Today" } },
   { id: "j5", title: "Social Media Manager", category: "marketing", employer: "Glow Skin Studio", verified: true, location: "London, UK", type: "Part-time", salaryMonthly: 650, salary: "$600–$700/mo", hours: "4 hrs/day", postedDays: 4, posted: "2026-09-25 17:03:28", excerpt: "Plan and post content for a growing skincare brand across Instagram and TikTok. Must love short-form video.", skills: ["Social Media Marketing", "Instagram", "TikTok", "Canva", "Copywriting"], applicants: 51, employerInfo: { memberSince: "2019", jobsPosted: 11, hires: 7, lastActive: "2 days ago" } },
   { id: "j6", title: "SEO Blog Writer", category: "writing", employer: "Trailhead Media", verified: true, location: "Seattle, USA", type: "Gig", salaryMonthly: 400, salary: "$40 per article", hours: "Flexible", postedDays: 6, posted: "2026-09-23 07:55:41", excerpt: "Write outdoor and travel articles from our outlines. Paid per article, around 10 articles a month.", skills: ["Content Writing", "SEO", "WordPress"], applicants: 22, employerInfo: { memberSince: "2020", jobsPosted: 8, hires: 5, lastActive: "Today" } },
   { id: "j7", title: "Admin Assistant for Real Estate Team", category: "va", employer: "Keystone Realty", verified: false, location: "Phoenix, USA", type: "Full-time", salaryMonthly: 750, salary: "$700–$800/mo", hours: "8 hrs/day", postedDays: 9, posted: "2026-09-20 09:30:12", excerpt: "Keep listings, contracts and our CRM up to date for a busy team of five agents.", skills: ["Virtual Assistant", "Data Entry", "CRM", "Google Sheets"], applicants: 60, employerInfo: { memberSince: "2017", jobsPosted: 19, hires: 12, lastActive: "4 days ago" } },
@@ -172,9 +172,9 @@ const jobs: Job[] = [
   { id: "j12", title: "Technical Writer for API Docs", category: "writing", employer: "Metric Labs", verified: true, location: "Toronto, Canada", type: "Part-time", salaryMonthly: 800, salary: "$750–$850/mo", hours: "4 hrs/day", postedDays: 8, posted: "2026-09-21 08:14:59", excerpt: "Write clear guides and API reference docs for developers using our analytics platform.", skills: ["Technical Writing", "Markdown", "APIs"], applicants: 9, employerInfo: { memberSince: "2021", jobsPosted: 6, hires: 4, lastActive: "Today" } },
 ]
 
-const skillFilters = ["Virtual Assistant", "Graphic Design", "Customer Service", "React", "WordPress", "Social Media Marketing"]
+export const skillFilters = ["Virtual Assistant", "Graphic Design", "Customer Service", "React", "WordPress", "Social Media Marketing"]
 
-type Filters = {
+export type Filters = {
   keyword: string
   types: string[]
   minSalary: string
@@ -183,9 +183,9 @@ type Filters = {
   hideApplied: boolean
 }
 
-const emptyFilters: Filters = { keyword: "", types: [], minSalary: "any", posted: "any", skills: [], hideApplied: false }
+export const emptyFilters: Filters = { keyword: "", types: [], minSalary: "any", posted: "any", skills: [], hideApplied: false }
 
-function initials(name: string) {
+export function initials(name: string) {
   return name
     .split(" ")
     .map((w) => w[0])
@@ -197,7 +197,7 @@ function initials(name: string) {
 /* Filters                                                                    */
 /* -------------------------------------------------------------------------- */
 
-function JobFilters({
+export function JobFilters({
   filters,
   onChange,
   idPrefix,
@@ -289,7 +289,7 @@ function JobFilters({
   )
 }
 
-function activeChips(f: Filters): { label: string; clear: (f: Filters) => Filters }[] {
+export function activeChips(f: Filters): { label: string; clear: (f: Filters) => Filters }[] {
   const chips: { label: string; clear: (f: Filters) => Filters }[] = []
   if (f.keyword) chips.push({ label: `“${f.keyword}”`, clear: (x) => ({ ...x, keyword: "" }) })
   f.types.forEach((t) => chips.push({ label: t, clear: (x) => ({ ...x, types: x.types.filter((v) => v !== t) }) }))
@@ -304,16 +304,21 @@ function activeChips(f: Filters): { label: string; clear: (f: Filters) => Filter
 /* Job post view                                                              */
 /* -------------------------------------------------------------------------- */
 
-type ApplyState = {
+export type ApplyState = {
   applied: Record<string, number>
   saved: Set<string>
   balance: number
 }
 
-function useJobseekerState(): [ApplyState, {
+export type JobseekerActions = {
   apply: (id: string, points: number) => void
   toggleSave: (id: string, title: string) => void
-}] {
+}
+
+/** Shared apply/save state. The prototype passes its own via the `jobseeker` prop. */
+export type Jobseeker = [ApplyState, JobseekerActions]
+
+function useJobseekerState(): Jobseeker {
   const [state, setState] = React.useState<ApplyState>({
     applied: { j7: 2 },
     saved: new Set(["j3"]),
@@ -427,19 +432,68 @@ function ApplyDialog({
   )
 }
 
-function JobPostView({
+export function JobPostView({
   job,
   state,
   actions,
   onBack,
   onOpenJob,
+  onApplied,
+  applyBlock,
+  applyDisabled = false,
+  canSave = true,
+  closed = false,
+  formatPosted,
+  formatLastActive,
 }: {
   job: Job
   state: ApplyState
-  actions: ReturnType<typeof useJobseekerState>[1]
+  actions: JobseekerActions
   onBack?: () => void
   onOpenJob?: (id: string) => void
+  /** Called after an application is sent (after `actions.apply`). */
+  onApplied?: (id: string, points: number) => void
+  /**
+   * Why the jobseeker can't apply (e.g. an Alert: job closed, no points,
+   * profile unfinished). Shown above the actions and replaces Apply, unless
+   * `applyDisabled` keeps a disabled Apply button in place.
+   */
+  applyBlock?: React.ReactNode
+  /** With `applyBlock`: show Apply, disabled, instead of hiding it. */
+  applyDisabled?: boolean
+  /** false: hide Save (e.g. a closed job). */
+  canSave?: boolean
+  /** The job no longer takes applications: the applicant count reads as final ("51 applied"). */
+  closed?: boolean
+  /** Format a job's "posted" value for display (the docs show the raw timestamp). */
+  formatPosted?: (posted: string) => string
+  /** Format the employer's "last active" value (e.g. relative → absolute dates). */
+  formatLastActive?: (lastActive: string) => string
 }) {
+  const fmt = formatPosted ?? ((posted: string) => posted)
+  // With Apply hidden and nothing to save, Share and More sit in the header instead of a row of their own.
+  const hasButtons = !applyBlock || applyDisabled || canSave
+  const iconActions = (
+    <>
+      <Button variant="ghost" size="icon" aria-label="Copy link to job" onClick={() => toast.success("Job link copied")}>
+        <Share2Icon />
+      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label="More actions">
+            <MoreHorizontalIcon />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuGroup>
+            <DropdownMenuItem onSelect={() => toast("Thanks — we’ll review this job")}>
+              <FlagIcon /> Report this job
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
+  )
   const appliedPoints = state.applied[job.id]
   const saved = state.saved.has(job.id)
   const d = details[job.category]
@@ -462,7 +516,7 @@ function JobPostView({
                 {initials(job.employer)}
               </AvatarFallback>
             </Avatar>
-            <div className="flex min-w-0 flex-col">
+            <div className="flex min-w-0 flex-1 flex-col">
               <span className="flex items-center gap-1 type-label">
                 {job.employer}
                 {job.verified && <BadgeCheckIcon aria-label="Verified employer" className="size-4 text-primary" />}
@@ -471,53 +525,56 @@ function JobPostView({
                 <MapPinIcon aria-hidden="true" className="size-3.5" /> {job.location}
               </span>
             </div>
+            {!hasButtons && <div className="-mr-2 flex shrink-0 items-center">{iconActions}</div>}
           </div>
 
           <div className="flex flex-col gap-3">
             <h2 className="type-h2">{job.title}</h2>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="type-h5">{job.salary}</span>
-              <JobTypeBadge type={job.type} />
-              <span className="type-body-sm text-muted-foreground">{job.hours}</span>
-              <span aria-hidden="true" className="text-muted-foreground">·</span>
-              <span className="type-body-sm text-muted-foreground">Posted on {job.posted}</span>
+            {/* Each item carries its own leading gap; the one that starts a line has its "·" clipped, so it never dangles. */}
+            <div className="overflow-hidden">
+              <div className="-ml-4 flex flex-wrap items-center gap-y-2 *:pl-4">
+                <span className="type-h5">{job.salary}</span>
+                <span className="flex">
+                  <JobTypeBadge type={job.type} />
+                </span>
+                <span className="type-body-sm text-muted-foreground">{job.hours}</span>
+                <span className="relative type-body-sm text-muted-foreground before:absolute before:left-1.5 before:content-['·']">
+                  Posted on {fmt(job.posted)}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {appliedPoints ? (
-              <div
-                role="status"
-                className="flex h-12 items-center gap-2 rounded-xl border border-success-border bg-success-subtle px-4 type-body font-semibold text-success"
-              >
-                <CheckIcon aria-hidden="true" className="size-5" />
-                Applied · {appliedPoints} AP spent
-              </div>
-            ) : (
-              <ApplyDialog job={job} balance={state.balance} onApply={(p) => actions.apply(job.id, p)} />
-            )}
-            <Button variant="outline" aria-pressed={saved} onClick={() => actions.toggleSave(job.id, job.title)}>
-              <BookmarkIcon data-icon="inline-start" className={saved ? "fill-current" : undefined} />
-              {saved ? "Saved" : "Save"}
-            </Button>
-            <Button variant="ghost" size="icon" aria-label="Copy link to job" onClick={() => toast.success("Job link copied")}>
-              <Share2Icon />
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="More actions">
-                  <MoreHorizontalIcon />
+          {applyBlock}
+
+          {hasButtons && (
+            <div className="flex flex-wrap items-center gap-3">
+              {applyBlock ? (
+                applyDisabled ? <Button disabled>Apply now</Button> : null
+              ) : appliedPoints ? (
+                <div
+                  role="status"
+                  className="flex h-12 items-center gap-2 rounded-xl border border-success-border bg-success-subtle px-4 type-body font-semibold text-success"
+                >
+                  <CheckIcon aria-hidden="true" className="size-5" />
+                  Applied · {appliedPoints} AP spent
+                </div>
+              ) : (
+                <ApplyDialog job={job} balance={state.balance} onApply={(p) => {
+                    actions.apply(job.id, p)
+                    onApplied?.(job.id, p)
+                  }}
+                />
+              )}
+              {canSave && (
+                <Button variant="outline" aria-pressed={saved} onClick={() => actions.toggleSave(job.id, job.title)}>
+                  <BookmarkIcon data-icon="inline-start" className={saved ? "fill-current" : undefined} />
+                  {saved ? "Saved" : "Save"}
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuGroup>
-                  <DropdownMenuItem>
-                    <FlagIcon /> Report this job
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+              )}
+              {iconActions}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -563,8 +620,8 @@ function JobPostView({
                 <DetailItem icon={CircleDollarSignIcon} label="Pay">{job.salary}</DetailItem>
                 <DetailItem icon={ClockIcon} label="Hours">{job.hours}</DetailItem>
                 <DetailItem icon={BriefcaseIcon} label="Employment type">{job.type}</DetailItem>
-                <DetailItem icon={CalendarIcon} label="Posted">{job.posted}</DetailItem>
-                <DetailItem icon={UsersIcon} label="Applicants">{job.applicants} so far</DetailItem>
+                <DetailItem icon={CalendarIcon} label="Posted">{fmt(job.posted)}</DetailItem>
+                <DetailItem icon={UsersIcon} label="Applicants">{job.applicants} {closed ? "applied" : "so far"}</DetailItem>
               </DetailList>
             </CardContent>
           </Card>
@@ -590,7 +647,9 @@ function JobPostView({
                 <DetailItem icon={CalendarIcon} label="Member since">{job.employerInfo.memberSince}</DetailItem>
                 <DetailItem icon={BriefcaseIcon} label="Jobs posted">{job.employerInfo.jobsPosted}</DetailItem>
                 <DetailItem icon={UserCheckIcon} label="Hires made">{job.employerInfo.hires}</DetailItem>
-                <DetailItem icon={ClockIcon} label="Last active">{job.employerInfo.lastActive}</DetailItem>
+                <DetailItem icon={ClockIcon} label="Last active">
+                  {formatLastActive ? formatLastActive(job.employerInfo.lastActive) : job.employerInfo.lastActive}
+                </DetailItem>
               </DetailList>
             </CardContent>
           </Card>
@@ -618,7 +677,7 @@ function JobPostView({
                 employer={j.employer}
                 type={j.type}
                 salary={j.salary}
-                posted={j.posted}
+                posted={fmt(j.posted)}
                 excerpt={j.excerpt}
                 skills={j.skills}
                 isNew={j.postedDays === 0}
@@ -650,12 +709,16 @@ const PAGE_SIZE = 5
 function Frame({
   anchor,
   showSearch = true,
+  framed = true,
   children,
 }: {
   anchor: string
   showSearch?: boolean
+  /** false: no border or header — the host page supplies its own chrome. */
+  framed?: boolean
   children: React.ReactNode
 }) {
+  if (!framed) return <div className="@container/jobs flex flex-col gap-6">{children}</div>
   return (
     <div className="@container/jobs overflow-hidden rounded-xl border bg-background">
       <SiteHeader audience="jobseeker" userName="Maria Santos" showSearch={showSearch} href={`#${anchor}`} />
@@ -666,8 +729,31 @@ function Frame({
   )
 }
 
-export function JobSearchScreen() {
-  const [state, actions] = useJobseekerState()
+type ScreenProps = {
+  /** External apply/save state (the prototype shares one across pages). */
+  jobseeker?: Jobseeker
+  /** false: drop the docs frame (border + header). */
+  framed?: boolean
+  onApplied?: (id: string, points: number) => void
+  /** Format a job's "posted" value for display (the docs show the raw timestamp). */
+  formatPosted?: (posted: string) => string
+}
+
+export function JobSearchScreen({
+  jobseeker,
+  framed = true,
+  onApplied,
+  onOpenJob,
+  formatPosted,
+  titleAs: Title = "h2",
+}: ScreenProps & {
+  /** Open a job somewhere else instead of in place. */
+  onOpenJob?: (id: string) => void
+  /** Heading level for "Find remote work" — h1 when the screen is the whole page. */
+  titleAs?: "h1" | "h2"
+} = {}) {
+  const own = useJobseekerState()
+  const [state, actions] = jobseeker ?? own
   const [filters, setFilters] = React.useState<Filters>(emptyFilters)
   const [draft, setDraft] = React.useState("")
   const [sort, setSort] = React.useState("recent")
@@ -705,23 +791,25 @@ export function JobSearchScreen() {
   const job = openJob ? jobs.find((j) => j.id === openJob) : undefined
   if (job) {
     return (
-      <Frame anchor="job-search">
+      <Frame anchor="job-search" framed={framed}>
         <JobPostView
           job={job}
           state={state}
           actions={actions}
           onBack={() => setOpenJob(null)}
           onOpenJob={setOpenJob}
+          onApplied={onApplied}
+          formatPosted={formatPosted}
         />
       </Frame>
     )
   }
 
   return (
-    <Frame anchor="job-search" showSearch={false}>
+    <Frame anchor="job-search" showSearch={false} framed={framed}>
       <div ref={topRef} className="flex scroll-mt-24 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="type-h2">Find remote work</h2>
+          <Title className="type-h2">Find remote work</Title>
           <p className="type-body-lg text-muted-foreground">
             Full-time, part-time and project jobs from employers around the world.
           </p>
@@ -864,7 +952,7 @@ export function JobSearchScreen() {
                   employer={j.employer}
                   type={j.type}
                   salary={j.salary}
-                  posted={j.posted}
+                  posted={formatPosted ? formatPosted(j.posted) : j.posted}
                   excerpt={j.excerpt}
                   skills={j.skills}
                   isNew={j.postedDays === 0}
@@ -872,7 +960,8 @@ export function JobSearchScreen() {
                   onSavedChange={() => actions.toggleSave(j.id, j.title)}
                   onOpen={(e) => {
                     e.preventDefault()
-                    setOpenJob(j.id)
+                    if (onOpenJob) onOpenJob(j.id)
+                    else setOpenJob(j.id)
                   }}
                 />
               ))}
@@ -927,13 +1016,46 @@ export function JobSearchScreen() {
   )
 }
 
-export function JobPostScreen() {
-  const [state, actions] = useJobseekerState()
-  const [id, setId] = React.useState("j3")
+export function JobPostScreen({
+  jobseeker,
+  framed = true,
+  onApplied,
+  jobId,
+  onOpenJob,
+  onBack,
+  applyBlock,
+  applyDisabled,
+  canSave,
+  closed,
+  formatPosted,
+  formatLastActive,
+}: ScreenProps & {
+  /** Controlled job id; omit to let the screen manage it. */
+  jobId?: string
+  onOpenJob?: (id: string) => void
+  onBack?: () => void
+} & Pick<React.ComponentProps<typeof JobPostView>, "applyBlock" | "applyDisabled" | "canSave" | "closed" | "formatLastActive"> = {}) {
+  const own = useJobseekerState()
+  const [state, actions] = jobseeker ?? own
+  const [ownId, setOwnId] = React.useState("j3")
+  const id = jobId ?? ownId
   const job = jobs.find((j) => j.id === id) ?? jobs[0]
   return (
-    <Frame anchor="job-post">
-      <JobPostView job={job} state={state} actions={actions} onOpenJob={setId} />
+    <Frame anchor="job-post" framed={framed}>
+      <JobPostView
+        job={job}
+        state={state}
+        actions={actions}
+        onOpenJob={onOpenJob ?? setOwnId}
+        onBack={onBack}
+        onApplied={onApplied}
+        applyBlock={applyBlock}
+        applyDisabled={applyDisabled}
+        canSave={canSave}
+        closed={closed}
+        formatPosted={formatPosted}
+        formatLastActive={formatLastActive}
+      />
     </Frame>
   )
 }

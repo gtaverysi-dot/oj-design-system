@@ -21,3 +21,4 @@ registry that other apps install from.
 2. Update `skills/ojph-design-system/SKILL.md` if an API, variant, size, or rule changed.
 3. If you added a component to `components/ui`, add it to `uiDeps` in `scripts/build-registry.mjs`.
 4. `npm run typecheck && REGISTRY_URL=<prod url> npm run registry:build`.
+5. After every major update, add a summary to `CHANGELOG.md` (newest first; uncommitted work goes under **Unreleased**).

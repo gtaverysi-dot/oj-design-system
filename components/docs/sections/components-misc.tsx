@@ -335,7 +335,7 @@ export function FeedbackSection() {
           <Badge variant="neutral">Archived</Badge>
           <Badge variant="count">3</Badge>
         </Example>
-        <Example title="Toasts" description="Bottom-right, auto-dismiss. Use for confirmations of an action the user just took.">
+        <Example title="Toasts" description="Bottom-right, auto-dismiss. Use for confirmations of an action the user just took. An action (e.g. Undo) is a small ghost button in the toast’s tone.">
           <ToastDemo />
         </Example>
       </div>

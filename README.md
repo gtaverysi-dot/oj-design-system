@@ -34,6 +34,7 @@ npm run typecheck
 - Tokens: `app/globals.css` (the only source of truth).
 - Components: `components/ui/*`.
 - Docs: `app/page.tsx`, `components/docs/**`.
+- Prototype: http://localhost:3000/prototype — clickable user journeys (sign up, post a job, review applications, find talent, inbox, find & apply, saved jobs, error pages) built only from the components above. A control panel shows the flow and step you're on and switches layout options and data states. The map of flows lives in `components/prototype/flows.ts`; pages are in `components/prototype/pages/`.
 
 ## Publish the registry
 

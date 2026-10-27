@@ -146,16 +146,23 @@ export function IllustrationSection() {
                   className="grid gap-x-6 gap-y-1 px-5 py-3 md:grid-cols-[5rem_13rem_minmax(0,1fr)_12rem_2.5rem] md:items-center"
                 >
                   <Art file={p.file} className="h-12" label="Missing" />
-                  <a
-                    href={undrawSearchUrl(p.title)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 type-label text-primary underline-offset-4 hover:underline"
-                  >
-                    {p.title}
-                    <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-                    <span className="sr-only">(opens unDraw)</span>
-                  </a>
+                  {p.custom ? (
+                    <span className="inline-flex items-center gap-2 type-label">
+                      {p.title}
+                      <Badge variant="outline">Custom</Badge>
+                    </span>
+                  ) : (
+                    <a
+                      href={undrawSearchUrl(p.title)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 type-label text-primary underline-offset-4 hover:underline"
+                    >
+                      {p.title}
+                      <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                      <span className="sr-only">(opens unDraw)</span>
+                    </a>
+                  )}
                   <span className="type-body-sm">{p.useFor}</span>
                   <code className="font-mono text-[13px] text-muted-foreground">{p.file}</code>
                   <Badge variant="neutral" className="w-fit">{p.size}</Badge>

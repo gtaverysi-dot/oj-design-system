@@ -45,7 +45,7 @@ const workers = [
     name: "Maria Santos",
     title: "Graphics Designer / Virtual Assistant",
     idProofScore: 93,
-    lookingFor: "Full-time work (8 hours/day) at $6.25/hour ($1100/month)",
+    lookingFor: "Full-time work (8 hours/day) at $6.25/hr ($1,100/mo)",
     education: "Bachelors Degree",
     lastActive: "Yesterday",
     description:
@@ -60,9 +60,9 @@ const workers = [
     name: "Jose Reyes",
     title: "Social Media Manager",
     idProofScore: 81,
-    lookingFor: "Part-time work (4 hours/day) at $5/hour ($440/month)",
+    lookingFor: "Part-time work (4 hours/day) at $5/hr ($440/mo)",
     education: "College Undergraduate",
-    lastActive: "2 hours ago",
+    lastActive: "Today",
     description:
       "Social media manager with 4 years running Facebook, Instagram and TikTok accounts for e-commerce brands. I plan content calendars, write captions, and report on growth every week.",
     skills: [
@@ -75,9 +75,9 @@ const workers = [
     name: "Ana Dela Cruz",
     title: "Customer Support Specialist",
     idProofScore: 68,
-    lookingFor: "Full-time work (8 hours/day) at $4.50/hour ($790/month)",
+    lookingFor: "Full-time work (8 hours/day) at $4.50/hr ($790/mo)",
     education: "Bachelors Degree",
-    lastActive: "3 days ago",
+    lastActive: "Sep 26",
     description:
       "Customer support specialist experienced with Zendesk, Gorgias and live chat. Calm under pressure, fast typist, and comfortable covering US time zones.",
     skills: [
@@ -228,9 +228,11 @@ const discTypes = ["High D", "High I", "High S", "High C"]
 function SearchFilters({
   prefix,
   submitLabel = "Refine search results",
+  onPlaceholderAction,
 }: {
   prefix: string
   submitLabel?: string
+  onPlaceholderAction?: (label: string) => void
 }) {
   const [disc, setDisc] = React.useState<string[]>([])
   const toggleDisc = (type: string, on: boolean) =>
@@ -240,7 +242,12 @@ function SearchFilters({
     <FieldGroup data-density="compact">
       <div className="flex flex-col gap-1">
         <span className="type-label">Active skill filters</span>
-        <Button variant="link" size="xs" className="w-fit">
+        <Button
+          variant="link"
+          size="xs"
+          className="w-fit"
+          onClick={() => onPlaceholderAction?.("Add skill filters")}
+        >
           <PlusIcon data-icon="inline-start" />
           Add skill filters
         </Button>
@@ -327,7 +334,11 @@ function SearchFilters({
           )
         })}
       </FieldSet>
-      <Button size="sm" className="w-full">
+      <Button
+        size="sm"
+        className="w-full"
+        onClick={() => onPlaceholderAction?.(submitLabel)}
+      >
         {submitLabel}
       </Button>
     </FieldGroup>
@@ -335,7 +346,11 @@ function SearchFilters({
 }
 
 /* Social-proof block that sits under the filters on the website. */
-function TestimonialCard() {
+function TestimonialCard({
+  onPlaceholderAction,
+}: {
+  onPlaceholderAction?: (label: string) => void
+}) {
   return (
     <Card size="sm">
       <CardContent className="flex flex-col gap-4">
@@ -344,6 +359,7 @@ function TestimonialCard() {
             variant="outline"
             size="icon-lg"
             aria-label="Play Ruben's story"
+            onClick={() => onPlaceholderAction?.("Play Ruben's story")}
             className="rounded-full border-transparent shadow-md"
           >
             <PlayIcon className="fill-current" />
@@ -368,7 +384,11 @@ function Results({
   pins,
   toggle,
   onlyPinned = false,
-}: ReturnType<typeof usePins> & { onlyPinned?: boolean }) {
+  onOpenProfile,
+}: ReturnType<typeof usePins> & {
+  onlyPinned?: boolean
+  onOpenProfile?: (id: string) => void
+}) {
   const list = onlyPinned ? workers.filter((w) => pins.has(w.id)) : workers
   if (list.length === 0) {
     return (
@@ -392,6 +412,16 @@ function Results({
           profileHref="#worker-search"
           pinned={pins.has(w.id)}
           onPinnedChange={(on) => toggle(w.id, on)}
+          onClick={
+            onOpenProfile
+              ? (e) => {
+                  // The card's only link is "View profile".
+                  if (!(e.target as HTMLElement).closest("a")) return
+                  e.preventDefault()
+                  onOpenProfile(w.id)
+                }
+              : undefined
+          }
         />
       ))}
     </div>
@@ -413,19 +443,27 @@ function ResultCount({ count = 1284 }: { count?: number }) {
 /* A — Sidebar filters                                                        */
 /* -------------------------------------------------------------------------- */
 
-export function WorkerSearchSidebar() {
+export function WorkerSearchSidebar({
+  onOpenProfile,
+  onPlaceholderAction,
+}: {
+  /** Called with the worker id on "View profile" (instead of following the link). */
+  onOpenProfile?: (id: string) => void
+  /** Called for controls with no behaviour in the docs (filter submit, video, add skill). */
+  onPlaceholderAction?: (label: string) => void
+} = {}) {
   const pinState = usePins()
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="type-h2">Find workers</h2>
+      <h2 className="type-h2">Find talent</h2>
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         <aside className="flex h-fit flex-col gap-6">
           <Card size="sm">
             <CardContent>
-              <SearchFilters prefix="a" />
+              <SearchFilters prefix="a" onPlaceholderAction={onPlaceholderAction} />
             </CardContent>
           </Card>
-          <TestimonialCard />
+          <TestimonialCard onPlaceholderAction={onPlaceholderAction} />
         </aside>
 
         <div className="flex min-w-0 flex-col gap-4">
@@ -434,7 +472,7 @@ export function WorkerSearchSidebar() {
             <ResultCount />
             <SortSelect id="a-sort" />
           </div>
-          <Results {...pinState} />
+          <Results {...pinState} onOpenProfile={onOpenProfile} />
         </div>
       </div>
     </div>

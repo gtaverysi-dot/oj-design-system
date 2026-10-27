@@ -12,6 +12,27 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { ArrowDownIcon } from "lucide-react"
 
+/**
+ * Off-screen items skip rendering (`content-visibility: auto`), but only once
+ * each item has settled. On its first layout an item would otherwise be a
+ * 10rem placeholder, so a scroll measured then (the opening jump to the end or
+ * to the last anchor, such as the first unread message, or the jump when
+ * messages arrive after a fetch) would land in the wrong place. Each item
+ * renders fully until two frames after it mounts: scrolls use real heights,
+ * and its real size is remembered (`contain-intrinsic-size: auto`) before
+ * skipping starts, so nothing jumps.
+ */
+function useSettled() {
+  const [settled, setSettled] = React.useState(false)
+  React.useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setSettled(true))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return settled
+}
+
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
 ) {
@@ -68,12 +89,14 @@ function MessageScrollerItem({
   scrollAnchor = false,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Item>) {
+  const settled = useSettled()
   return (
     <MessageScrollerPrimitive.Item
       data-slot="message-scroller-item"
       scrollAnchor={scrollAnchor}
       className={cn(
-        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem]",
+        settled && "[content-visibility:auto]",
         className
       )}
       {...props}

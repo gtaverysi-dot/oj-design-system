@@ -50,7 +50,7 @@ import {
 import { OjLogo } from "@/components/ui/site-header"
 
 const primaryNav = [
-  { label: "Inbox", icon: InboxIcon, count: 3 },
+  { label: "Inbox", icon: InboxIcon, count: true },
   { label: "Job posts", icon: BriefcaseIcon },
   { label: "Find talent", icon: SearchIcon },
   { label: "Pinned workers", icon: PinIcon },
@@ -70,10 +70,24 @@ const helpNav = [
  * In the app, use the default collapsible ("offcanvas") so it becomes a
  * sheet on mobile; the docs render it static with collapsible="none".
  */
+const planBadge = {
+  free: { label: "Free", variant: "highlight" },
+  pro: { label: "Pro", variant: "default" },
+  premium: { label: "Premium", variant: "highlight" },
+} as const
+
 export function EmployerSidebar({
   active,
+  plan = "free",
+  inboxCount = 3,
   ...props
-}: React.ComponentProps<typeof Sidebar> & { active?: string }) {
+}: React.ComponentProps<typeof Sidebar> & {
+  active?: string
+  /** Unread messages on the Inbox item; 0 hides the badge. */
+  inboxCount?: number
+  /** Account plan shown in the footer switcher. */
+  plan?: keyof typeof planBadge
+}) {
   return (
     <Sidebar {...props}>
       <SidebarHeader className="px-4 pt-6 pb-4">
@@ -94,9 +108,9 @@ export function EmployerSidebar({
                       <span>{item.label}</span>
                     </a>
                   </SidebarMenuButton>
-                  {item.count ? (
+                  {item.count && inboxCount > 0 ? (
                     <SidebarMenuBadge>
-                      {item.count}
+                      {inboxCount}
                       <span className="sr-only"> unread</span>
                     </SidebarMenuBadge>
                   ) : null}
@@ -156,7 +170,7 @@ export function EmployerSidebar({
                 <SidebarMenuButton size="lg" variant="outline">
                   <span className="flex flex-1 items-center gap-2">
                     <span className="font-semibold">Employer</span>
-                    <Badge variant="highlight">Free</Badge>
+                    <Badge variant={planBadge[plan].variant}>{planBadge[plan].label}</Badge>
                   </span>
                   <ChevronsUpDownIcon />
                 </SidebarMenuButton>

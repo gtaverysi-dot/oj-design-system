@@ -24,6 +24,8 @@ import { JobTypeBadge } from "@/components/ui/job-type-badge"
  *   isNew                   "New" pill next to the title
  *   saved / onSavedChange   bookmark toggle (aria-pressed)
  *   onOpen                  optional click handler for client-side routing
+ *
+ * Below the @md container width the employer and the date stack on two lines.
  */
 type JobListingCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: string
@@ -93,9 +95,12 @@ function JobListingCard({
             </h3>
             {isNew && <Badge variant="info">New</Badge>}
           </div>
-          <p className="flex flex-wrap items-center gap-x-1.5 type-body-sm text-muted-foreground">
+          {/* Narrow cards stack employer and date (no separator to dangle at a line end). */}
+          <p className="flex flex-col type-body-sm text-muted-foreground @md/job:flex-row @md/job:flex-wrap @md/job:items-center @md/job:gap-x-1.5">
             <span>{employer}</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden @md/job:inline">
+              ·
+            </span>
             <span>Posted on {posted}</span>
           </p>
         </div>

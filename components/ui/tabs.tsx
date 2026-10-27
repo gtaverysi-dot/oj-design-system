@@ -31,8 +31,9 @@ const tabsListVariants = cva(
         // Clips the pill so its overshoot never leaves the track.
         default: "overflow-hidden bg-secondary",
         // For blue-50 (bg-secondary) surfaces, where the default track disappears:
-        // a faint primary tint held by a hairline.
-        outline: "overflow-hidden bg-primary/3 ring-1 ring-primary/10",
+        // a faint primary tint held by a hairline. The selected label turns
+        // foreground (not primary) and the others sit at medium weight.
+        outline: "overflow-hidden bg-primary/5 ring-1 ring-primary/10",
         line: "gap-6 border-b bg-transparent p-0 data-[variant=line]:w-full data-[variant=line]:justify-start",
       },
     },
@@ -144,6 +145,7 @@ function TabsTrigger({
       className={cn(
         "relative z-10 inline-flex h-full flex-1 items-center justify-center gap-2 rounded-lg border border-transparent px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:px-0 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=outline]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+        "group-data-[variant=outline]/tabs-list:font-medium group-data-[variant=outline]/tabs-list:data-active:font-semibold group-data-[variant=outline]/tabs-list:data-active:text-foreground",
         "data-active:bg-background data-active:text-primary dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
         "after:absolute after:bg-primary after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
         // Once the sliding indicator is measured it replaces the per-tab active styles.
