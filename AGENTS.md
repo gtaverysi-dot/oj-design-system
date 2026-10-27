@@ -13,6 +13,7 @@ registry that other apps install from.
 - **Design principles (always apply):** every design task in this project — new screens, components, tokens, restyling, or reviews — must also follow the Refactoring UI skill at `.agents/skills/refactoring-ui/SKILL.md` (hierarchy via weight/color, constrained spacing/type/shadow scales, emulated-light depth). Load it alongside the OJPH skill. When the two conflict, OJPH brand tokens win (colors, fonts, 12px radius, button heights); apply Refactoring UI within those constraints.
 - **Tokens (single source of truth):** `app/globals.css`. Never duplicate values elsewhere, except the display copy in `components/docs/tokens.ts`.
 - **Components:** `components/ui/*` — shadcn (radix base, nova style) restyled with OJPH tokens. Edit these directly; they are what the registry ships.
+- **Project notes:** `docs/notes.md` — decisions, open questions and tool gotchas (Paper, unDraw license, prototype architecture). Read it before starting; keep it current.
 - **Docs site:** `app/page.tsx` + `components/docs/**`. Every component change should be visible here.
 
 ## After changing tokens or components

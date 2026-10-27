@@ -6,6 +6,11 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Oct 27, 2026: project notes and GitHub
+
+- The repo is on GitHub: [averygsi/oj-design-system](https://github.com/averygsi/oj-design-system). The prototype work is merged into `main`.
+- New `docs/notes.md` holds the working knowledge, so it travels with the repo: brand decisions (final vs. still open), the unDraw license rules, prototype architecture, job-search layout status and Paper gotchas. `AGENTS.md` points to it.
+
 ## Oct 27, 2026: clickable prototype, messaging, hiring and edge cases (`8bca4bf`)
 
 *Work from Oct 3 – Oct 27, 2026*
