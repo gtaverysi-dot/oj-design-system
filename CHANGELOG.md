@@ -6,9 +6,9 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
-## Unreleased: clickable prototype, messaging, hiring and edge cases
+## Oct 27, 2026: clickable prototype, messaging, hiring and edge cases (`8bca4bf`)
 
-*Oct 3 – Oct 27, 2026 · not committed yet*
+*Work from Oct 3 – Oct 27, 2026*
 
 ### Prototype (new): `/prototype`
 
