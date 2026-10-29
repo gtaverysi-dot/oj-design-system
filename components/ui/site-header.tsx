@@ -437,7 +437,7 @@ function SiteHeader({
                   {audience === "employer" ? (
                     <DropdownMenuLabel className="flex items-center gap-2 px-3 py-2">
                       <span className="type-h6 text-foreground">Employer</span>
-                      <Badge variant={plan === "premium" ? "highlight" : "default"}>
+                      <Badge variant={plan === "premium" ? "premium" : "default"}>
                         {plan === "premium" ? "Premium" : "Pro"}
                       </Badge>
                       <span className="sr-only">, signed in as {userName}</span>

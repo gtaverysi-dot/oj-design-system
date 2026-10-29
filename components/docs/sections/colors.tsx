@@ -1,7 +1,12 @@
+import { CrownIcon } from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
+import { Illustration } from "@/components/ui/illustration"
 import { DocSection, Rule } from "@/components/docs/doc-section"
 import {
+  chartTokens,
   contrast,
+  expressivePalettes,
   palettes,
   semanticGroups,
   statusTokens,
@@ -16,6 +21,147 @@ function ContrastTag({ hex }: { hex: string }) {
     <span className="type-caption text-muted-foreground tabular-nums">
       {best.fg === "white" ? "White" : "Dark"} text {best.r.toFixed(1)}:1 {pass}
     </span>
+  )
+}
+
+function SwatchGrid({ token, swatches }: { token: string; swatches: { name: string; hex: string; note?: string }[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+      {swatches.map((s) => (
+        <div key={s.name} className="flex flex-col gap-2">
+          <div className="h-16 rounded-xl border border-black/5" style={{ backgroundColor: s.hex }} />
+          <div className="flex flex-col">
+            <span className="type-label">
+              {token}-{s.name}
+            </span>
+            <span className="type-caption text-muted-foreground uppercase tabular-nums">{s.hex}</span>
+            {s.note && <span className="type-caption text-primary">{s.note}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Sample data for the chart example: applicants by source, last 30 days. */
+const chartSample = [
+  { label: "Job search", value: 46 },
+  { label: "Job board email", value: 28 },
+  { label: "Worker search", value: 14 },
+  { label: "Referral", value: 8 },
+  { label: "Other", value: 4 },
+]
+
+function ExpressivePalette() {
+  const max = Math.max(...chartSample.map((d) => d.value))
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <h3 className="type-h4">Expressive palette</h3>
+        <p className="max-w-prose type-body-sm text-muted-foreground">
+          Yellow and purple add warmth and help tell data apart. They are not part of the product UI:
+          buttons, links, focus rings and status stay blue, green and the status colors above.
+        </p>
+      </div>
+
+      {expressivePalettes.map((palette) => (
+        <div key={palette.token} className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h4 className="type-h5">{palette.name}</h4>
+            <code className="type-caption text-muted-foreground">
+              {palette.token}-50 … {palette.token}-{palette.swatches.at(-1)?.name}
+            </code>
+          </div>
+          <p className="type-body-sm text-muted-foreground">
+            {palette.role}{" "}
+            <ContrastTag hex={palette.swatches.find((s) => s.name === palette.brand)!.hex} />
+          </p>
+          <SwatchGrid token={palette.token} swatches={palette.swatches} />
+        </div>
+      ))}
+
+      <div className="flex flex-col gap-3">
+        <h4 className="type-h5">In use</h4>
+        <div className="grid gap-4 md:grid-cols-3">
+          <figure className="flex flex-col gap-3 rounded-xl border p-4">
+            <div className="flex flex-1 items-center justify-center rounded-lg bg-background py-2">
+              <Illustration src="/illustrations/saved-jobs.svg" size="md" />
+            </div>
+            <figcaption className="flex flex-col gap-1">
+              <span className="type-label">Illustration accent</span>
+              <span className="type-caption text-muted-foreground">
+                Yellow on one small detail — the briefcase clasp. Blue stays the main accent.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure className="flex flex-col gap-3 rounded-xl border p-4">
+            <div className="flex flex-1 flex-col justify-center gap-4">
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="tag">Social Media</Badge>
+                <Badge variant="tag">Bookkeeping</Badge>
+                <Badge variant="tag">Customer Support</Badge>
+              </div>
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-premium-border bg-premium-subtle p-3">
+                <div className="flex min-w-0 flex-col">
+                  <span className="type-label text-premium-subtle-foreground">Premium</span>
+                  <span className="type-caption text-premium-subtle-foreground">Unlimited job posts</span>
+                </div>
+                <Badge variant="premium">
+                  <CrownIcon data-icon="inline-start" />
+                  Premium
+                </Badge>
+              </div>
+            </div>
+            <figcaption className="flex flex-col gap-1">
+              <span className="type-label">Tags &amp; Premium</span>
+              <span className="type-caption text-muted-foreground">
+                <code>{'<Badge variant="tag">'}</code> for categories,{" "}
+                <code>{'<Badge variant="premium">'}</code> and <code>premium-*</code> for the Premium plan.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure className="flex flex-col gap-3 rounded-xl border p-4">
+            <div className="flex flex-1 flex-col justify-center gap-2" role="img" aria-label="Bar chart: applicants by source">
+              {chartSample.map((d, i) => (
+                <div key={d.label} className="grid grid-cols-[6.5rem_1fr_2rem] items-center gap-2">
+                  <span className="truncate type-caption text-muted-foreground">{d.label}</span>
+                  <span
+                    className="h-3 rounded-full"
+                    style={{ width: `${(d.value / max) * 100}%`, backgroundColor: chartTokens[i].hex }}
+                  />
+                  <span className="text-right type-caption tabular-nums">{d.value}</span>
+                </div>
+              ))}
+            </div>
+            <figcaption className="flex flex-col gap-1">
+              <span className="type-label">Charts</span>
+              <span className="type-caption text-muted-foreground">
+                <code>chart-1</code>…<code>chart-5</code>: dark blue, dark purple, light blue, light purple, gray —
+                different in lightness, not just hue.
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul className="grid gap-3 md:grid-cols-2">
+        <Rule kind="do">
+          Use yellow (<code>yellow-300</code>) on one or two small details in an illustration, or{" "}
+          <code>yellow-50</code>/<code>100</code> behind a marketing section — always with dark text.
+        </Rule>
+        <Rule kind="dont">
+          Use yellow for warnings or status (that’s amber, <code>warning</code>), on buttons, or as text.
+        </Rule>
+        <Rule kind="do">
+          Use purple for charts, category tags and the Premium plan — nothing else.
+        </Rule>
+        <Rule kind="dont">
+          Put purple on buttons, links, focus rings or alerts — next to brand blue it reads as the wrong blue.
+        </Rule>
+      </ul>
+    </div>
   )
 }
 
@@ -37,27 +183,7 @@ export function ColorsSection() {
                 {palette.swatches.at(-1)?.name}
               </code>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
-              {palette.swatches.map((s) => (
-                <div key={s.name} className="flex flex-col gap-2">
-                  <div
-                    className="h-16 rounded-xl border border-black/5"
-                    style={{ backgroundColor: s.hex }}
-                  />
-                  <div className="flex flex-col">
-                    <span className="type-label">
-                      {palette.token}-{s.name}
-                    </span>
-                    <span className="type-caption text-muted-foreground uppercase tabular-nums">
-                      {s.hex}
-                    </span>
-                    {s.note && (
-                      <span className="type-caption text-primary">{s.note}</span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <SwatchGrid token={palette.token} swatches={palette.swatches} />
           </div>
         ))}
       </div>
@@ -166,6 +292,8 @@ export function ColorsSection() {
           ))}
         </div>
       </div>
+
+      <ExpressivePalette />
 
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">

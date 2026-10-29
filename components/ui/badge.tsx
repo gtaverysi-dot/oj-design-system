@@ -26,6 +26,11 @@ const badgeVariants = cva(
         outline:
           "border-border bg-background text-foreground [a]:hover:bg-muted",
         neutral: "bg-muted text-muted-foreground",
+        // Premium plan only (expressive purple).
+        premium: "bg-premium text-premium-foreground",
+        // Category tags (skills, job categories, custom labels): soft purple, so
+        // they never read as a status or a CTA.
+        tag: "border-purple-200 bg-purple-50 text-purple-700",
         // Notification count: solid red pill, e.g. unread messages.
         count:
           "h-5 min-w-5 bg-destructive px-1.5 font-semibold text-destructive-foreground tabular-nums",

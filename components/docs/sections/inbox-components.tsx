@@ -63,7 +63,7 @@ export function TopNavSection() {
       </Example>
       <Example
         title="Employer · Premium"
-        description="Same layout as Pro, without Pricing — they’re already on the top plan. The Account menu shows a green Premium badge."
+        description="Same layout as Pro, without Pricing — they’re already on the top plan. The Account menu shows a purple Premium badge."
         className="block p-0 [&_header]:rounded-t-xl"
         clip={false}
         code={`<SiteHeader audience="employer" plan="premium" active="Messages" messagesCount={9} />`}

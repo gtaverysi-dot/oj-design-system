@@ -34,6 +34,8 @@ These are the owner's spec, and they're final:
 - **Blue scale:** re-derived around #003399: 800 #00297A (hover), 900 #002060 (pressed), 600 #0D45A8 (info).
 - **Green scale:** approved, cooler: 500 #5BB346, 600 #4A9A35 (`--highlight`, white text 3.5:1), 700 #397D29 (hover and success text), 800 #2C6120.
 
+- **Expressive palette (Oct 29, 2026):** the owner approved yellow #FFD183 for small illustration accents, and purple #5819BC for charts, category tags and the Premium plan accent. Teal #19B691 from the same proposal was rejected, because it competes with the brand green. Neither color is used for buttons, links or status.
+
 These were proposed by Claude and never explicitly confirmed. Treat them as open if the owner revisits them:
 - The green token is named `highlight`; shadcn's `accent` stays as the menu hover surface.
 - Status colors.

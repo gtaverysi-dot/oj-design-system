@@ -55,6 +55,61 @@ export const palettes: { name: string; token: string; swatches: Swatch[] }[] = [
   },
 ]
 
+/** Expressive palette: warmth and data, never UI controls or status. */
+export const expressivePalettes: {
+  name: string
+  token: string
+  role: string
+  brand: string
+  swatches: Swatch[]
+}[] = [
+  {
+    name: "Expressive yellow",
+    token: "yellow",
+    role: "Small accents inside illustrations and warm marketing backgrounds. Dark text only.",
+    brand: "300",
+    swatches: [
+      { name: "50", hex: "#FFFBF2", note: "Warm marketing background" },
+      { name: "100", hex: "#FFF4DE" },
+      { name: "200", hex: "#FFE6B8" },
+      { name: "300", hex: "#FFD183", note: "Brand swatch · illustration accent" },
+      { name: "400", hex: "#F7BA57" },
+      { name: "500", hex: "#E89E2E" },
+      { name: "600", hex: "#C77F17" },
+      { name: "700", hex: "#9E6311" },
+      { name: "800", hex: "#75490F" },
+      { name: "900", hex: "#4F310B" },
+    ],
+  },
+  {
+    name: "Expressive purple",
+    token: "purple",
+    role: "Charts, category tags and the Premium plan. Never buttons, links or status.",
+    brand: "600",
+    swatches: [
+      { name: "50", hex: "#F7F3FD", note: "Premium subtle · tag background" },
+      { name: "100", hex: "#EEE5FB" },
+      { name: "200", hex: "#DCCAF6", note: "Premium border · tag border" },
+      { name: "300", hex: "#BE9DEE", note: "Chart 4" },
+      { name: "400", hex: "#9A6BE2" },
+      { name: "500", hex: "#7A3FD3" },
+      { name: "600", hex: "#5819BC", note: "Brand swatch · Premium · Chart 2" },
+      { name: "700", hex: "#48149B", note: "Premium subtle text · tag text" },
+      { name: "800", hex: "#37107A" },
+      { name: "900", hex: "#260B55" },
+    ],
+  },
+]
+
+/** Chart series, in order. */
+export const chartTokens = [
+  { token: "--chart-1", hex: "#003399", name: "Brand blue" },
+  { token: "--chart-2", hex: "#5819BC", name: "Purple" },
+  { token: "--chart-3", hex: "#96AFE0", name: "Light blue" },
+  { token: "--chart-4", hex: "#BE9DEE", name: "Light purple" },
+  { token: "--chart-5", hex: "#8F8F8F", name: "Gray" },
+]
+
 export type SemanticToken = {
   token: string
   className: string
@@ -72,6 +127,15 @@ export const semanticGroups: { name: string; tokens: SemanticToken[] }[] = [
       { token: "--secondary-foreground", className: "text-secondary-foreground", hex: "#003399", usage: "Text on secondary" },
       { token: "--highlight", className: "bg-highlight", hex: "#4A9A35", usage: "Accent: promos, upgrades, featured tags. White text — 3.5:1 contrast, AA Large only" },
       { token: "--highlight-subtle", className: "bg-highlight-subtle", hex: "#F7FAF5", usage: "Accent-tinted backgrounds" },
+    ],
+  },
+  {
+    name: "Premium (expressive purple)",
+    tokens: [
+      { token: "--premium", className: "bg-premium", hex: "#5819BC", usage: "Premium plan badge and Premium highlights only. White text 9.2:1" },
+      { token: "--premium-subtle", className: "bg-premium-subtle", hex: "#F7F3FD", usage: "Premium-tinted backgrounds (e.g. the Premium plan card)" },
+      { token: "--premium-subtle-foreground", className: "text-premium-subtle-foreground", hex: "#48149B", usage: "Text on premium-subtle" },
+      { token: "--premium-border", className: "border-premium-border", hex: "#DCCAF6", usage: "Premium card / badge border" },
     ],
   },
   {

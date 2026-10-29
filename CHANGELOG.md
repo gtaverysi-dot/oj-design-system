@@ -6,6 +6,37 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Oct 29, 2026: expressive palette (yellow + purple)
+
+Two extra color scales add warmth and help tell data apart. They are deliberately kept out of the product UI.
+
+### Design system
+
+- **New scales:**
+  - `yellow-50…900` (brand swatch `yellow-300` #FFD183, dark text only);
+  - `purple-50…900` (brand swatch `purple-600` #5819BC, white text 9.2:1).
+
+  Both are in `app/globals.css`, and the registry theme is updated.
+- **Premium accent:** new `premium`, `premium-subtle`, `premium-subtle-foreground` and `premium-border` tokens. The Premium plan badge is now purple instead of green, in `SiteHeader`'s Account menu, the employer sidebar and the prototype.
+- **`Badge` variants:**
+  - `premium` (solid purple, Premium plan only);
+  - `tag` (soft purple, for category tags such as skills, job categories and labels).
+- **Charts:** the series colors are now dark blue, dark purple, light blue, light purple and gray, so they differ in lightness as well as hue.
+- **Illustrations:** yellow may be used on one or two small details, about 10% of the art at most. `saved-jobs.svg` now has a yellow briefcase clasp as the example.
+- **Rules** (`SKILL.md`):
+  - Purple is for charts, tags and Premium only. Never buttons, links, focus rings or alerts.
+  - Yellow is for illustration details and warm marketing backgrounds only. Never status (that's amber), buttons or text.
+  - Green stays the only accent in product UI, and no other new hues (e.g. teal) are introduced.
+
+### Docs
+
+- New "Expressive palette" part of Foundations › Color: both scales with their roles and contrast, an "In use" row (illustration accent, tags and Premium, a sample chart), and do/don't rules.
+- The Premium plan and the purple chart tokens are added to the semantic token table.
+
+### Decided, not adopted
+
+- Teal #19B691 from the proposed palette was dropped. It competes with the brand green and fails contrast with white text (2.6:1).
+
 ## Oct 27, 2026: project notes and GitHub
 
 - The repo is on GitHub: [averygsi/oj-design-system](https://github.com/averygsi/oj-design-system). The prototype work is merged into `main`.

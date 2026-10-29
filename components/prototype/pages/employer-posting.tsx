@@ -111,7 +111,7 @@ const plans: Record<PaidPlan, { name: string; price: number; features: string[] 
   },
 }
 
-const planBadgeVariant = { pro: "default", premium: "highlight" } as const
+const planBadgeVariant = { pro: "default", premium: "premium" } as const
 
 /** Page that follows the current step in the flow (if any). */
 function nextPage(p: Proto): PageId | undefined {

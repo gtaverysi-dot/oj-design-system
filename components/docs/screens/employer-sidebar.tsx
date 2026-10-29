@@ -73,7 +73,7 @@ const helpNav = [
 const planBadge = {
   free: { label: "Free", variant: "highlight" },
   pro: { label: "Pro", variant: "default" },
-  premium: { label: "Premium", variant: "highlight" },
+  premium: { label: "Premium", variant: "premium" },
 } as const
 
 export function EmployerSidebar({
