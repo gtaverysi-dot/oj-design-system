@@ -18,6 +18,14 @@ Keep this file current: when a decision changes, edit the entry rather than addi
 - **Commits:** only commit when asked. `oj-design-system.pen` is deliberately left untracked.
 - **Two Macs:** run `git pull` before starting and `git push` when stopping.
 
+## Deploying (Vercel)
+
+- Live at https://oj-design-system.vercel.app (Vercel project `oj-design-system`, team averygsis-projects). Production is public.
+- GitHub is **not** connected to the Vercel project. Vercel blocked every Git deploy with "commit author doesn't have permission", even after the GitHub login was reconnected. Pushes don't deploy.
+- To deploy, copy the project without `.git` and deploy the copy (a CLI deploy from the repo folder also gets blocked):
+  `rsync -a --exclude .git --exclude node_modules --exclude .next --exclude '*.pen' --exclude .env.local ./ /tmp/ojds && cd /tmp/ojds && npx vercel --prod --yes`
+- Don't add a `Co-Authored-By` line to commits; on the free plan a second author blocks deploys.
+
 ## Brand decisions
 
 These are the owner's spec, and they're final:

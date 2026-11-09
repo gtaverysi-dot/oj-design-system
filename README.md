@@ -46,7 +46,7 @@ After changing tokens or components, rebuild the registry and redeploy:
 REGISTRY_URL=https://oj-design-system.vercel.app npm run registry:build
 ```
 
-This regenerates `registry.json` from `app/globals.css`, writes `public/r/*.json` and copies the skill to `public/skill/`. Commit the output, push, then deploy with `npx vercel --prod` (pushes to `main` don't redeploy on their own yet).
+This regenerates `registry.json` from `app/globals.css`, writes `public/r/*.json` and copies the skill to `public/skill/`. Commit the output and push, then deploy (see "Deploying" in `docs/notes.md`; pushes don't deploy on their own).
 
 ## Use in an app
 
