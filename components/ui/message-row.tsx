@@ -67,6 +67,9 @@ function MessageRow({
       data-selected={selected || undefined}
       className={cn(
         "group/message relative flex items-center gap-2 border-b bg-background px-3 py-3 transition-colors hover:bg-muted data-unread:bg-secondary data-unread:hover:bg-secondary-hover data-selected:bg-accent md:gap-3 md:px-6",
+        // Neutral label chips ("Follow up") sit one shade darker than the row
+        // in every state, so they never vanish into the unread/hover/selected tint.
+        "[&_[data-slot=badge][data-variant=neutral]]:bg-gray-200 [&_[data-slot=badge][data-variant=neutral]]:text-gray-700 hover:[&_[data-slot=badge][data-variant=neutral]]:bg-gray-300 data-unread:[&_[data-slot=badge][data-variant=neutral]]:bg-blue-100 data-unread:hover:[&_[data-slot=badge][data-variant=neutral]]:bg-blue-200 data-selected:[&_[data-slot=badge][data-variant=neutral]]:bg-blue-200 data-selected:hover:[&_[data-slot=badge][data-variant=neutral]]:bg-blue-200",
         className
       )}
       {...props}

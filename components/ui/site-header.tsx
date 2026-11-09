@@ -91,6 +91,11 @@ type NavLink = {
   children?: { label: string; href: string; description: string }[]
 }
 
+// Current page = primary text + a 2px underline the width of the label, no fill, so the selected link
+// never reads as a button next to the header actions.
+const activeLink =
+  "data-active:rounded-none data-active:bg-transparent data-active:hover:bg-transparent data-active:[&_[data-slot=nav-label]]:shadow-[inset_0_-2px_0_0_var(--color-primary)]"
+
 const howItWorks: NavLink = {
   label: "How it works",
   href: "/how-it-works",
@@ -197,7 +202,9 @@ function Search({ id, placeholder }: { id: string; placeholder: string }) {
 function LinkLabel({ label, count }: { label: string; count?: number }) {
   return (
     <>
-      {label}
+      <span data-slot="nav-label" className="flex h-full items-center">
+        {label}
+      </span>
       {label === "Messages" && count ? (
         <Badge variant="count">
           {count}
@@ -351,7 +358,7 @@ function SiteHeader({
                     key={l.label}
                     href={link(l.href)}
                     aria-current={active === l.label ? "page" : undefined}
-                    className="flex h-10 items-center gap-2 rounded-lg px-3 type-body-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+                    className="flex h-10 items-center gap-2 rounded-lg px-3 type-body-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:rounded-none aria-[current=page]:bg-transparent aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:[&_[data-slot=nav-label]]:shadow-[inset_0_-2px_0_0_var(--color-primary)]"
                   >
                     <LinkLabel label={l.label} count={messagesCount} />
                   </a>
@@ -401,7 +408,7 @@ function SiteHeader({
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <NavigationMenuLink asChild active={active === l.label} className={navigationMenuTriggerStyle()}>
+                    <NavigationMenuLink asChild active={active === l.label} className={cn(navigationMenuTriggerStyle(), "py-0", activeLink)}>
                       <a href={link(l.href)} aria-current={active === l.label ? "page" : undefined}>
                         <LinkLabel label={l.label} count={messagesCount} />
                       </a>

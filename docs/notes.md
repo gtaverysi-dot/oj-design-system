@@ -52,7 +52,14 @@ All tokens live only in `app/globals.css`. The display copy in `components/docs/
   - Download them by hand in a normal browser. Automated downloading was tried once and blocked, which matches the license. Get the owner's OK before downloading files.
 - `public/illustrations/saved-jobs.svg` is custom art made with Paper's Quiver in the unDraw style, not an unDraw file. The docs mark it "Custom".
 
+**Figma shaders (OJ v3):**
+- The plugin API only applies shaders from your own or subscribed libraries. Figma's built-in shaders (Dither, Fractal noise and others) aren't in `figma.listAvailableShaders()`, so they can only be added by hand in the Figma UI.
+- "OJ Chalk Grain" (OnlineJobs team library) is the grain effect on the spot-illustration samples. Put it on the illustration frame. It only textures the key color, which defaults to #003399.
+- The shader input can be linear rather than sRGB, so color matching checks both. The input also has a faint near-transparent tint, which the shader clears; otherwise a gray box shows behind the layer.
+
 ## Prototype (`/prototype`)
+
+- **Hidden for now:** `/prototype` returns a 404, and the header button is gone, unless `SHOW_PROTOTYPE=true` is set. To see it locally, run `SHOW_PROTOTYPE=true npm run dev`.
 
 - Lives in `components/prototype/*`. `flows.ts` holds the pages, flows, variations and data states. `store.tsx` holds the shared state.
 - **Shared state:**

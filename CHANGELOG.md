@@ -6,12 +6,86 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Nov 9, 2026: button press animation, inbox label contrast, hidden prototype, OJ v3 Figma work
+
+### Design files (Paper, file "OJ")
+
+- New "Pricing cards · Redesign" artboard. It follows the owner's colored-tab layout (plan name on a colored band, white body on top), with the existing pricing content unchanged.
+- Premium is the featured plan:
+  - its purple band wraps the whole card;
+  - the band is taller and carries a "Most popular!" sticker;
+  - it has a soft purple shadow, purple checkmarks, and the only solid Upgrade button.
+- Pro gets the soft green Upgrade button, and Free an outline Register button.
+- Variation "Pricing cards · Logged in, on Free":
+  - the heading is "Upgrade your plan";
+  - Free's Register button becomes a grey, non-clickable "✓ Current plan";
+  - the "No credit card required." note is removed.
+- Two-plan pricing (Free + $99 Pro), three variations:
+  - "A — Side by side": the three-card design with the middle column removed and the cards made wider;
+  - "B — Pro leads": a narrow Free card next to a wide Pro card, with the price and Upgrade button at the top and the checklist in two columns;
+  - "C — Stacked": a full-width Pro card with a smaller Free card underneath, both in two columns.
+- What all three share:
+  - each plan has a "Best for…" line, a headline and a description;
+  - Free keeps its old checklist, now with 1 job post;
+  - Pro uses the old Premium checklist, adjusted for a one-time payment: 1 job post (was "up to 10 per month") and 30 days to contact workers (was "500 workers / month");
+  - checkmarks on both plans use the design system's highlight green;
+  - Pro is the featured plan, and there's no Monthly/Annually toggle.
+- "A2 — CTA above inclusions": variation A with the button moved up under the price, so it shows before the checklist. "No credit card required." sits under Register, and "Cancel Anytime Easily" sits under Upgrade.
+- "Pricing · Single Payment" and "Pricing - Subscription" (the owner's reworked A2):
+  - both share the owner's new copy ("Find, Match, Hire", "Select Plan", Free's "gauge interest" wording, "Communicate & Interview" and "Hire Workers" rows);
+  - the billing terms sit beside the price: "one-time payment" or "per month", under "USD";
+  - Single Payment: 1 job post, 30 days to contact workers, 60-day money back guarantee;
+  - Subscription: up to 10 job posts per month, contact 500 workers / month, cancel anytime.
+- Both card sets were copied into the OnlineJobs V2 Figma file (Employer page) as two copies of "Pricing 7.0" ("· Single Payment" and "· Subscription"), replacing the old three-column cards. The sections below were moved down 141px to fit.
+- The `premium` color tokens are synced to Paper.
+- New Figma file "OJ v3" holds every token from `app/globals.css` as Figma variables, plus 12 text styles:
+  - Primitives: 68, hidden from pickers.
+  - Color: 66 semantic tokens, each linked to a primitive.
+  - Layout: spacing, control heights and radius.
+  - Typography: Desktop and Mobile modes.
+  - Text styles: Display, H1–H6, Body LG/Body/Body SM, Label and Caption, all Figtree, with size and line height linked to the Typography variables.
+- OJ v3 pricing pages (Single Payment and Subscription) restyled:
+  - the new employer site header is a "Site header" component, built to match `site-header.tsx` with Pricing active;
+  - all page text now uses the OJ text styles (Figtree in place of Roboto Flex, Open Sans and Inter);
+  - colors are linked to the Color variables;
+  - buttons use the 12px radius.
+- OJ v3 has a new "Header components" page, matching `site-header.tsx`. Everything is linked to the Color variables and text styles, and the icons are Lucide vectors.
+  - Site header: Public, Employer Pro, Employer Premium and Jobseeker, each at Desktop (1440) and Mobile (375). Mobile shows the menu button with the unread dot.
+  - Header / Nav link: Default or Active, with Label, Count and Chevron properties. Active is primary semibold text with a 2px primary underline the width of the label and no fill, so it doesn't look like the "Post a job" / "Find jobs" buttons.
+  - Account menu: Employer Pro, Employer Premium and Jobseeker.
+  - "How it works" dropdown.
+  - Mobile menu sheet, one per audience.
+  - The headers on both pricing pages now use the Employer Pro desktop variant with Pricing active. The old one-off header component was removed.
+- OJ v3 has a new "Icons" page with 24 Lucide icon components (`icon/check`, `icon/x`, `icon/info`, `icon/chevron-down`, `icon/chevron-right` and every icon the header uses). Each is drawn on a 24px grid with a 2px stroke, and the stroke color can be changed per use. Every hand-drawn icon in the file is now an instance of these:
+  - the pricing card checks and crosses, info icons, FAQ chevrons and the "Learn more" arrow;
+  - all icons in the header components.
+- OJ v3 pricing, Single Payment page: copy that talked about cancelling a subscription now describes the one-time payment ("Pay once, no renewals.", "Will I be charged again?", "YOUR ONE-TIME PAYMENT"). The PRO plan is renamed PREMIUM on both pricing pages. Code still says "Pro".
+- OJ v3 "Icons" page has a "Spot illustrations · samples" frame. It holds 5 exploratory OnlineJobs scenes in a chalky line-art style: Post a job, Find talent, Smart Shortlist, EasyPay and Timeproof. They use ink outlines and flat #003399, with colors linked to the Primitives. This is not adopted; unDraw is still the illustration standard.
+  - The grain is a new Figma shader, "OJ Chalk Grain" (an effect in the OnlineJobs team library). It turns the edges of one key color into stipple: dust on the shaded side, small worn specks on the lit side. It has controls for color, spread, grain size, dust, wear, speckle, direction and seed.
+- Code: the selected header link in `site-header.tsx` is now primary semibold text with a 2px underline the width of the label (not the count badge or padding) and no fill, on desktop and in the mobile sheet, matching Figma.
+- Not in code yet (other Figma items above).
+
 ## Oct 29, 2026: expressive palette (yellow + purple)
 
 Two extra color scales add warmth and help tell data apart. They are deliberately kept out of the product UI.
 
+### Docs
+
+- The prototype is hidden. `/prototype` returns a 404 and the header "Prototype" button is gone, unless `SHOW_PROTOTYPE=true` is set. Its code is unchanged.
+
 ### Design system
 
+- **Button press animation (API change: Button is now a client component):** "press and spring back" replaces the old `:active` scale. Small pointer and keyboard handlers set a `data-pressed` attribute, and CSS transitions animate it. There's no animation library; Motion was tried and dropped as unnecessary weight.
+  - Press: the button sinks to 0.97 in 100ms with a fast ease-out.
+  - Release: it springs back in 380ms with a light overshoot (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
+  - It works with the mouse, touch and Enter/Space. It releases on pointer up, leave, cancel and blur, so it never sticks. A second tap during the bounce works, and the click is never delayed.
+  - Touch gets a light haptic where the browser supports it.
+  - With reduced motion on, a 100ms fade to 70% opacity replaces the scale.
+  - `link` and disabled buttons don't animate.
+- **MessageRow:** neutral label chips ("Follow up") are now one shade darker than the row in every state, so they no longer disappear on unread, hover or selected rows. The text is gray-700.
+  - Read row: gray-200, gray-300 on hover.
+  - Unread row: blue-100, blue-200 on hover.
+  - Selected row: blue-200.
 - **New scales:**
   - `yellow-50…900` (brand swatch `yellow-300` #FFD183, dark text only);
   - `purple-50…900` (brand swatch `purple-600` #5819BC, white text 9.2:1).

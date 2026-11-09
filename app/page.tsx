@@ -118,9 +118,11 @@ export default function Page() {
             <Badge variant="highlight" className="hidden sm:inline-flex">
               v0.1
             </Badge>
-            <Button asChild size="xs" variant="outline">
-              <a href="/prototype">Prototype</a>
-            </Button>
+            {process.env.SHOW_PROTOTYPE === "true" && (
+              <Button asChild size="xs" variant="outline">
+                <a href="/prototype">Prototype</a>
+              </Button>
+            )}
             <Button asChild size="xs" variant="secondary">
               <a href="#for-ai">Install</a>
             </Button>
