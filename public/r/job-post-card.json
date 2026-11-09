@@ -7,11 +7,11 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/ojph-theme.json",
-    "http://localhost:3000/r/badge.json",
-    "http://localhost:3000/r/button.json",
-    "http://localhost:3000/r/card.json",
-    "http://localhost:3000/r/dropdown-menu.json"
+    "https://oj-design-system.vercel.app/r/ojph-theme.json",
+    "https://oj-design-system.vercel.app/r/badge.json",
+    "https://oj-design-system.vercel.app/r/button.json",
+    "https://oj-design-system.vercel.app/r/card.json",
+    "https://oj-design-system.vercel.app/r/dropdown-menu.json"
   ],
   "files": [
     {

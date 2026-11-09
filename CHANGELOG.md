@@ -6,6 +6,12 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Nov 9, 2026: live on Vercel
+
+### Docs and registry
+- The docs site is live at https://oj-design-system.vercel.app (Vercel project `oj-design-system`, connected to the GitHub repo, so pushes to `main` redeploy).
+- The registry was rebuilt for that address. Apps add `"@ojph": "https://oj-design-system.vercel.app/r/{name}.json"` to `components.json`; SKILL.md now shows the real URL.
+
 ## Nov 9, 2026: button press animation, inbox label contrast, hidden prototype, OJ v3 Figma work
 
 ### Design files (Paper, file "OJ")

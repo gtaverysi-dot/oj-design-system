@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/ojph-theme.json",
-    "http://localhost:3000/r/button.json"
+    "https://oj-design-system.vercel.app/r/ojph-theme.json",
+    "https://oj-design-system.vercel.app/r/button.json"
   ],
   "files": [
     {

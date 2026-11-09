@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "ojph",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://oj-design-system.vercel.app",
   "items": [
     {
       "name": "ojph-theme",
@@ -9,7 +9,7 @@
       "title": "OJPH Theme",
       "description": "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
       "registryDependencies": [
-        "http://localhost:3000/r/font-figtree.json"
+        "https://oj-design-system.vercel.app/r/font-figtree.json"
       ],
       "cssVars": {
         "theme": {
@@ -359,7 +359,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -377,8 +377,8 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -396,7 +396,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -415,7 +415,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -434,7 +434,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -451,7 +451,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -470,7 +470,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -489,8 +489,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -509,7 +509,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -528,10 +528,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/label.json",
-        "http://localhost:3000/r/separator.json",
-        "http://localhost:3000/r/tooltip.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/label.json",
+        "https://oj-design-system.vercel.app/r/separator.json",
+        "https://oj-design-system.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
@@ -548,7 +548,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -566,10 +566,10 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/input.json",
-        "http://localhost:3000/r/textarea.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/input.json",
+        "https://oj-design-system.vercel.app/r/textarea.json"
       ],
       "files": [
         {
@@ -587,7 +587,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -605,7 +605,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -623,7 +623,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -641,7 +641,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -660,8 +660,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/input.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/input.json"
       ],
       "files": [
         {
@@ -679,7 +679,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -696,7 +696,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -715,7 +715,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -733,7 +733,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -751,7 +751,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -770,7 +770,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -787,8 +787,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/input.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/input.json"
       ],
       "files": [
         {
@@ -806,7 +806,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -824,11 +824,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/card.json",
-        "http://localhost:3000/r/field.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/avatar.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/card.json",
+        "https://oj-design-system.vercel.app/r/field.json"
       ],
       "files": [
         {
@@ -846,11 +846,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/card.json",
-        "http://localhost:3000/r/dropdown-menu.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/badge.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/card.json",
+        "https://oj-design-system.vercel.app/r/dropdown-menu.json"
       ],
       "files": [
         {
@@ -868,7 +868,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -887,8 +887,8 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/separator.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/separator.json"
       ],
       "files": [
         {
@@ -906,7 +906,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -926,7 +926,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -944,7 +944,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -962,7 +962,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -980,10 +980,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/checkbox.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/avatar.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/checkbox.json"
       ],
       "files": [
         {
@@ -1001,9 +1001,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/tooltip.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/badge.json",
+        "https://oj-design-system.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
@@ -1020,7 +1020,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -1039,7 +1039,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -1056,8 +1056,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/badge.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/badge.json"
       ],
       "files": [
         {
@@ -1075,12 +1075,12 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/card.json",
-        "http://localhost:3000/r/job-type-badge.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/avatar.json",
+        "https://oj-design-system.vercel.app/r/badge.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/card.json",
+        "https://oj-design-system.vercel.app/r/job-type-badge.json"
       ],
       "files": [
         {
@@ -1098,8 +1098,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -1117,15 +1117,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/dropdown-menu.json",
-        "http://localhost:3000/r/input-group.json",
-        "http://localhost:3000/r/navigation-menu.json",
-        "http://localhost:3000/r/separator.json",
-        "http://localhost:3000/r/sheet.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/avatar.json",
+        "https://oj-design-system.vercel.app/r/badge.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/dropdown-menu.json",
+        "https://oj-design-system.vercel.app/r/input-group.json",
+        "https://oj-design-system.vercel.app/r/navigation-menu.json",
+        "https://oj-design-system.vercel.app/r/separator.json",
+        "https://oj-design-system.vercel.app/r/sheet.json"
       ],
       "files": [
         {
@@ -1144,7 +1144,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -1161,7 +1161,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
       ],
       "files": [
         {
@@ -1180,8 +1180,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -1199,11 +1199,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/input-group.json",
-        "http://localhost:3000/r/separator.json",
-        "http://localhost:3000/r/tooltip.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/input-group.json",
+        "https://oj-design-system.vercel.app/r/separator.json",
+        "https://oj-design-system.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
@@ -1222,8 +1222,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -1242,8 +1242,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -1263,13 +1263,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/ojph-theme.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/input.json",
-        "http://localhost:3000/r/separator.json",
-        "http://localhost:3000/r/sheet.json",
-        "http://localhost:3000/r/skeleton.json",
-        "http://localhost:3000/r/tooltip.json"
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/input.json",
+        "https://oj-design-system.vercel.app/r/separator.json",
+        "https://oj-design-system.vercel.app/r/sheet.json",
+        "https://oj-design-system.vercel.app/r/skeleton.json",
+        "https://oj-design-system.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
@@ -1288,55 +1288,55 @@
       "title": "Everything",
       "description": "The OJPH theme, fonts, and every component.",
       "registryDependencies": [
-        "http://localhost:3000/r/font-figtree.json",
-        "http://localhost:3000/r/alert.json",
-        "http://localhost:3000/r/alert-dialog.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/card.json",
-        "http://localhost:3000/r/checkbox.json",
-        "http://localhost:3000/r/dialog.json",
-        "http://localhost:3000/r/dropdown-menu.json",
-        "http://localhost:3000/r/field.json",
-        "http://localhost:3000/r/input.json",
-        "http://localhost:3000/r/input-group.json",
-        "http://localhost:3000/r/label.json",
-        "http://localhost:3000/r/popover.json",
-        "http://localhost:3000/r/progress.json",
-        "http://localhost:3000/r/radio-group.json",
-        "http://localhost:3000/r/select.json",
-        "http://localhost:3000/r/separator.json",
-        "http://localhost:3000/r/skeleton.json",
-        "http://localhost:3000/r/sonner.json",
-        "http://localhost:3000/r/spinner.json",
-        "http://localhost:3000/r/switch.json",
-        "http://localhost:3000/r/tabs.json",
-        "http://localhost:3000/r/textarea.json",
-        "http://localhost:3000/r/tooltip.json",
-        "http://localhost:3000/r/worker-profile-card.json",
-        "http://localhost:3000/r/job-post-card.json",
-        "http://localhost:3000/r/upgrade-banner.json",
-        "http://localhost:3000/r/item.json",
-        "http://localhost:3000/r/collapsible.json",
-        "http://localhost:3000/r/navigation-menu.json",
-        "http://localhost:3000/r/empty.json",
-        "http://localhost:3000/r/illustration.json",
-        "http://localhost:3000/r/message-row.json",
-        "http://localhost:3000/r/apply-points-badge.json",
-        "http://localhost:3000/r/detail-list.json",
-        "http://localhost:3000/r/apply-points-select.json",
-        "http://localhost:3000/r/job-type-badge.json",
-        "http://localhost:3000/r/job-listing-card.json",
-        "http://localhost:3000/r/pagination.json",
-        "http://localhost:3000/r/site-header.json",
-        "http://localhost:3000/r/rating.json",
-        "http://localhost:3000/r/message.json",
-        "http://localhost:3000/r/message-scroller.json",
-        "http://localhost:3000/r/message-composer.json",
-        "http://localhost:3000/r/sheet.json",
-        "http://localhost:3000/r/carousel.json",
-        "http://localhost:3000/r/sidebar.json"
+        "https://oj-design-system.vercel.app/r/font-figtree.json",
+        "https://oj-design-system.vercel.app/r/alert.json",
+        "https://oj-design-system.vercel.app/r/alert-dialog.json",
+        "https://oj-design-system.vercel.app/r/avatar.json",
+        "https://oj-design-system.vercel.app/r/badge.json",
+        "https://oj-design-system.vercel.app/r/button.json",
+        "https://oj-design-system.vercel.app/r/card.json",
+        "https://oj-design-system.vercel.app/r/checkbox.json",
+        "https://oj-design-system.vercel.app/r/dialog.json",
+        "https://oj-design-system.vercel.app/r/dropdown-menu.json",
+        "https://oj-design-system.vercel.app/r/field.json",
+        "https://oj-design-system.vercel.app/r/input.json",
+        "https://oj-design-system.vercel.app/r/input-group.json",
+        "https://oj-design-system.vercel.app/r/label.json",
+        "https://oj-design-system.vercel.app/r/popover.json",
+        "https://oj-design-system.vercel.app/r/progress.json",
+        "https://oj-design-system.vercel.app/r/radio-group.json",
+        "https://oj-design-system.vercel.app/r/select.json",
+        "https://oj-design-system.vercel.app/r/separator.json",
+        "https://oj-design-system.vercel.app/r/skeleton.json",
+        "https://oj-design-system.vercel.app/r/sonner.json",
+        "https://oj-design-system.vercel.app/r/spinner.json",
+        "https://oj-design-system.vercel.app/r/switch.json",
+        "https://oj-design-system.vercel.app/r/tabs.json",
+        "https://oj-design-system.vercel.app/r/textarea.json",
+        "https://oj-design-system.vercel.app/r/tooltip.json",
+        "https://oj-design-system.vercel.app/r/worker-profile-card.json",
+        "https://oj-design-system.vercel.app/r/job-post-card.json",
+        "https://oj-design-system.vercel.app/r/upgrade-banner.json",
+        "https://oj-design-system.vercel.app/r/item.json",
+        "https://oj-design-system.vercel.app/r/collapsible.json",
+        "https://oj-design-system.vercel.app/r/navigation-menu.json",
+        "https://oj-design-system.vercel.app/r/empty.json",
+        "https://oj-design-system.vercel.app/r/illustration.json",
+        "https://oj-design-system.vercel.app/r/message-row.json",
+        "https://oj-design-system.vercel.app/r/apply-points-badge.json",
+        "https://oj-design-system.vercel.app/r/detail-list.json",
+        "https://oj-design-system.vercel.app/r/apply-points-select.json",
+        "https://oj-design-system.vercel.app/r/job-type-badge.json",
+        "https://oj-design-system.vercel.app/r/job-listing-card.json",
+        "https://oj-design-system.vercel.app/r/pagination.json",
+        "https://oj-design-system.vercel.app/r/site-header.json",
+        "https://oj-design-system.vercel.app/r/rating.json",
+        "https://oj-design-system.vercel.app/r/message.json",
+        "https://oj-design-system.vercel.app/r/message-scroller.json",
+        "https://oj-design-system.vercel.app/r/message-composer.json",
+        "https://oj-design-system.vercel.app/r/sheet.json",
+        "https://oj-design-system.vercel.app/r/carousel.json",
+        "https://oj-design-system.vercel.app/r/sidebar.json"
       ],
       "cssVars": {
         "theme": {

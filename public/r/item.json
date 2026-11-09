@@ -8,8 +8,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/ojph-theme.json",
-    "http://localhost:3000/r/separator.json"
+    "https://oj-design-system.vercel.app/r/ojph-theme.json",
+    "https://oj-design-system.vercel.app/r/separator.json"
   ],
   "files": [
     {

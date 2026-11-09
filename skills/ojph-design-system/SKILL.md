@@ -12,7 +12,7 @@ semantic tokens below. Never hard-code hex values, font families, or radii.
 
 ```jsonc
 // components.json
-"registries": { "@ojph": "https://<docs-deployment>/r/{name}.json" }
+"registries": { "@ojph": "https://oj-design-system.vercel.app/r/{name}.json" }
 ```
 
 ```bash

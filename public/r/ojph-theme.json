@@ -4,7 +4,7 @@
   "title": "OJPH Theme",
   "description": "OnlineJobsPH color, radius, and typography tokens (brand blue #003399, accent green #5BB346).",
   "registryDependencies": [
-    "http://localhost:3000/r/font-figtree.json"
+    "https://oj-design-system.vercel.app/r/font-figtree.json"
   ],
   "cssVars": {
     "theme": {

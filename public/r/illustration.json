@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/ojph-theme.json"
+    "https://oj-design-system.vercel.app/r/ojph-theme.json"
   ],
   "files": [
     {

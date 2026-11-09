@@ -9,13 +9,13 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/ojph-theme.json",
-    "http://localhost:3000/r/button.json",
-    "http://localhost:3000/r/input.json",
-    "http://localhost:3000/r/separator.json",
-    "http://localhost:3000/r/sheet.json",
-    "http://localhost:3000/r/skeleton.json",
-    "http://localhost:3000/r/tooltip.json"
+    "https://oj-design-system.vercel.app/r/ojph-theme.json",
+    "https://oj-design-system.vercel.app/r/button.json",
+    "https://oj-design-system.vercel.app/r/input.json",
+    "https://oj-design-system.vercel.app/r/separator.json",
+    "https://oj-design-system.vercel.app/r/sheet.json",
+    "https://oj-design-system.vercel.app/r/skeleton.json",
+    "https://oj-design-system.vercel.app/r/tooltip.json"
   ],
   "files": [
     {
