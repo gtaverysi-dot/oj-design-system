@@ -8,7 +8,7 @@
 //   REGISTRY_URL=https://design.example.com npm run registry:build
 
 import { execSync } from "node:child_process"
-import { readFileSync, writeFileSync } from "node:fs"
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
 const REGISTRY_URL = (process.env.REGISTRY_URL ?? "http://localhost:3000").replace(/\/$/, "")
 const url = (name) => `${REGISTRY_URL}/r/${name}.json`
@@ -201,3 +201,12 @@ const registry = {
 writeFileSync("registry.json", JSON.stringify(registry, null, 2) + "\n")
 console.log(`registry.json: ${items.length} items → ${REGISTRY_URL}/r/`)
 execSync("npx shadcn@latest build", { stdio: "inherit" })
+
+// Serve the AI skill from the docs site too, so teams without repo access can
+// download it: /skill/ojph-design-system/SKILL.md
+mkdirSync("public/skill/ojph-design-system", { recursive: true })
+copyFileSync(
+  "skills/ojph-design-system/SKILL.md",
+  "public/skill/ojph-design-system/SKILL.md"
+)
+console.log("public/skill/ojph-design-system/SKILL.md: copied")

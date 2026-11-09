@@ -34,25 +34,27 @@ npm run typecheck
 - Tokens: `app/globals.css` (the only source of truth).
 - Components: `components/ui/*`.
 - Docs: `app/page.tsx`, `components/docs/**`.
-- Prototype: http://localhost:3000/prototype — clickable user journeys (sign up, post a job, review applications, find talent, inbox, find & apply, saved jobs, error pages) built only from the components above. A control panel shows the flow and step you're on and switches layout options and data states. The map of flows lives in `components/prototype/flows.ts`; pages are in `components/prototype/pages/`.
+- Prototype (hidden unless `SHOW_PROTOTYPE=true`): http://localhost:3000/prototype — clickable user journeys (sign up, post a job, review applications, find talent, inbox, find & apply, saved jobs, error pages) built only from the components above. A control panel shows the flow and step you're on and switches layout options and data states. The map of flows lives in `components/prototype/flows.ts`; pages are in `components/prototype/pages/`.
 
-## Publish the registry
+## Live site
 
-Deploy this app (e.g. Vercel), then rebuild the registry JSON with the
-production URL so cross-item links resolve:
+The docs and registry are live at **https://oj-design-system.vercel.app** (Vercel project `oj-design-system`, team averygsis-projects).
+
+After changing tokens or components, rebuild the registry and redeploy:
 
 ```bash
-REGISTRY_URL=https://your-docs-domain npm run registry:build
+REGISTRY_URL=https://oj-design-system.vercel.app npm run registry:build
 ```
 
-This regenerates `registry.json` from `app/globals.css` and writes
-`public/r/*.json`. Commit the output and redeploy.
+This regenerates `registry.json` from `app/globals.css`, writes `public/r/*.json` and copies the skill to `public/skill/`. Commit the output, push, then deploy with `npx vercel --prod` (pushes to `main` don't redeploy on their own yet).
 
 ## Use in an app
 
+No account or repo access needed: everything installs from the live site.
+
 ```jsonc
 // components.json
-"registries": { "@ojph": "https://your-docs-domain/r/{name}.json" }
+"registries": { "@ojph": "https://oj-design-system.vercel.app/r/{name}.json" }
 ```
 
 ```bash
@@ -60,11 +62,14 @@ npx shadcn@latest add @ojph/all       # theme + fonts + every component
 npx shadcn@latest add @ojph/button    # single component (theme included)
 ```
 
-Then copy the skill so AI agents follow the rules:
+Download the skill so AI agents follow the rules, and the logo (the registry can't ship images):
 
 ```bash
-cp -r skills/ojph-design-system <your-app>/.claude/skills/
+curl --create-dirs -o .claude/skills/ojph-design-system/SKILL.md https://oj-design-system.vercel.app/skill/ojph-design-system/SKILL.md
+curl --create-dirs -o public/brand/onlinejobs-logo.png https://oj-design-system.vercel.app/brand/onlinejobs-logo.png
 ```
+
+Then add `<Toaster />` and `<TooltipProvider>` once in the root layout. Re-running `add` updates a component but overwrites local edits, so review the diff.
 
 ## Known limitations
 
