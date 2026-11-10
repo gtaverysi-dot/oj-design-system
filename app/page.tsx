@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -99,6 +100,8 @@ function navHref(id: string) {
 }
 
 export default function Page() {
+  // The pricing-only deployment (SITE=pricing) opens straight on the pricing page.
+  if (process.env.SITE === "pricing") redirect("/pricing")
   return (
     <div className="min-h-svh bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">

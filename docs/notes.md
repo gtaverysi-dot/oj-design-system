@@ -24,6 +24,7 @@ Keep this file current: when a decision changes, edit the entry rather than addi
 - GitHub is **not** connected to the Vercel project. Vercel blocked every Git deploy with "commit author doesn't have permission", even after the GitHub login was reconnected. Pushes don't deploy.
 - To deploy, copy the project without `.git` and deploy the copy (a CLI deploy from the repo folder also gets blocked):
   `rsync -a --exclude .git --exclude node_modules --exclude .next --exclude '*.pen' --exclude .env.local ./ /tmp/ojds && cd /tmp/ojds && npx vercel --prod --yes`
+- **Pricing site:** a second Vercel project, `oj-pricing`, deploys the same code with `--build-env SITE=pricing` (home redirects to `/pricing`). Deploy it the same way from the copy: `npx vercel link --yes --project oj-pricing` then `npx vercel --prod --yes --build-env SITE=pricing`.
 - Don't add a `Co-Authored-By` line to commits; on the free plan a second author blocks deploys.
 
 ## Brand decisions

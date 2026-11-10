@@ -6,6 +6,14 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Nov 10, 2026: pricing page drafts
+
+### Pages
+- New `/pricing` (single payment) and `/pricing/subscription`, built from the Figma "OJ v3" Pricing 7.0 designs with OJPH components: SiteHeader, Button, Tooltip, Collapsible FAQ and a Carousel of reviews.
+- Shared copy lives in `components/pricing/content.ts`. FAQ answers and info-tooltip text are draft copy; Figma only has the questions.
+- Its own Vercel link: the `oj-pricing` project deploys the same code with `SITE=pricing`, so the home page opens the pricing page.
+- Candidate for the design system: the plan card (`PlanCard` in `components/pricing/pricing-page.tsx`).
+
 ## Nov 9, 2026: live on Vercel
 
 ### Docs and registry
