@@ -15,6 +15,7 @@ import {
 } from "./content"
 import { Faq } from "./faq"
 import { Reviews } from "./reviews"
+import { StickyPlans } from "./sticky-plans"
 
 const link =
   "font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
@@ -192,6 +193,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader audience="public" active="Pricing" showSearch={false} />
+      <StickyPlans watchId="plan-ctas" price={plan.price} unit={plan.unit} />
 
       <main>
         {/* Hero + plans */}
@@ -265,7 +267,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                       </div>
                       <p className="type-body-sm text-muted-foreground">{plan.priceNote}</p>
                     </div>
-                    <Button variant="highlight" className="w-full" asChild>
+                    <Button id="plan-ctas" variant="highlight" className="w-full" asChild>
                       <a href="#">Upgrade</a>
                     </Button>
                     <div className="flex w-full items-center justify-between rounded-xl bg-highlight-subtle px-3 py-2 text-highlight-subtle-foreground">
