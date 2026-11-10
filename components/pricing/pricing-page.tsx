@@ -149,6 +149,41 @@ function PlanCard({
   )
 }
 
+/** Demo-only control: flips between the two pricing versions. */
+function VersionSwitcher({ current }: { current: PlanVersion }) {
+  const options: { value: PlanVersion; label: string; href: string }[] = [
+    { value: "single", label: "One-time payment", href: "/pricing" },
+    { value: "subscription", label: "Subscription", href: "/pricing/subscription" },
+  ]
+  return (
+    <nav aria-label="Pricing version (demo)" className="flex items-center gap-3">
+      <span className="type-caption font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+        Demo
+      </span>
+      <div className="flex rounded-xl border bg-background p-1">
+        {options.map((o) => {
+          const active = o.value === current
+          return (
+            <a
+              key={o.value}
+              href={o.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "rounded-lg px-4 py-2 type-label transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/20",
+                active
+                  ? "bg-primary font-semibold text-primary-foreground"
+                  : "text-muted-foreground hover:bg-secondary hover:text-primary"
+              )}
+            >
+              {o.label}
+            </a>
+          )
+        })}
+      </div>
+    </nav>
+  )
+}
+
 export function PricingPage({ version }: { version: PlanVersion }) {
   const plan = plans[version]
 
@@ -160,7 +195,8 @@ export function PricingPage({ version }: { version: PlanVersion }) {
         {/* Hero + plans */}
         <section className="bg-secondary px-4 pt-12 pb-16 md:pt-16">
           <div className="mx-auto flex max-w-[920px] flex-col items-center gap-10">
-            <div className="flex flex-col items-center gap-4 text-center">
+            <VersionSwitcher current={version} />
+            <div className="-mt-4 flex flex-col items-center gap-4 text-center">
               <h1 className="font-heading text-[32px] leading-10 font-semibold tracking-[-0.02em] md:text-[48px] md:leading-[56px]">
                 <span className="text-highlight">10,336</span> employers upgraded this month.
               </h1>
