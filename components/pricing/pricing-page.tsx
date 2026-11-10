@@ -120,7 +120,9 @@ function PlanCard({
   return (
     <div
       className={cn(
-        "flex w-full max-w-[448px] flex-col overflow-hidden rounded-[32px]",
+        // On desktop both cards share one grid (subgrid), so the header, top
+        // section and feature list line up row by row across cards.
+        "flex w-full max-w-[448px] flex-col overflow-hidden rounded-[32px] lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0",
         premium
           ? "bg-primary px-1 pb-1 shadow-[0_10px_24px_0_rgba(0,51,153,0.18),0_4px_6px_0_rgba(0,0,0,0.06)]"
           : "bg-success"
@@ -130,7 +132,7 @@ function PlanCard({
         <p className="type-label font-bold tracking-[0.08em]">{eyebrow}</p>
         <p className="type-body-sm">{tagline}</p>
       </div>
-      <div className={cn("flex flex-1 flex-col bg-background", premium ? "rounded-[28px]" : "rounded-[32px]")}>
+      <div className={cn("flex flex-1 flex-col bg-background lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0", premium ? "rounded-[28px]" : "rounded-[32px]")}>
         <div className={cn("flex flex-col items-center gap-6 border-b pt-8 pb-6", premium ? "px-7" : "px-8")}>
           <div className="flex flex-col gap-2 text-center">
             <h2 className="type-h3">{title}</h2>
@@ -139,7 +141,7 @@ function PlanCard({
           </div>
           {top}
         </div>
-        <ul className={cn("flex flex-col gap-4 pt-6 pb-8", premium ? "px-7" : "px-8")}>
+        <ul className={cn("flex flex-col gap-4 self-start pt-6 pb-8", premium ? "px-7" : "px-8")}>
           {features.map((f) => (
             <FeatureRow key={f.text} f={f} />
           ))}
@@ -215,7 +217,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
               </p>
             </div>
 
-            <div className="flex w-full flex-col items-center gap-6 lg:flex-row lg:items-stretch lg:justify-center">
+            <div className="flex w-full flex-col items-center gap-6 lg:grid lg:grid-cols-[repeat(2,448px)] lg:grid-rows-[auto_auto_1fr] lg:justify-center lg:gap-x-6 lg:gap-y-0">
               <PlanCard
                 tone="free"
                 eyebrow="FREE"
