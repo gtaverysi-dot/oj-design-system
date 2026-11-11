@@ -15,7 +15,7 @@ import {
 } from "./content"
 import { Faq } from "./faq"
 import { Reviews } from "./reviews"
-import { StickyPlans } from "./sticky-plans"
+import { CardStickyBar } from "./card-sticky-bar"
 
 const link =
   "font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
@@ -108,6 +108,7 @@ function PlanCard({
   description,
   top,
   features,
+  sticky,
 }: {
   tone: "free" | "premium"
   eyebrow: string
@@ -116,6 +117,7 @@ function PlanCard({
   description: string
   top: React.ReactNode
   features: Feature[]
+  sticky: React.ReactNode
 }) {
   const premium = tone === "premium"
   return (
@@ -123,7 +125,7 @@ function PlanCard({
       className={cn(
         // On desktop both cards share one grid (subgrid), so the header, top
         // section and feature list line up row by row across cards.
-        "flex w-full max-w-[448px] flex-col overflow-hidden rounded-[32px] lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0",
+        "flex w-full max-w-[448px] flex-col overflow-clip rounded-[32px] lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0",
         premium
           ? "bg-primary px-1 pb-1 shadow-[0_10px_24px_0_rgba(0,51,153,0.18),0_4px_6px_0_rgba(0,0,0,0.06)]"
           : "bg-success"
@@ -142,11 +144,14 @@ function PlanCard({
           </div>
           {top}
         </div>
-        <ul className={cn("flex flex-col gap-4 self-start pt-6 pb-8", premium ? "px-7" : "px-8")}>
-          {features.map((f) => (
-            <FeatureRow key={f.text} f={f} />
-          ))}
-        </ul>
+        <div>
+          {sticky}
+          <ul className={cn("flex flex-col gap-4 pt-6 pb-8", premium ? "px-7" : "px-8")}>
+            {features.map((f) => (
+              <FeatureRow key={f.text} f={f} />
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   )
@@ -193,7 +198,6 @@ export function PricingPage({ version }: { version: PlanVersion }) {
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader audience="public" active="Pricing" showSearch={false} />
-      <StickyPlans watchId="plan-ctas" price={plan.price} unit={plan.unit} />
 
       <main>
         {/* Hero + plans */}
@@ -227,6 +231,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                 title="Explore Filipino talent"
                 description="Discover workers, post a job, and see who applies. Use this to gauge if there's interest in your job post."
                 features={freeFeatures}
+                sticky={<CardStickyBar tone="free" watchId="free-cta" name="FREE" price="Free" unit="No credit card required" cta="Register" />}
                 top={
                   <>
                     <div className="flex flex-col items-center gap-2">
@@ -243,7 +248,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                       </a>
                     </div>
                     <div className="flex w-full flex-col items-center gap-3">
-                      <Button variant="outline" className="w-full" asChild>
+                      <Button id="free-cta" variant="outline" className="w-full" asChild>
                         <a href="#">Register</a>
                       </Button>
                       <p className="type-body-sm text-muted-foreground">No credit card required.</p>
@@ -258,6 +263,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                 title="Find, Match, Hire"
                 description="Access to everything we offer, including all AI tools"
                 features={premiumFeatures(version)}
+                sticky={<CardStickyBar tone="premium" watchId="premium-cta" name="PREMIUM" price={plan.price} unit={plan.unit} cta="Upgrade" />}
                 top={
                   <>
                     <div className="flex flex-col items-center gap-2">
@@ -267,7 +273,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                       </div>
                       <p className="type-body-sm text-muted-foreground">{plan.priceNote}</p>
                     </div>
-                    <Button id="plan-ctas" variant="highlight" className="w-full" asChild>
+                    <Button id="premium-cta" variant="highlight" className="w-full" asChild>
                       <a href="#">Upgrade</a>
                     </Button>
                     <div className="flex w-full items-center justify-between rounded-xl bg-highlight-subtle px-3 py-2 text-highlight-subtle-foreground">

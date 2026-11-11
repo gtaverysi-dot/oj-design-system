@@ -13,7 +13,7 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 - Shared copy lives in `components/pricing/content.ts`. FAQ answers and info-tooltip text are draft copy; Figma only has the questions.
 - Its own Vercel link: the `oj-pricing` project deploys the same code with `SITE=pricing`, so the home page opens the pricing page.
 - A demo switcher flips between the one-time payment and subscription versions. Plan card sections line up across cards (CSS subgrid).
-- A sticky plan bar slides in once the plan buttons scroll off screen, so both tiers and their buttons stay in reach.
+- Each plan card's colored header collapses into a slim strip (plan, price, button) that sticks to the top while you scroll that card's features, and leaves when the card ends.
 - Candidate for the design system: the plan card (`PlanCard` in `components/pricing/pricing-page.tsx`).
 
 ## Nov 9, 2026: live on Vercel
