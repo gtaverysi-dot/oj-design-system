@@ -232,7 +232,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                 title="Explore Filipino talent"
                 description="Discover workers, post a job, and see who applies. Use this to gauge if there's interest in your job post."
                 features={freeFeatures}
-                sticky={<CardStickyBar tone="free" watchId="free-cta" name="FREE" price="Free" unit="No credit card required" cta="Register" />}
+                sticky={<CardStickyBar tone="free" name="FREE" price="Free" unit="No credit card required" cta="Register" />}
                 top={
                   <>
                     <div className="flex flex-col items-center gap-2">
@@ -249,7 +249,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                       </a>
                     </div>
                     <div className="flex w-full flex-col items-center gap-3">
-                      <Button id="free-cta" variant="outline" className="w-full" asChild>
+                      <Button variant="outline" className="w-full" asChild>
                         <a href="#">Register</a>
                       </Button>
                       <p className="type-body-sm text-muted-foreground">No credit card required.</p>
@@ -264,7 +264,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                 title="Find, Match, Hire"
                 description="Access to everything we offer, including all AI tools"
                 features={premiumFeatures(version)}
-                sticky={<CardStickyBar tone="premium" watchId="premium-cta" name="PREMIUM" price={plan.price} unit={plan.unit} cta="Upgrade" />}
+                sticky={<CardStickyBar tone="premium" name="PREMIUM" price={plan.price} unit={plan.unit} cta="Upgrade" />}
                 top={
                   <>
                     <div className="flex flex-col items-center gap-2">
@@ -274,7 +274,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
                       </div>
                       <p className="type-body-sm text-muted-foreground">{plan.priceNote}</p>
                     </div>
-                    <Button id="premium-cta" variant="highlight" className="w-full" asChild>
+                    <Button variant="highlight" className="w-full" asChild>
                       <a href="#">Upgrade</a>
                     </Button>
                     <div className="flex w-full items-center justify-between rounded-xl bg-highlight-subtle px-3 py-2 text-highlight-subtle-foreground">

@@ -9,32 +9,35 @@ import { cn } from "cn"
  * The plan card's colored header, collapsed into a slim strip that sticks to
  * the top of the window while you scroll through that card's feature list.
  * It lives inside the card (sticky, not fixed), so it stops at the card's end.
- * It fades in once the card's own CTA (`watchId`) has scrolled out of view.
+ * It sits in the 64px just above the first feature row and only shows once
+ * it reaches the top of the window, so it never covers the first rows.
  */
+const STRIP_HEIGHT = 64
+
 export function CardStickyBar({
   tone,
-  watchId,
   name,
   price,
   unit,
   cta,
 }: {
   tone: "free" | "premium"
-  watchId: string
   name: string
   price: string
   unit?: string
   cta: string
 }) {
   const [show, setShow] = React.useState(false)
+  const anchor = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
-    const el = document.getElementById(watchId)
+    // The list wrapper: where the feature rows start.
+    const el = anchor.current?.parentElement
     if (!el) return
     let frame = 0
     const update = () => {
       frame = 0
-      setShow(el.getBoundingClientRect().bottom < 0)
+      setShow(el.getBoundingClientRect().top <= STRIP_HEIGHT)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -47,18 +50,18 @@ export function CardStickyBar({
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [watchId])
+  }, [])
 
   return (
-    // Zero-height sticky anchor: takes no space in the list, the strip hangs
-    // off it.
-    <div className="sticky top-0 z-10 h-0">
+    // Sticky anchor pulled up by its own height (-mt-16): it occupies the
+    // space right above the feature rows and takes none from the list.
+    <div ref={anchor} className="sticky top-0 z-10 -mt-16 h-16">
       <div
-        data-sticky-strip={watchId}
+        data-sticky-strip=""
         aria-hidden={!show}
         inert={!show}
         className={cn(
-          "absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-5 py-3 text-white shadow-[0_4px_6px_0_rgba(0,0,0,0.1)] transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+          "flex h-full items-center justify-between gap-3 px-5 py-3 text-white shadow-[0_4px_6px_0_rgba(0,0,0,0.1)] transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
           tone === "free" ? "bg-success" : "bg-primary",
           show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         )}
