@@ -39,6 +39,7 @@ function Info({ label, text, size = 4 }: { label: string; text: string; size?: 4
       <TooltipTrigger
         className="inline-flex shrink-0 rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20"
         aria-label={label}
+        title={text}
       >
         <InfoIcon className={size === 5 ? "size-5" : "size-4"} />
       </TooltipTrigger>

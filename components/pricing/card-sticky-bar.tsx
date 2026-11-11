@@ -54,6 +54,7 @@ export function CardStickyBar({
     // off it.
     <div className="sticky top-0 z-10 h-0">
       <div
+        data-sticky-strip={watchId}
         aria-hidden={!show}
         inert={!show}
         className={cn(
