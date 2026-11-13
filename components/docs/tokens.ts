@@ -8,7 +8,7 @@ export const palettes: { name: string; token: string; swatches: Swatch[] }[] = [
     name: "Brand blue",
     token: "blue",
     swatches: [
-      { name: "50", hex: "#F5F9FA", note: "Backgrounds, secondary button" },
+      { name: "50", hex: "#F2F6FD", note: "Backgrounds, secondary button" },
       { name: "100", hex: "#E6EDF8", note: "Hover surface" },
       { name: "200", hex: "#C7D5EF" },
       { name: "300", hex: "#96AFE0" },
@@ -123,7 +123,7 @@ export const semanticGroups: { name: string; tokens: SemanticToken[] }[] = [
     tokens: [
       { token: "--primary", className: "bg-primary", hex: "#003399", usage: "Primary buttons, links, active states, focus" },
       { token: "--primary-hover", className: "bg-primary-hover", hex: "#00297A", usage: "Primary hover" },
-      { token: "--secondary", className: "bg-secondary", hex: "#F5F9FA", usage: "Secondary buttons, tinted sections & cards" },
+      { token: "--secondary", className: "bg-secondary", hex: "#F2F6FD", usage: "Secondary buttons, tinted sections & cards" },
       { token: "--secondary-foreground", className: "text-secondary-foreground", hex: "#003399", usage: "Text on secondary" },
       { token: "--highlight", className: "bg-highlight", hex: "#4A9A35", usage: "Accent: promos, upgrades, featured tags. White text — 3.5:1 contrast, AA Large only" },
       { token: "--highlight-subtle", className: "bg-highlight-subtle", hex: "#F7FAF5", usage: "Accent-tinted backgrounds" },
@@ -165,7 +165,7 @@ export const statusTokens = [
   { name: "Success", key: "success", solid: "#397D29", subtle: "#F7FAF5", border: "#C9E6BD", usage: "Hired, verified, saved, payment sent" },
   { name: "Warning", key: "warning", solid: "#B54708", subtle: "#FFFAEB", border: "#FEDF89", usage: "Pending review, expiring soon, incomplete profile" },
   { name: "Destructive", key: "destructive", solid: "#D92D20", subtle: "#FEF3F2", border: "#FECDCA", usage: "Errors, delete, reject, cancel subscription" },
-  { name: "Info", key: "info", solid: "#0D45A8", subtle: "#F5F9FA", border: "#C7D5EF", usage: "Tips, neutral system notices" },
+  { name: "Info", key: "info", solid: "#0D45A8", subtle: "#F2F6FD", border: "#C7D5EF", usage: "Tips, neutral system notices" },
 ] as const
 
 export const typeScale = [

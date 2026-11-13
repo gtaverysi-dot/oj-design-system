@@ -16,7 +16,7 @@ import { Slot } from "radix-ui"
  *
  * Variants:
  *   default     brand blue #003399 — one primary action per view
- *   secondary   lightest blue #F5F9FA with blue text — supporting action
+ *   secondary   lightest blue #F2F6FD with blue text — supporting action
  *   outline     white with blue border — alternative / cancel next to primary
  *   ghost       text-only blue, tinted on hover — low-emphasis actions
  *   highlight   accent green #4A9A35 with white text — promotional / upgrade

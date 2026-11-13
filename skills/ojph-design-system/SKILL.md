@@ -29,7 +29,7 @@ Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
 |---|---|---|
 | Primary CTA / links / active | `bg-primary` `text-primary` | #003399 |
 | Primary hover / pressed | `bg-primary-hover` / `bg-primary-active` | #00297A / #002060 |
-| Soft button, tinted section bg | `bg-secondary` + `text-secondary-foreground` | #F5F9FA + #003399 |
+| Soft button, tinted section bg | `bg-secondary` + `text-secondary-foreground` | #F2F6FD + #003399 |
 | Brand accent (promo, upgrade, featured) | `bg-highlight` + `text-highlight-foreground` | #4A9A35 + #FFFFFF |
 | Accent-tinted background | `bg-highlight-subtle` | #F7FAF5 |
 | Body & heading text | `text-foreground` | #1A1A1A |
@@ -40,7 +40,7 @@ Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
 | Success | `text-success` `bg-success-subtle` `border-success-border` | #397D29 / #F7FAF5 / #C9E6BD |
 | Warning | `text-warning` `bg-warning-subtle` `border-warning-border` | #B54708 / #FFFAEB / #FEDF89 |
 | Error / destructive | `text-destructive` `bg-destructive-subtle` `border-destructive-border` | #D92D20 / #FEF3F2 / #FECDCA |
-| Info | `text-info` `bg-info-subtle` `border-info-border` | #0D45A8 / #F5F9FA / #C7D5EF |
+| Info | `text-info` `bg-info-subtle` `border-info-border` | #0D45A8 / #F2F6FD / #C7D5EF |
 
 | Premium plan accent | `bg-premium` + `text-premium-foreground` · `bg-premium-subtle` + `text-premium-subtle-foreground` · `border-premium-border` | #5819BC + #FFFFFF · #F7F3FD + #48149B · #DCCAF6 |
 | Charts (series 1–5) | `bg-chart-1` … `bg-chart-5` (or `var(--chart-n)`) | #003399 · #5819BC · #96AFE0 · #BE9DEE · #8F8F8F |
@@ -89,7 +89,7 @@ Standard: **unDraw** (undraw.co) — flat shapes, one accent, soft grays, people
 - Set unDraw's color picker to **#003399** before downloading; keep its grays. Optionally recolor one or two small details (a clasp, a star, a highlight) to the expressive yellow **#FFD183** (`yellow-300`) for warmth — about 10% of the art at most, never the main subject (see `saved-jobs.svg`). Save as `public/illustrations/<name>.svg`.
 - Render with `<Illustration src="/illustrations/<name>.svg" size="sm" | "md" | "lg" />` (`@/components/ui/illustration`): `sm` 96px in cards/dialogs, `md` 160px page empty states and confirmations (default), `lg` 240px full-page states (404, errors, onboarding). `alt=""` by default — the heading next to it carries the meaning.
 - In empty states put it in `<EmptyMedia>` (default variant); small lists and panels keep `EmptyMedia variant="icon"`.
-- One per screen, always with a heading + one sentence (+ next step). Only on white or #F5F9FA — never on brand blue (UpgradeBanner) or in dense UI (tables, rows, forms, toasts).
+- One per screen, always with a heading + one sentence (+ next step). Only on white or #F2F6FD — never on brand blue (UpgradeBanner) or in dense UI (tables, rows, forms, toasts).
 - License: free to use in our products, no attribution. **Don't** add unDraw SVGs to the registry or share them as a pack — each app downloads its own.
 
 Recommended pieces (unDraw title → file → moment):
@@ -125,7 +125,7 @@ Recommended pieces (unDraw title → file → moment):
 | `xs` | 32px | Dense UI only |
 | `icon-lg` `icon` `icon-sm` `icon-xs` | 56/48/40/32 square | Icon-only (always add `aria-label`) |
 
-Variants: `default` (blue, **one per view**), `secondary` (#F5F9FA), `outline`
+Variants: `default` (blue, **one per view**), `secondary` (#F2F6FD), `outline`
 (blue border — cancel/alternative), `ghost`, `highlight` (green — promo/upgrade),
 `highlight-subtle` (soft green — jobseeker-side secondary, e.g. "Find jobs"),
 `inverse` (white with blue text — the CTA on brand-blue surfaces such as UpgradeBanner),
@@ -193,7 +193,7 @@ built in — drive them with attributes, not classes:
 </Card>
 ```
 
-`variant="secondary"` → #F5F9FA tinted card, no border. `size="sm"` → 16px padding.
+`variant="secondary"` → #F2F6FD tinted card, no border. `size="sm"` → 16px padding.
 
 ## Worker profile card
 

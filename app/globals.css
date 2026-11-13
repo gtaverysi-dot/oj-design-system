@@ -14,13 +14,13 @@
 /* --------------------------------------------------------------------------
    1. Primitive palette
    These replace Tailwind's default blue / green / gray / red / amber scales,
-   so `bg-blue-50` is the brand #F5F9FA. Prefer the semantic tokens in
+   so `bg-blue-50` is the brand #F2F6FD. Prefer the semantic tokens in
    section 2 in product code; reach for primitives only for illustration or
    one-off marketing surfaces.
    -------------------------------------------------------------------------- */
 @theme {
   /* Brand blue — 700 is the primary CTA color */
-  --color-blue-50: #f5f9fa;
+  --color-blue-50: #f2f6fd;
   --color-blue-100: #e6edf8;
   --color-blue-200: #c7d5ef;
   --color-blue-300: #96afe0;
@@ -228,7 +228,7 @@
   --primary-active: #002060;
 
   /* Secondary — lightest blue, soft buttons and tinted sections */
-  --secondary: #f5f9fa;
+  --secondary: #f2f6fd;
   --secondary-foreground: #003399;
   --secondary-hover: #e6edf8;
 
@@ -269,7 +269,7 @@
 
   --info: #0d45a8;
   --info-foreground: #ffffff;
-  --info-subtle: #f5f9fa;
+  --info-subtle: #f2f6fd;
   --info-border: #c7d5ef;
 
   /* Premium plan accent (expressive purple) — the Premium badge and Premium
@@ -308,7 +308,7 @@
   --sidebar-foreground: #1a1a1a;
   --sidebar-primary: #003399;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f9fa;
+  --sidebar-accent: #f2f6fd;
   --sidebar-accent-foreground: #003399;
   --sidebar-border: #eeeeee;
   --sidebar-ring: #003399;

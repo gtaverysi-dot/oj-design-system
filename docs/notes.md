@@ -31,7 +31,7 @@ Keep this file current: when a decision changes, edit the entry rather than addi
 
 These are the owner's spec, and they're final:
 - **Colors:**
-  - primary #003399, lightest blue #F5F9FA;
+  - primary #003399, lightest blue #F2F6FD;
   - accent green #5BB346 / #F7FAF5;
   - darkest gray #1A1A1A, divider #EEEEEE.
 - **Type:** Figtree for headings (SemiBold) and body. `--font-sans` loads Figtree, and `--font-heading` points at it.

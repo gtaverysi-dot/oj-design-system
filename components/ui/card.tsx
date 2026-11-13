@@ -5,7 +5,7 @@ import { cn } from "cn"
  * Card — 12px radius section container.
  *   size     default = 24px padding, sm = 16px padding
  *   variant  default   = white with #EEEEEE border
- *            secondary = lightest-blue #F5F9FA fill, no border (tinted sections)
+ *            secondary = lightest-blue #F2F6FD fill, no border (tinted sections)
  * Buttons inside a card use the default `md` (48px) size.
  */
 function Card({

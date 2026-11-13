@@ -135,7 +135,7 @@ export function CardsSection() {
       id="cards"
       eyebrow="Components"
       title="Card"
-      description="12px radius, #EEEEEE border, 24px padding. Use the secondary variant (#F5F9FA) for tinted sections. Always compose Header / Title / Description / Content / Footer."
+      description="12px radius, #EEEEEE border, 24px padding. Use the secondary variant (#F2F6FD) for tinted sections. Always compose Header / Title / Description / Content / Footer."
     >
       <div className="grid gap-6 lg:grid-cols-3">
         <Card>

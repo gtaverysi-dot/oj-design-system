@@ -6,6 +6,15 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Nov 14, 2026: blue-50 matches the brand blue
+
+### Design system
+- **Token value change:** `blue-50` is now **#F2F6FD** (was #F5F9FA). The old value leaned grey-teal; the new one is a pale tint of #003399's own hue.
+- Follows through to `secondary` (soft buttons, tinted sections and cards), `info-subtle` and `sidebar-accent`. Apps get it by re-installing `@ojph/ojph-theme`.
+
+### Design files
+- OJ v3 Figma: `Primitives/blue/50` updated; `secondary/secondary`, `info/info-subtle` and `sidebar/sidebar-accent` alias it.
+
 ## Nov 10, 2026: pricing page drafts
 
 ### Pages

@@ -297,7 +297,7 @@ export function ColorsSection() {
 
       <ul className="grid gap-3 md:grid-cols-2">
         <Rule kind="do">
-          Keep one blue primary button per view; use secondary (#F5F9FA) for
+          Keep one blue primary button per view; use secondary (#F2F6FD) for
           everything else.
         </Rule>
         <Rule kind="dont">

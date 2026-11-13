@@ -12,7 +12,7 @@ Tokens, components, and usage rules for OnlineJobsPH products, built on
 | | |
 |---|---|
 | Primary | `#003399` (`bg-primary`), hover `#00297A` |
-| Lightest blue | `#F5F9FA` (`bg-secondary`) — backgrounds, secondary buttons |
+| Lightest blue | `#F2F6FD` (`bg-secondary`) — backgrounds, secondary buttons |
 | Accent | `#4A9A35` (`bg-highlight`) with white text; tint `#F7FAF5` |
 | Text | `#1A1A1A` (`text-foreground`), `#6B6B6B` (`text-muted-foreground`) |
 | Divider | `#EEEEEE` (`border-border`) |

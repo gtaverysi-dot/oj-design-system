@@ -10,7 +10,7 @@ import { FieldInfo } from "@/components/ui/field"
 /**
  * WorkerProfileCard — one result in the worker profile search flow.
  *
- * Layout: avatar + ID Proof score on the left; a tinted (#F5F9FA) header band
+ * Layout: avatar + ID Proof score on the left; a tinted (#F2F6FD) header band
  * with name, title and actions; then Looking for / Education / Last active,
  * a 2-line description, and top-skill chips.
  *

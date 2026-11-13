@@ -27,7 +27,7 @@ const standard = [
   { label: "Source", value: "unDraw (undraw.co)", note: "Flat shapes, soft grays, people doing the task. No 3D, photos, gradients or other packs." },
   { label: "Accent", value: "#003399", note: "Set unDraw’s color picker to primary blue before downloading. Keep its grays as they are." },
   { label: "Format", value: "SVG", note: "Saved as public/illustrations/<name>.svg, rendered with <Illustration>." },
-  { label: "Surface", value: "White or #F5F9FA", note: "Never on brand blue — the accent disappears into it." },
+  { label: "Surface", value: "White or #F2F6FD", note: "Never on brand blue — the accent disappears into it." },
 ]
 
 /** Files each app downloads into public/illustrations (checked at build time). */
