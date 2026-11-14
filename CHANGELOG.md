@@ -11,6 +11,11 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 ### Design system
 - **Token value change:** `blue-50` is now **#F2F6FD** (was #F5F9FA). The old value leaned grey-teal; the new one is a pale tint of #003399's own hue.
 - Follows through to `secondary` (soft buttons, tinted sections and cards), `info-subtle` and `sidebar-accent`. Apps get it by re-installing `@ojph/ojph-theme`.
+- **New:** muted text inside `data-surface="tinted"` turns blue-grey (`--muted-foreground-tinted`, #525F7A, 6:1 on blue-50) instead of neutral #6B6B6B, so grey text no longer looks dirty on blue tints. `data-surface="default"` resets it.
+
+### Pages
+- Pricing testimonials rebuilt from Figma "Testimonials A2": a featured result card in brand blue plus a 2×2 grid with result headlines, five quotes, equal card heights, names at the bottom. Replaces the three-photo carousel.
+- FAQ answers and the tinted pricing sections use the new blue-grey muted text.
 
 ### Design files
 - OJ v3 Figma: `Primitives/blue/50` updated; `secondary/secondary`, `info/info-subtle` and `sidebar/sidebar-accent` alias it.

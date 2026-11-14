@@ -244,7 +244,10 @@
 
   /* Neutral helpers */
   --muted: #f7f7f7;
-  --muted-foreground: #6b6b6b;
+  --muted-foreground-neutral: #6b6b6b;
+  /* Secondary text on blue-tinted surfaces: a grey with the brand hue (6:1 on #F2F6FD). */
+  --muted-foreground-tinted: #525f7a;
+  --muted-foreground: var(--muted-foreground-neutral);
   /* shadcn's `accent` = the hover/selected surface in menus & lists
      (not the brand green — that's `highlight`). */
   --accent: #e6edf8;
@@ -436,12 +439,15 @@
   h6 {
     @apply font-heading font-semibold;
   }
-  /* Fields on tinted/colored surfaces get a white fill (nearest surface wins). */
+  /* On tinted/colored surfaces, fields get a white fill and muted text takes
+     the brand hue (nearest surface wins). */
   [data-surface="tinted"] {
     --field-fill: var(--background);
+    --muted-foreground: var(--muted-foreground-tinted);
   }
   [data-surface="default"] {
     --field-fill: var(--field);
+    --muted-foreground: var(--muted-foreground-neutral);
   }
   /* Compact density: 40px fields for filter sidebars, toolbars, dense forms. */
   [data-density="compact"] {

@@ -33,7 +33,7 @@ Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
 | Brand accent (promo, upgrade, featured) | `bg-highlight` + `text-highlight-foreground` | #4A9A35 + #FFFFFF |
 | Accent-tinted background | `bg-highlight-subtle` | #F7FAF5 |
 | Body & heading text | `text-foreground` | #1A1A1A |
-| Descriptions, captions, helper text | `text-muted-foreground` | #6B6B6B |
+| Descriptions, captions, helper text | `text-muted-foreground` | #6B6B6B (#525F7A inside `data-surface="tinted"`) |
 | Dividers, card borders | `border-border` / `<Separator />` | #EEEEEE |
 | Text-field fill / border | `bg-field` / `border-field-border` | #F7F7F7 / black 5% |
 | Modal backdrop | `bg-overlay` | black 50% |
@@ -177,7 +177,7 @@ built in — drive them with attributes, not classes:
 - Icons/buttons/prefixes inside a field → `InputGroup` + `InputGroupAddon` + `InputGroupInput` (never raw `Input` inside `InputGroup`).
 - `Select` (`SelectTrigger`) and `Textarea` share the exact same field surface.
 - **Compact density (40px).** Put `data-density="compact"` on a filter sidebar, toolbar, or dense form and every Input/Select/Textarea/InputGroup inside becomes 40px (default is 48px). Use `size="sm"` (40px) buttons in the same area. Don't set field heights with `h-*` classes.
-- **On tinted/colored backgrounds, fields turn white.** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
+- **On tinted/colored backgrounds, fields turn white and muted text turns blue-grey (#525F7A).** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
 
 ## Card
 

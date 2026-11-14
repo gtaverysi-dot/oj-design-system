@@ -144,6 +144,7 @@ export const semanticGroups: { name: string; tokens: SemanticToken[] }[] = [
       { token: "--background", className: "bg-background", hex: "#FFFFFF", usage: "Page background" },
       { token: "--foreground", className: "text-foreground", hex: "#1A1A1A", usage: "Headings & body text" },
       { token: "--muted-foreground", className: "text-muted-foreground", hex: "#6B6B6B", usage: "Descriptions, captions, helper text" },
+      { token: "--muted-foreground-tinted", className: "text-muted-foreground (on data-surface=\"tinted\")", hex: "#525F7A", usage: "Muted text on blue-50 surfaces — applied automatically" },
       { token: "--muted", className: "bg-muted", hex: "#F7F7F7", usage: "Neutral fills, skeletons" },
       { token: "--border", className: "border-border", hex: "#EEEEEE", usage: "Dividers, card borders" },
       { token: "--overlay", className: "bg-overlay", hex: "#000000 @ 50%", usage: "Modal backdrop" },

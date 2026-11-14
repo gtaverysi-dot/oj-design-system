@@ -14,7 +14,7 @@ export function Faq({ groups }: { groups: FaqGroup[] }) {
           <h3 className="type-h6 text-muted-foreground uppercase">{group.title}</h3>
           <div className="flex flex-col gap-4">
             {group.items.map((item) => (
-              <details key={item.q} className="group/faq rounded-lg bg-secondary">
+              <details key={item.q} data-surface="tinted" className="group/faq rounded-lg bg-secondary">
                 <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-3.5 text-left type-h6 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/20 [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <ChevronDownIcon

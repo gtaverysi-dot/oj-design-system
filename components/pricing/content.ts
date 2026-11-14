@@ -166,20 +166,43 @@ export const faqs: Record<PlanVersion, FaqGroup[]> = {
   ],
 }
 
-export const reviews = [
+export type Testimonial = { headline: string; quote: string; name: string; role?: string }
+
+/** Featured testimonial: leads with the result as a big number. */
+export const featuredTestimonial = {
+  result: "10-15 hrs",
+  resultDetail: "of work saved every week, for $340 a month",
+  quote:
+    "“His name was Mario and he saved me 10-15 hours of work PER WEEK. And the cost? Only $340 per month. That brought to light many new possibilities with my company and we have used OnlineJobs to recruit many positions that are still working for us today 5+ years later.”",
+  name: "Paul Staten",
+  role: "CEO / Co-owner, SeoWerkz.com",
+}
+
+/** Headlines are our short summaries of each quote; quotes are verbatim. */
+export const testimonials: Testimonial[] = [
   {
-    quote: "“I posted two jobs for hiring 3 VA’s and got 285 applications in the last 24 hours.”",
-    name: "Dennis Yu",
-    photo: "/pricing/review-dennis-yu.png",
+    headline: "Two VAs for less than one agency VA",
+    quote:
+      "“I had gone through a company that was taking a ton of money off the top and now because I’ve hired directly, through onlinejobs.ph, I have two VAs- doubling the time I get for less than what I was paying before for one VA through a third-party company!”",
+    name: "Carey MacCarthy",
   },
   {
-    quote: "“I was able to hire two VAs who are currently with me. They really did revolutionize the game and made managing my business easier.”",
-    name: "Travis Marziani",
-    photo: "/pricing/review-travis-marziani.png",
+    headline: "A full team for a fraction of US costs",
+    quote:
+      "“My team has been assembled via (OnlineJobs.ph) John’s platform and my team can run my day to day for a fraction of the cost I’d spend on US-based workers.”",
+    name: "Robert Eaton",
   },
   {
-    quote: "“I hired an amazing virtual assistant/ web designer and she works for me about 25 hrs per week.”",
-    name: "Adina Zaiontz",
-    photo: "/pricing/review-adina-zaiontz.png",
+    headline: "Work that’s 5x better, and faster",
+    quote:
+      "“My first hire has been life changing. She’s only been with me 2 weeks and she goes above and beyond in so many ways that have reduced my stress considerably. Her cost is marginally more than the agency I was using previously, and her work is 5x better AND faster. Literally.”",
+    name: "Lukas Rohler",
+  },
+  {
+    headline: "Better people than Upwork, at better rates",
+    quote:
+      "“I’ve been using Upwork for over a decade, and after a few months of using your platform, I can honestly say I’m finding better people, and obviously at much better rates.”",
+    name: "Tivan Amour",
+    role: "Founder & CEO, Upwind",
   },
 ]

@@ -14,7 +14,7 @@ import {
   premiumFeatures,
 } from "./content"
 import { Faq } from "./faq"
-import { Reviews } from "./reviews"
+import { Testimonials } from "./testimonials"
 import { CardStickyBar } from "./card-sticky-bar"
 
 const link =
@@ -330,12 +330,17 @@ export function PricingPage({ version }: { version: PlanVersion }) {
           </Button>
         </section>
 
-        {/* Reviews */}
-        <section className="flex flex-col items-center gap-6 bg-secondary px-4 py-16">
-          <h2 className="type-h2 text-center">Employers love OnlineJobs</h2>
-          <Reviews />
-          <Button variant="outline" className="mt-4" asChild>
-            <a href="#">See More Real Results</a>
+        {/* Testimonials */}
+        <section data-surface="tinted" className="flex flex-col items-center gap-12 bg-secondary px-4 py-16 md:py-24">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <h2 className="type-h2">Employers love OnlineJobs</h2>
+            <p className="type-body-lg text-muted-foreground">
+              Business owners share what changed after they hired directly.
+            </p>
+          </div>
+          <Testimonials />
+          <Button variant="outline" asChild>
+            <a href="#">See more real results</a>
           </Button>
         </section>
 
@@ -352,7 +357,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
         </section>
 
         {/* More questions */}
-        <section className="flex flex-col items-center gap-6 bg-secondary px-4 py-16 text-center">
+        <section data-surface="tinted" className="flex flex-col items-center gap-6 bg-secondary px-4 py-16 text-center">
           <div className="flex flex-col gap-2">
             <h2 className="type-h2">Got more questions? We got your back.</h2>
             <p className="type-body-lg text-foreground">
