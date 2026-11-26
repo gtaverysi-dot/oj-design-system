@@ -302,7 +302,7 @@ function InboxEmpty() {
       <Empty className="py-10">
         <EmptyHeader>
           <EmptyMedia>
-            <Illustration src="/illustrations/empty-mailbox.svg" size="md" />
+            <Illustration src="/illustrations/no-messages.svg" size="md" />
           </EmptyMedia>
           <EmptyTitle>
             <h2>No messages yet</h2>

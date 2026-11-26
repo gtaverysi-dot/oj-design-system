@@ -67,7 +67,7 @@ export function CardStickyBar({
         )}
       >
         <div className="flex min-w-0 flex-col">
-          <span className="type-caption font-bold tracking-[0.08em]">{name}</span>
+          <span className="type-caption font-bold tracking-[0.025em]">{name}</span>
           <span className="truncate type-body">
             <strong className="font-semibold">{price}</strong>
             {unit && <span className="type-body-sm"> {unit}</span>}

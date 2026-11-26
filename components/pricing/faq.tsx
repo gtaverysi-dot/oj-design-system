@@ -11,7 +11,7 @@ export function Faq({ groups }: { groups: FaqGroup[] }) {
     <div className="flex w-full max-w-[700px] flex-col gap-8">
       {groups.map((group) => (
         <section key={group.title} className="flex flex-col gap-4">
-          <h3 className="type-h6 text-muted-foreground uppercase">{group.title}</h3>
+          <h3 className="type-h6 tracking-[0.025em] text-muted-foreground uppercase">{group.title}</h3>
           <div className="flex flex-col gap-4">
             {group.items.map((item) => (
               <details key={item.q} data-surface="tinted" className="group/faq rounded-lg bg-secondary">

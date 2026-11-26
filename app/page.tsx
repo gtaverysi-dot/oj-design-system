@@ -157,16 +157,13 @@ export default function Page() {
 
         <main id="top" className="flex min-w-0 flex-1 flex-col gap-16 py-10 md:py-14">
           <section className="flex flex-col gap-6 rounded-xl bg-secondary p-6 md:p-10">
-            <Badge variant="outline" className="bg-background">
-              shadcn/ui · Tailwind CSS v4
-            </Badge>
             <h1 className="type-display max-w-3xl">
               One source of truth for OnlineJobsPH interfaces.
             </h1>
             <p className="type-body-lg max-w-2xl text-muted-foreground">
               Tokens, components, and usage rules for designers, developers,
               and AI agents. Everything on this page is rendered with the real
-              components — what you see is what ships.
+              components.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" asChild>

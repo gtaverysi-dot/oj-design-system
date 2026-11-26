@@ -133,7 +133,7 @@ function PlanCard({
       )}
     >
       <div className="flex h-24 flex-col items-center justify-center gap-0.5 text-center text-white">
-        <p className="type-label font-bold tracking-[0.08em]">{eyebrow}</p>
+        <p className="type-label font-bold tracking-[0.025em]">{eyebrow}</p>
         <p className="type-body-sm">{tagline}</p>
       </div>
       <div className={cn("flex flex-1 flex-col bg-background lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0", premium ? "rounded-[28px]" : "rounded-[32px]")}>
@@ -166,7 +166,7 @@ function VersionSwitcher({ current }: { current: PlanVersion }) {
   ]
   return (
     <nav aria-label="Pricing version (demo)" className="flex items-center gap-3">
-      <span className="type-caption font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+      <span className="type-caption font-semibold tracking-[0.025em] text-muted-foreground uppercase">
         Demo
       </span>
       <div className="flex rounded-xl border bg-background p-1">

@@ -6,6 +6,29 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Unreleased
+
+### Design system
+- **New illustration:** `no-messages.svg`, a custom piece in the unDraw style (a person checking their phone next to an empty chat). It replaces unDraw's Empty Mailbox for empty inboxes and folders. It's our own drawing, so the unDraw licence limits don't apply to it.
+- All-caps labels on the pricing page use 2.5% letter spacing.
+
+### Docs
+- The Illustration section (sizes, empty-state example and recommended list) uses the new art, listed as "Custom".
+- New `docs/design-judgement.md`: reusable Refactoring UI review calls, with notes on which ones the owner kept or rejected.
+
+### Pages
+- Pricing: the "10-15 hrs" stat is now H1 size (40px), and the featured testimonial runs full width above a 2×2 grid, 1080px wide. The hero links, guarantee box and both FAQ buttons stay as they were.
+
+### Prototype
+- Both inbox empty states (employer and worker) use the new illustration.
+
+### Design files
+- Paper "OJ": a new artboard with 3 "No messages yet" variations (B chosen), and the Illustration page's empty-state example updated. Figma "OJ v3": an annotated "Refactoring UI fixes" copy of the pricing page.
+- Figma "OJ v3", Timeproof page: a redesign of Timeproof on the design system. 11 screens (7 employer, 4 worker), a set of reusable components (button, icon button, tab, stat, search field, period navigator, calendar day cell, screenshot card, worker row, timesheet row, 16 new icons) and a notes panel with the decisions and open assumptions. Not built in code yet.
+- Timeproof (Figma): workers can now start and stop tracking on the web. 4 new worker screens (Tracker ready, Tracker running, History, Screenshot history), Tracker / Calendar / History / Screenshots tabs, and new components: Tracker, Status pill, Session row, plus play, stop and history icons.
+
+---
+
 ## Nov 14, 2026: blue-50 matches the brand blue
 
 ### Design system

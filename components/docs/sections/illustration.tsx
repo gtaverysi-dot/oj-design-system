@@ -83,13 +83,13 @@ export function IllustrationSection() {
         title="Sizes"
         description="Three fixed heights; width follows the art. Pick by where the illustration lives, not by how much space is free."
         className="items-end gap-8"
-        code={`<Illustration src="/illustrations/empty-mailbox.svg" size="sm" />  // 96px
-<Illustration src="/illustrations/empty-mailbox.svg" />            // 160px (md, default)
+        code={`<Illustration src="/illustrations/no-messages.svg" size="sm" />  // 96px
+<Illustration src="/illustrations/no-messages.svg" />            // 160px (md, default)
 <Illustration src="/illustrations/page-not-found.svg" size="lg" /> // 240px, 160px on mobile`}
       >
         {sizes.map((s) => (
           <div key={s.size} className="flex flex-col items-start gap-2">
-            <Art file={s.size === "lg" ? "page-not-found.svg" : "empty-mailbox.svg"} className={s.h} label={`${s.size} · ${s.px}`} />
+            <Art file={s.size === "lg" ? "page-not-found.svg" : "no-messages.svg"} className={s.h} label={`${s.size} · ${s.px}`} />
             <span className="type-label">{s.size} · {s.px}</span>
             <span className="max-w-48 type-body-sm text-muted-foreground">{s.use}</span>
           </div>
@@ -103,7 +103,7 @@ export function IllustrationSection() {
         code={`<Empty>
   <EmptyHeader>
     <EmptyMedia>
-      <Illustration src="/illustrations/empty-mailbox.svg" />
+      <Illustration src="/illustrations/no-messages.svg" />
     </EmptyMedia>
     <EmptyTitle>No messages yet</EmptyTitle>
     <EmptyDescription>When workers reply to your job post, their messages show up here.</EmptyDescription>
@@ -114,7 +114,7 @@ export function IllustrationSection() {
         <Empty>
           <EmptyHeader>
             <EmptyMedia>
-              <Art file="empty-mailbox.svg" className="h-40" label="Empty Mailbox" />
+              <Art file="no-messages.svg" className="h-40" label="No messages" />
             </EmptyMedia>
             <EmptyTitle>No messages yet</EmptyTitle>
             <EmptyDescription>
