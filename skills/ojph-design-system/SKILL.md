@@ -108,7 +108,7 @@ Recommended pieces (unDraw title → file → moment):
 | Money Received | `money-received.svg` | Jobseeker: payment received |
 | Security On | `security-on.svg` | Jobseeker: safety tips (`sm`) |
 | Welcome Aboard | `welcome-aboard.svg` | Both: first visit (`lg`) |
-| No messages (custom, not on unDraw) | `no-messages.svg` | Both: empty inbox/folder (person waiting by an empty chat) |
+| Empty Mailbox | `empty-mailbox.svg` | Both: empty inbox/folder |
 | Online learning | `online-learning.svg` | Both: Education, Learn to Outsource |
 | Time Management | `time-management.svg` | Both: Timeproof, no time logged |
 | Page not found / Server down / Connection lost | `page-not-found.svg` / `server-down.svg` / `connection-lost.svg` | 404 / 500 / offline (`lg`) |

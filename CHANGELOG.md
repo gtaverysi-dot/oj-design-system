@@ -9,7 +9,7 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 ## Unreleased
 
 ### Design system
-- **New illustration:** `no-messages.svg`, a custom piece in the unDraw style (a person checking their phone next to an empty chat). It replaces unDraw's Empty Mailbox for empty inboxes and folders. It's our own drawing, so the unDraw licence limits don't apply to it.
+- **Illustration:** the custom `no-messages.svg` was tried and removed. Empty inboxes use unDraw's Empty Mailbox again.
 - All-caps labels on the pricing page use 2.5% letter spacing.
 
 ### Docs

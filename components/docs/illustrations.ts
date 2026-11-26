@@ -43,7 +43,7 @@ export const illustrationGroups: { group: string; picks: IllustrationPick[] }[] 
     group: "Both sides",
     picks: [
       { title: "Welcome Aboard", file: "welcome-aboard.svg", useFor: "First visit after sign-up", size: "lg" },
-      { title: "No messages", file: "no-messages.svg", useFor: "Inbox or folder with no messages", size: "md", custom: true },
+      { title: "Empty Mailbox", file: "empty-mailbox.svg", useFor: "Inbox or folder with no messages", size: "md" },
       { title: "Online learning", file: "online-learning.svg", useFor: "Education and Learn to Outsource", size: "md" },
       { title: "Time Management", file: "time-management.svg", useFor: "Timeproof — no time logged yet", size: "md" },
       { title: "Page not found", file: "page-not-found.svg", useFor: "404", size: "lg" },
