@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { CodeBlock } from "@/components/docs/code-block"
+import { CodeToggle } from "@/components/docs/code-block"
 
 export function DocSection({
   id,
@@ -74,7 +74,7 @@ export function Example({
         >
           {children}
         </div>
-        {code && <CodeBlock code={code} />}
+        {code && <CodeToggle code={code} />}
       </div>
     </div>
   )

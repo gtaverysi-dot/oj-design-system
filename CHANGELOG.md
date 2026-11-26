@@ -8,6 +8,9 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ## Unreleased
 
+### Docs
+- **Code snippets are hidden by default.** Each example has a small code icon under it; click it to show or hide the snippet (copy button inside). The For AI setup commands stay visible.
+
 ### Design system
 - **Illustration:** the custom `no-messages.svg` was tried and removed. Empty inboxes use unDraw's Empty Mailbox again.
 - All-caps labels on the pricing page use 2.5% letter spacing.

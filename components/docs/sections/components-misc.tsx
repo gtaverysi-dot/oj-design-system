@@ -44,7 +44,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { CodeBlock } from "@/components/docs/code-block"
+import { CodeToggle } from "@/components/docs/code-block"
 import { DocSection, Example, Rule } from "@/components/docs/doc-section"
 import {
   ConfirmDeleteDemo,
@@ -251,8 +251,8 @@ export function ModalsSection() {
           <FormDialogDemo />
         </Example>
       </div>
-      <div className="overflow-hidden rounded-xl border [&>div]:border-t-0">
-        <CodeBlock
+      <div className="overflow-hidden rounded-xl border [&>div:first-child]:border-t-0">
+        <CodeToggle
           code={`<AlertDialog>
   <AlertDialogTrigger asChild>
     <Button variant="outline">Delete job post</Button>
