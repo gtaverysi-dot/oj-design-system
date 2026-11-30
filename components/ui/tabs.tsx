@@ -125,7 +125,7 @@ function TabsList({
         style={indicator ?? undefined}
         className={cn(
           "pointer-events-none absolute top-0 left-0",
-          variant === "line" ? "bg-primary" : "rounded-lg bg-background shadow-sm",
+          variant === "line" ? "bg-primary" : "rounded-lg bg-background shadow-1",
           animate &&
             "transition-[transform,width,height] duration-[400ms] ease-spring motion-reduce:transition-none",
           !indicator && "hidden"
@@ -143,7 +143,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative z-10 inline-flex h-full flex-1 items-center justify-center gap-2 rounded-lg border border-transparent px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:px-0 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=outline]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-10 inline-flex h-full flex-1 items-center justify-center gap-2 rounded-lg border border-transparent px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:px-0 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-1 group-data-[variant=outline]/tabs-list:data-active:shadow-1 group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
         "group-data-[variant=outline]/tabs-list:font-medium group-data-[variant=outline]/tabs-list:data-active:font-semibold group-data-[variant=outline]/tabs-list:data-active:text-foreground",
         "data-active:bg-background data-active:text-primary dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",

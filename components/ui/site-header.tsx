@@ -125,7 +125,7 @@ const config: Record<
         { label: "Pinned workers", href: "/pinned", icon: PinIcon },
         { label: "My hired workers", href: "/hired", icon: UserCheckIcon },
         { label: "Timeproof", href: "/timeproof", icon: TimerIcon },
-        { label: "Easypay", href: "/easypay", icon: BanknoteIcon },
+        { label: "EasyPay", href: "/easypay", icon: BanknoteIcon },
       ],
       [
         { label: "Billing", href: "/billing", icon: ReceiptIcon },

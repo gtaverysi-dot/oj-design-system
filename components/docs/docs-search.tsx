@@ -180,7 +180,7 @@ function SearchBox({
         <div
           className={cn(
             !inline &&
-              "absolute top-full right-0 z-50 mt-2 w-80 rounded-xl border bg-popover p-2 text-popover-foreground shadow-md"
+              "absolute top-full right-0 z-50 mt-2 w-80 rounded-xl border bg-popover p-2 text-popover-foreground shadow-2"
           )}
         >
           {hits.length ? (

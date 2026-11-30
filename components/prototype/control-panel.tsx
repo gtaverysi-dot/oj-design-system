@@ -266,7 +266,7 @@ function PanelBody({
                                 className={cn(
                                   "flex w-full items-start gap-3 rounded-lg px-2 py-2 text-left transition-colors outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring/20",
                                   state === "current" &&
-                                    "bg-background shadow-sm"
+                                    "bg-background shadow-1"
                                 )}
                               >
                                 <StepMarker state={state} n={i + 1} />
@@ -423,7 +423,7 @@ export function ControlPanel({
   if (!p.ready) return null
 
   const pill = (
-    <div className="fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-xl border bg-background p-1.5 shadow-lg">
+    <div className="fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-xl border bg-background p-1.5 shadow-4">
       <Button
         variant="ghost"
         size="icon-sm"

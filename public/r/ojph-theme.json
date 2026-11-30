@@ -216,6 +216,8 @@
       "field-disabled": "#eeeeee",
       "field-placeholder": "#8f8f8f",
       "field-fill": "var(--field)",
+      "chip-fill": "var(--muted)",
+      "chip-border": "transparent",
       "field-h": "3rem",
       "field-px": "1rem",
       "chart-1": "#003399",

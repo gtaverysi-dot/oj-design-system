@@ -18,9 +18,6 @@ export function DocsTabs({ active }: { active: "docs" | "new" }) {
       </a>
       <a href="/new" aria-current={active === "new" ? "page" : undefined} className={tab(active === "new")}>
         New stuff
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 type-caption font-semibold text-highlight-foreground">
-          2
-        </span>
       </a>
     </nav>
   )

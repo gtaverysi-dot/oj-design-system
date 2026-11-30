@@ -153,9 +153,9 @@ function HiredWorkerCard({ offer }: { offer: Offer }) {
               Message
             </Button>
           )}
-          <Button variant="outline" className="w-full sm:w-auto" onClick={notInPrototype("Easypay")}>
+          <Button variant="outline" className="w-full sm:w-auto" onClick={notInPrototype("EasyPay")}>
             <WalletIcon data-icon="inline-start" />
-            Pay with Easypay
+            Pay with EasyPay
           </Button>
         </div>
         {locked && (
@@ -191,9 +191,9 @@ function TeamToolsCard() {
   const tools = [
     {
       icon: WalletIcon,
-      name: "Easypay",
+      name: "EasyPay",
       body: "Send salaries to the Philippines with a receipt for every payment.",
-      cta: "Set up Easypay",
+      cta: "Set up EasyPay",
     },
     {
       icon: ClockIcon,

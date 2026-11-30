@@ -25,7 +25,7 @@ const badgeVariants = cva(
         info: "border-info-border bg-info-subtle text-info",
         outline:
           "border-border bg-background text-foreground [a]:hover:bg-muted",
-        neutral: "bg-muted text-muted-foreground",
+        neutral: "border-(--chip-border) bg-(--chip-fill) text-muted-foreground",
         // Premium plan only (expressive purple).
         premium: "bg-premium text-premium-foreground",
         // Category tags (skills, job categories, custom labels): soft purple, so

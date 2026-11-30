@@ -10,6 +10,25 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 _Nothing yet._
 
+## Dec 1, 2026 — lists & tables, elevation tokens, EasyPay
+
+### Design system
+- **New: DataList** (`data-list.tsx`, `@ojph/data-list`) for the Pinned workers (compact) and Hired workers formats. Row lists that line up in columns on wide screens and stack on phones, never scrolling sideways. Includes `PersonCell` (avatar, name, badge, title, meta; `href` makes the whole row a link) and `IdScoreBadge` (small "72 ID" pill).
+- **New: ViewSwitch** (`view-switch.tsx`, `@ojph/view-switch`): the Cards / Compact toggle. Desktop only; phones always get compact rows.
+- **Table** is now documented in the main docs (out of the New stuff tab).
+- **Changed: Multi-select layout.** On wide fields it stays on one line (chips truncate); before, a full list wrapped onto a second, empty line. On phones (under 24rem wide) the chips wrap and the field grows taller. No API change.
+- **Renamed: "Easypay" is now "EasyPay"** everywhere (top-nav Account menu, docs, prototype, pricing site, Paper).
+- **Approved: elevation & motion tokens.** Five shadow levels (`shadow-1`…`shadow-5`, soft and navy-tinted) now replace Tailwind's default shadows in every component: tabs, switch and sidebar → 1; dropdown menu, select, multi-select, navigation menu → 2; popover and date picker → 3; toasts → 4; dialog, alert dialog and sheet → 5. Durations (`duration-instant/fast/base/slow`) and easings (`ease-out`, `ease-in-out`, `ease-spring`) are documented. Shadows look a little softer than before; no API change.
+- **Changed: neutral badges on tinted surfaces.** Inside `data-surface="tinted"` a `neutral` Badge (label chips like "Follow up") turns white with a light border instead of grey, so it no longer clashes with the light-blue bar.
+
+### Docs
+- New "Lists & tables" section: Job posts card grid (search + sort, no status tabs), Pinned workers (Cards/Compact), Hired workers (rows with "Pay with EasyPay"), and a timesheet Table.
+- The message view's subject bar is marked as a tinted surface, so its label chip is white.
+- New "Elevation & motion" section under Foundations. The New stuff tab is now empty (no count badge).
+
+### Design files
+- Paper: Job posts lost its status tabs; Hired workers' row action now reads "Pay with EasyPay".
+
 ## Nov 30, 2026 — search field, date picker, multi-select, stepper, file upload
 
 ### Design system

@@ -83,6 +83,20 @@ Pair with a color: `className="type-body-sm text-muted-foreground"`.
 - `rounded-lg` = 8px → xs buttons, menu items. `rounded-full` → badges, avatars.
 - Card & modal padding 24px (`p-6`), small card 16px. Stack with `flex flex-col gap-*` — never `space-y-*`.
 
+## Elevation & motion
+
+Five shadow levels (soft, navy-tinted, two layers each). Pick by how high the thing sits. Never use Tailwind's `shadow-sm/md/lg/xl` or a custom `shadow-[…]`.
+
+| Class | Use |
+|---|---|
+| `shadow-1` | Raised: sticky bars, hovered cards, active tab, switch thumb |
+| `shadow-2` | Dropdowns, menus, select, multi-select |
+| `shadow-3` | Popovers, date picker |
+| `shadow-4` | Toasts, dragged items, floating panels |
+| `shadow-5` | Dialogs, alert dialogs, sheets |
+
+Cards at rest have a border, no shadow. Motion: `duration-instant` 100ms (press/hover feedback) · `duration-fast` 150ms (color, opacity, small icons) · `duration-base` 200ms (menus, popovers) · `duration-slow` 300ms (dialogs, sheets). Easing: `ease-out` for UI by default, `ease-in-out` for movement across the screen, `ease-spring` only for small things (tab indicator, switch thumb).
+
 ## Illustration
 
 Standard: **unDraw** (undraw.co) — flat shapes, one accent, soft grays, people doing the task. Nothing else (no 3D, photos, other packs).
@@ -182,7 +196,7 @@ built in — drive them with attributes, not classes:
 - Icons/buttons/prefixes inside a field → `InputGroup` + `InputGroupAddon` + `InputGroupInput` (never raw `Input` inside `InputGroup`).
 - `Select` (`SelectTrigger`) and `Textarea` share the exact same field surface.
 - **Compact density (40px).** Put `data-density="compact"` on a filter sidebar, toolbar, or dense form and every Input/Select/Textarea/InputGroup inside becomes 40px (default is 48px). Use `size="sm"` (40px) buttons in the same area. Don't set field heights with `h-*` classes.
-- **On tinted/colored backgrounds, fields turn white and muted text turns blue-grey (#525F7A).** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
+- **On tinted/colored backgrounds, fields turn white and muted text turns blue-grey (#525F7A).** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7, and `neutral` badges (label chips) turn white with a #EEEEEE border so they don't vanish into the tint. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
 
 ## Multi-select
 
@@ -199,6 +213,7 @@ built in — drive them with attributes, not classes:
 
 - `options` is `{ value, label }[]`; `value` is `string[]`.
 - Chips are purple (`chip="tag"`, default). `chip="secondary"` gives soft blue, but only use it where purple would clash.
+- **One line on wide fields** (chips truncate). Under 24rem of field width (phones) the chips wrap and the field grows taller; every chip stays visible.
 - `maxShown` (default 3) collapses the rest into "+N more"; `maxSelected` caps the choice and disables the other options; `creatable` adds "Add “…”" for items not in the list.
 - Same field surface and states as `Input` (48px, 40px under `data-density="compact"`, `aria-invalid` for errors, white on `data-surface="tinted"`).
 - Fewer than ~7 options that all fit → use checkboxes instead. One choice → `Select`.
@@ -305,7 +320,7 @@ For worker search results. `import { WorkerProfileCard } from "@/components/ui/w
 ```
 
 - Stack results with `flex flex-col gap-4`.
-- Saved-worker lists (Pinned, Hired) offer a Cards / Compact switch on desktop. **Phones always show the compact rows, with no switch.**
+- Saved-worker lists (Pinned, Hired) offer a Cards / Compact switch (`ViewSwitch`) on desktop; compact is a `DataList` (see Lists & tables). **Phones always show the compact rows, with no switch.**
 - 32px padding inside (roomier than a regular 24px card — it carries a lot of detail).
 - White header row with a thin divider under it — no tinted band, so it reads on white and on light-blue (`bg-secondary`) pages alike.
 - `nameHidden` only blurs visually — for free accounts, send a placeholder name from the server, not the real one.
@@ -324,6 +339,41 @@ Employer's job posts (dashboard, job list). `import { JobPostCard } from "@/comp
 
 - `status`: `active` (green) / `paused` (amber) / `archived` (gray). Pass `onStatusChange` to make the badge a dropdown.
 - Several posts → `Carousel` (`opts={{ align: "start", slidesToScroll: "auto" }}`) or a grid. Delete lives in the ••• menu, confirmed with AlertDialog.
+
+## Lists & tables
+
+Pick the format by what people do with the items:
+
+| Items | Format |
+|---|---|
+| Employer's job posts | `JobPostCard` grid: `grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3` in an `@container`. Above it, a compact (`data-density="compact"`) row with `SearchField size="compact"` + a sort `Select`. **No status tabs** — status is on each card. |
+| People and records people act on (Pinned workers compact view, Hired workers, applicants, team) | `DataList` (`@/components/ui/data-list`) |
+| Figures people compare down a column (timesheets, billing, invoices) | `Table` (`@/components/ui/table`), `numeric` on money/hours |
+
+```tsx
+<DataList aria-label="Pinned workers"
+  columns="minmax(0,1.5fr) minmax(0,1fr) minmax(0,8.5rem) 5.5rem 11rem">
+  <DataListHeader>
+    <DataListHead>Worker</DataListHead> … <DataListHead />
+  </DataListHeader>
+  <DataListRow>
+    <DataListCell mobile="main">
+      <PersonCell name="Maria Santos" title="Graphics Designer" href="/workers/1"
+        badge={<IdScoreBadge score={72} />} mobileMeta="Full-time · $6.25/hr · Yesterday" />
+    </DataListCell>
+    <DataListCell label="Looking for" mobile="hidden">…</DataListCell>
+    <DataListCell mobile="aside" align="end" className="flex gap-2">…pin · View profile</DataListCell>
+  </DataListRow>
+</DataList>
+```
+
+- `columns` is the wide-layout `grid-template-columns`, shared by header and rows. Use fixed or `fr` widths, **never `auto`** (rows would stop lining up).
+- From 48rem of its own width cells sit in columns; below that each row stacks. Per cell `mobile`: `main` (top-left), `aside` (top-right, e.g. pin icon), `full` (own line, default), `half` (two per line, e.g. Pay + Hours), `hidden`.
+- `labels="header"` (default): column labels in `DataListHeader` (uppercase caption on a #FAFAFA band); cell `label`s are screen-reader only on wide screens. `labels="inline"` (Hired workers): no header, each cell shows its small label above the value. Phones always show labels inline.
+- `PersonCell`: avatar (48px, 40px stacked), name + `badge`, `title`, `meta`, `mobileMeta` (phones only). With `href` the whole row is the link; buttons in the row stay clickable.
+- `IdScoreBadge` is the small green "72 ID" pill for rows; the full `IdProofBadge` is for cards and profiles.
+- One text button per row at most (e.g. outline `size="sm"` "Pay with EasyPay", "View profile"); everything else in a ghost `icon-sm` ••• menu. Hide "View profile" on phones (`@max-3xl/list:hidden`) — the row link covers it.
+- `ViewSwitch` (`@/components/ui/view-switch`): `<ViewSwitch value={view} onValueChange={setView} className="hidden md:inline-flex" />`, and render compact when `useIsMobile()`.
 
 ## App shell: Sidebar, list items, upgrade banner
 

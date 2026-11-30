@@ -722,7 +722,7 @@ function TeamSection({ d }: { d: Dashboard }) {
         <CardTitle role="heading" aria-level={2}>
           Your team
         </CardTitle>
-        <CardDescription>1 worker · pay them directly, or through Easypay</CardDescription>
+        <CardDescription>1 worker · pay them directly, or through EasyPay</CardDescription>
       </CardHeader>
       <CardContent>
         <TeamMember team={d.team} />
@@ -1089,8 +1089,8 @@ function useTodos(d: Dashboard): Todo[] {
       tone: "action",
       title: `${maria.first} starts ${d.team.start}`,
       detail: locked
-        ? `You’re on Free: ${maria.first} stays on your team, but messaging her needs a paid plan. Pay her directly or through Easypay.`
-        : "Send a welcome note and set up her first salary payment through Easypay.",
+        ? `You’re on Free: ${maria.first} stays on your team, but messaging her needs a paid plan. Pay her directly or through EasyPay.`
+        : "Send a welcome note and set up her first salary payment through EasyPay.",
       cta: locked ? "Upgrade to message" : `Message ${maria.first}`,
       upgrade: locked,
       onClick: () => (locked ? p.startUpgrade("contact") : p.navigate("message-thread")),

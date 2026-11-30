@@ -55,7 +55,7 @@ const primaryNav = [
   { label: "Find talent", icon: SearchIcon },
   { label: "Pinned workers", icon: PinIcon },
   { label: "Hired workers", icon: UserCheckIcon },
-  { label: "Easypay", icon: WalletIcon },
+  { label: "EasyPay", icon: WalletIcon },
   { label: "Timeproof", icon: ClockIcon },
 ]
 

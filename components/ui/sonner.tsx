@@ -58,7 +58,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast font-sans",
+          toast: "cn-toast font-sans shadow-4!",
           // Sonner's default action is a black pill. OJPH: a small ghost button
           // (32px, 8px radius) in the toast's own tone — blue on neutral toasts,
           // green/red/amber/blue on success/error/warning/info. `!` beats Sonner's

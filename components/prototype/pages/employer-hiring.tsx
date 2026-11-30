@@ -1123,10 +1123,10 @@ function OfferAcceptedConfirmation({ offer }: { offer: Offer }) {
                 {
                   icon: WalletIcon,
                   title: "Pay her on time",
-                  body: "Use Easypay or your own method. You pay Maria directly — OnlineJobs.ph takes no cut.",
+                  body: "Use EasyPay or your own method. You pay Maria directly — OnlineJobs.ph takes no cut.",
                   action: (
-                    <Button variant="outline" size="sm" onClick={notInPrototype("Easypay")}>
-                      Set up Easypay
+                    <Button variant="outline" size="sm" onClick={notInPrototype("EasyPay")}>
+                      Set up EasyPay
                     </Button>
                   ),
                 },

@@ -19,6 +19,8 @@ export type MultiSelectOption = { value: string; label: string }
  * job post or profile, languages, categories). Chosen items show as chips in
  * the field; each chip has its own remove button.
  *
+ * - One line on wide fields (chips truncate). Under 24rem wide (phones) the
+ *   chips wrap and the field grows taller.
  * - `maxShown`: chips shown before collapsing into "+N more" (default 3).
  * - `maxSelected`: hard cap, e.g. "up to 5 skills". Extra options disable.
  * - `creatable`: lets people add an item that isn't in the list.
@@ -105,7 +107,7 @@ function MultiSelect({
           aria-invalid={ariaInvalid}
           className={cn(
             fieldSurface,
-            "flex min-h-(--field-h) flex-wrap items-center gap-1.5 py-1.5 pr-2 pl-2",
+            "@container/ms flex min-h-(--field-h) min-w-0 items-center gap-1.5 py-1.5 pr-2 pl-2",
             "has-[[data-state=open]]:border-primary has-[[data-state=open]]:bg-background has-[[data-state=open]]:ring-2 has-[[data-state=open]]:ring-ring/10",
             "has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-ring/10",
             "data-disabled:cursor-not-allowed data-disabled:border-transparent data-disabled:bg-field-disabled",
@@ -113,30 +115,40 @@ function MultiSelect({
             className
           )}
         >
-          {shown.map((v) => (
-            <span
-              key={v}
-              className={cn(
-                "inline-flex h-8 max-w-full items-center gap-1 rounded-lg border pr-1 pl-2.5 type-label",
-                chipClass
-              )}
+          {value.length > 0 && (
+            // Chips: one line on wide fields (they truncate), wrapping on phones.
+            <div
+              className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 @sm/ms:flex-nowrap @sm/ms:overflow-hidden"
+              onClick={(e) => {
+                if (e.target === e.currentTarget && !disabled) setOpen(true)
+              }}
             >
-              <span className="truncate">{labelOf(v)}</span>
-              <button
-                type="button"
-                disabled={disabled}
-                aria-label={`Remove ${labelOf(v)}`}
-                onClick={() => toggle(v)}
-                className="inline-flex size-6 items-center justify-center rounded-md opacity-70 outline-none hover:bg-black/5 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/30"
-              >
-                <XIcon className="size-3.5" />
-              </button>
-            </span>
-          ))}
-          {hidden > 0 && (
-            <span className="inline-flex h-8 items-center rounded-lg bg-muted px-2.5 type-label text-muted-foreground">
-              +{hidden} more
-            </span>
+              {shown.map((v) => (
+                <span
+                  key={v}
+                  className={cn(
+                    "inline-flex h-8 max-w-full min-w-0 shrink items-center gap-1 rounded-lg border pr-1 pl-2.5 type-label",
+                    chipClass
+                  )}
+                >
+                  <span className="truncate">{labelOf(v)}</span>
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    aria-label={`Remove ${labelOf(v)}`}
+                    onClick={() => toggle(v)}
+                    className="inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-70 outline-none hover:bg-black/5 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/30"
+                  >
+                    <XIcon className="size-3.5" />
+                  </button>
+                </span>
+              ))}
+              {hidden > 0 && (
+                <span className="inline-flex h-8 shrink-0 items-center rounded-lg bg-muted px-2.5 type-label whitespace-nowrap text-muted-foreground">
+                  +{hidden} more
+                </span>
+              )}
+            </div>
           )}
           <PopoverTrigger asChild>
             <button
@@ -147,11 +159,16 @@ function MultiSelect({
               aria-controls={listId}
               aria-label={ariaLabel}
               disabled={disabled}
-              className="flex h-8 min-w-24 flex-1 items-center justify-between gap-2 rounded-lg pl-2 text-left outline-none disabled:cursor-not-allowed"
+              className={cn(
+                "flex h-8 items-center justify-between gap-2 self-start rounded-lg pl-2 text-left outline-none disabled:cursor-not-allowed",
+                value.length === 0 ? "min-w-0 flex-1" : "shrink-0"
+              )}
             >
-              <span className="truncate text-field-placeholder">
-                {value.length === 0 ? placeholder : full ? "" : "Add more"}
-              </span>
+              {value.length === 0 ? (
+                <span className="truncate text-field-placeholder">{placeholder}</span>
+              ) : !full ? (
+                <span className="text-field-placeholder whitespace-nowrap @max-sm/ms:hidden">Add more</span>
+              ) : null}
               <ChevronDownIcon
                 className={cn(
                   "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
@@ -164,7 +181,7 @@ function MultiSelect({
       </PopoverAnchor>
       <PopoverContent
         align="start"
-        className="w-(--radix-popover-trigger-width) min-w-72 gap-1 p-1.5 shadow-md"
+        className="w-(--radix-popover-trigger-width) min-w-72 gap-1 p-1.5 shadow-2"
         onOpenAutoFocus={(e) => {
           e.preventDefault()
           ;(e.currentTarget as HTMLElement).querySelector("input")?.focus()

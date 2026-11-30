@@ -583,7 +583,7 @@ function WorkerOfferCard({ company, person }: { company: string; person: string 
               <AlertDialogTitle>Accept {company}’s offer?</AlertDialogTitle>
               <AlertDialogDescription>
                 You’ll start as {offer.title} on {offer.start} at {offer.pay}. {first} pays you directly — by bank
-                transfer, PayPal or Easypay. OnlineJobs.ph never takes a cut of your pay.
+                transfer, PayPal or EasyPay. OnlineJobs.ph never takes a cut of your pay.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

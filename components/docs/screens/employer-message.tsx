@@ -393,7 +393,7 @@ function ApplicantPanel({
                   <AlertDialogTitle>Mark {first} as hired?</AlertDialogTitle>
                   <AlertDialogDescription>
                     {first} will move to Hired workers. You can then pay with
-                    Easypay and track hours with Timeproof.
+                    EasyPay and track hours with Timeproof.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -816,6 +816,7 @@ export function EmployerMessageScreen({
             </div>
 
             <div
+              data-surface="tinted"
               className={`flex flex-wrap items-center gap-x-3 gap-y-2 border-b bg-secondary px-4 py-4 md:px-6 ${compactSubject ? "max-sm:gap-x-2 max-sm:gap-y-1 max-sm:py-2" : ""}`}
             >
               <SubjectHeading className={compactSubject ? "type-h4 max-sm:w-full max-sm:truncate max-sm:type-h6" : "type-h4"}>

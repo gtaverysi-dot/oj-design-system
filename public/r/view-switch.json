@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "view-switch",
+  "title": "View Switch",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://oj-design-system.vercel.app/r/ojph-theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/view-switch.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { LayoutGridIcon, Rows3Icon, type LucideIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\ntype ViewSwitchOption<T extends string> = {\n  value: T\n  label: string\n  icon?: LucideIcon\n}\n\nconst defaultOptions: ViewSwitchOption<\"cards\" | \"compact\">[] = [\n  { value: \"cards\", label: \"Cards\", icon: LayoutGridIcon },\n  { value: \"compact\", label: \"Compact\", icon: Rows3Icon },\n]\n\n/**\n * ViewSwitch — Cards / Compact toggle for saved-worker lists (Pinned, Hired)\n * and any list that has a roomy and a dense layout.\n *\n * 40px tall to sit next to a compact SearchField and `size=\"sm\"` buttons.\n * Radio-group semantics: one tab stop, arrow keys move the choice.\n * Desktop only — hide it below md (`className=\"hidden md:flex\"`) and render\n * the compact view on phones.\n */\nfunction ViewSwitch<T extends string = \"cards\" | \"compact\">({\n  value,\n  onValueChange,\n  options = defaultOptions as unknown as ViewSwitchOption<T>[],\n  className,\n  \"aria-label\": ariaLabel = \"View\",\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"onChange\"> & {\n  value: T\n  onValueChange: (value: T) => void\n  options?: ViewSwitchOption<T>[]\n}) {\n  const refs = React.useRef<(HTMLButtonElement | null)[]>([])\n\n  function move(from: number, step: number) {\n    const next = (from + step + options.length) % options.length\n    onValueChange(options[next].value)\n    refs.current[next]?.focus()\n  }\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={ariaLabel}\n      data-slot=\"view-switch\"\n      className={cn(\n        \"inline-flex h-10 shrink-0 items-center gap-0.5 rounded-xl border bg-background p-[3px]\",\n        className\n      )}\n      {...props}\n    >\n      {options.map((o, i) => {\n        const checked = o.value === value\n        const Icon = o.icon\n        return (\n          <button\n            key={o.value}\n            ref={(el) => {\n              refs.current[i] = el\n            }}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={checked}\n            tabIndex={checked ? 0 : -1}\n            onClick={() => onValueChange(o.value)}\n            onKeyDown={(e) => {\n              if (e.key === \"ArrowRight\" || e.key === \"ArrowDown\") {\n                e.preventDefault()\n                move(i, 1)\n              } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowUp\") {\n                e.preventDefault()\n                move(i, -1)\n              }\n            }}\n            className={cn(\n              \"inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 type-label text-muted-foreground transition-colors duration-(--duration-fast) outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 [&>svg]:size-4 [&>svg]:shrink-0\",\n              checked && \"bg-secondary font-semibold text-primary hover:text-primary\"\n            )}\n          >\n            {Icon ? <Icon aria-hidden=\"true\" /> : null}\n            {o.label}\n          </button>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { ViewSwitch, type ViewSwitchOption }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

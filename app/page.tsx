@@ -22,7 +22,9 @@ import {
   StepperSection,
 } from "@/components/docs/sections/flow-components"
 import { ForAiSection } from "@/components/docs/sections/for-ai"
+import { ElevationSection } from "@/components/docs/sections/elevation"
 import { IllustrationSection } from "@/components/docs/sections/illustration"
+import { ListFormatsSection } from "@/components/docs/sections/list-formats"
 import { ShapeSection } from "@/components/docs/sections/shape"
 import { TypographySection } from "@/components/docs/sections/typography"
 import { UsageSection } from "@/components/docs/sections/usage"
@@ -55,6 +57,7 @@ const nav = [
       { id: "colors", label: "Color" },
       { id: "typography", label: "Typography" },
       { id: "shape", label: "Radius, spacing & overlay" },
+      { id: "elevation", label: "Elevation & motion" },
       { id: "illustration", label: "Illustration" },
     ],
   },
@@ -71,6 +74,7 @@ const nav = [
       { id: "cards", label: "Card" },
       { id: "worker-profile-card", label: "Worker profile card" },
       { id: "job-post-card", label: "Job post card" },
+      { id: "list-formats", label: "Lists & tables" },
       { id: "list-item", label: "List item" },
       { id: "sidebar", label: "Sidebar" },
       { id: "upgrade-banner", label: "Upgrade banner" },
@@ -227,6 +231,8 @@ export default function Page() {
           <Separator />
           <ShapeSection />
           <Separator />
+          <ElevationSection />
+          <Separator />
           <IllustrationSection />
           <Separator />
           <ButtonsSection />
@@ -248,6 +254,8 @@ export default function Page() {
           <WorkerProfileCardSection />
           <Separator />
           <JobPostCardSection />
+          <Separator />
+          <ListFormatsSection />
           <Separator />
           <ListItemSection />
           <Separator />

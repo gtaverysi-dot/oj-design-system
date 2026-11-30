@@ -316,6 +316,8 @@
   --field-disabled: #eeeeee;
   --field-placeholder: #8f8f8f;
   --field-fill: var(--field); /* swapped per surface, see @layer base */
+  --chip-fill: var(--muted); /* neutral badge fill, swapped per surface */
+  --chip-border: transparent;
   --field-h: 3rem; /* 48px; 40px under data-density="compact" */
   --field-px: 1rem;
 
@@ -463,10 +465,14 @@
      the brand hue (nearest surface wins). */
   [data-surface="tinted"] {
     --field-fill: var(--background);
+    --chip-fill: var(--background);
+    --chip-border: var(--border);
     --muted-foreground: var(--muted-foreground-tinted);
   }
   [data-surface="default"] {
     --field-fill: var(--field);
+    --chip-fill: var(--muted);
+    --chip-border: transparent;
     --muted-foreground: var(--muted-foreground-neutral);
   }
   /* Compact density: 40px fields for filter sidebars, toolbars, dense forms. */

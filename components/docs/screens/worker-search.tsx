@@ -360,7 +360,7 @@ function TestimonialCard({
             size="icon-lg"
             aria-label="Play Ruben's story"
             onClick={() => onPlaceholderAction?.("Play Ruben's story")}
-            className="rounded-full border-transparent shadow-md"
+            className="rounded-full border-transparent shadow-3"
           >
             <PlayIcon className="fill-current" />
           </Button>

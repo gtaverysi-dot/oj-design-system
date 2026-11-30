@@ -73,7 +73,7 @@ export function ShapeSection() {
               ))}
             </div>
             <div className="absolute inset-0 bg-overlay" />
-            <div className="relative flex w-48 flex-col gap-2 rounded-xl bg-background p-4 shadow-xl">
+            <div className="relative flex w-48 flex-col gap-2 rounded-xl bg-background p-4 shadow-5">
               <span className="type-h6">Delete job post?</span>
               <span className="h-2 w-3/4 rounded-full bg-muted" />
               <div className="mt-1 flex justify-end gap-2">

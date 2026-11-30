@@ -26,7 +26,7 @@ export const freeFeatures: Feature[] = [
   { text: "**View** Job Applications" },
   { text: "Use Timeproof", href: "#" },
   { text: "**Bookmark** Workers" },
-  { text: "Easypay", href: "#" },
+  { text: "EasyPay", href: "#" },
 ]
 
 export function premiumFeatures(version: PlanVersion): Feature[] {
@@ -46,7 +46,7 @@ export function premiumFeatures(version: PlanVersion): Feature[] {
     { text: "**View** Job Applications" },
     { text: "Use Timeproof", href: "#" },
     { text: "**Bookmark** Workers" },
-    { text: "Easypay", href: "#" },
+    { text: "EasyPay", href: "#" },
     {
       text: "**30 days** to contact workers",
       info:

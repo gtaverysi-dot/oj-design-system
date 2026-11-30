@@ -105,6 +105,8 @@ const uiDeps = {
   item: { deps: ["class-variance-authority", "radix-ui"], reg: ["separator"] },
   collapsible: { deps: ["radix-ui"] },
   table: {},
+  "data-list": { reg: ["avatar"] },
+  "view-switch": { deps: ["lucide-react"] },
   calendar: { deps: ["react-day-picker", "lucide-react"], reg: ["button"] },
   "date-picker": { deps: ["react-day-picker", "lucide-react"], reg: ["button", "calendar", "input", "popover"] },
   "file-upload": { deps: ["lucide-react"], reg: ["button", "progress"] },

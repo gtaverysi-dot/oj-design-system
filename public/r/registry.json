@@ -221,6 +221,8 @@
           "field-disabled": "#eeeeee",
           "field-placeholder": "#8f8f8f",
           "field-fill": "var(--field)",
+          "chip-fill": "var(--muted)",
+          "chip-border": "transparent",
           "field-h": "3rem",
           "field-px": "1rem",
           "chart-1": "#003399",
@@ -944,6 +946,42 @@
       ]
     },
     {
+      "name": "data-list",
+      "type": "registry:ui",
+      "title": "Data List",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://oj-design-system.vercel.app/r/ojph-theme.json",
+        "https://oj-design-system.vercel.app/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "view-switch",
+      "type": "registry:ui",
+      "title": "View Switch",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://oj-design-system.vercel.app/r/ojph-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/view-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -1469,6 +1507,8 @@
         "https://oj-design-system.vercel.app/r/item.json",
         "https://oj-design-system.vercel.app/r/collapsible.json",
         "https://oj-design-system.vercel.app/r/table.json",
+        "https://oj-design-system.vercel.app/r/data-list.json",
+        "https://oj-design-system.vercel.app/r/view-switch.json",
         "https://oj-design-system.vercel.app/r/calendar.json",
         "https://oj-design-system.vercel.app/r/date-picker.json",
         "https://oj-design-system.vercel.app/r/file-upload.json",
@@ -1704,6 +1744,8 @@
           "field-disabled": "#eeeeee",
           "field-placeholder": "#8f8f8f",
           "field-fill": "var(--field)",
+          "chip-fill": "var(--muted)",
+          "chip-border": "transparent",
           "field-h": "3rem",
           "field-px": "1rem",
           "chart-1": "#003399",
