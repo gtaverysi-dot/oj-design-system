@@ -644,7 +644,7 @@ function NewJobPosts() {
         <Empty className="py-4">
           <EmptyHeader>
             <EmptyMedia>
-              <Illustration src="/illustrations/hiring.svg" />
+              <Illustration src="/assets/illustrations/hiring.svg" />
             </EmptyMedia>
             <EmptyTitle role="heading" aria-level={3}>
               Post your first job
@@ -1832,7 +1832,7 @@ function JobLiveOutcome({ badge, note, children }: { badge?: React.ReactNode; no
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-8">
         <Card role="status">
           <CardContent className="flex flex-col items-center gap-6 text-center">
-            <Illustration src="/illustrations/hiring.svg" />
+            <Illustration src="/assets/illustrations/hiring.svg" />
             <div className="flex flex-col items-center gap-2">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <h1 className="type-h3">Your job is live</h1>

@@ -317,7 +317,7 @@ export function ApplicationSentPage() {
       <PageColumn>
         {/* Confirmation: what happened, what it cost, where to go next. */}
         <section className="flex flex-col items-center gap-6 py-4 text-center">
-          <Illustration src="/illustrations/message-sent.svg" size="md" />
+          <Illustration src="/assets/illustrations/message-sent.svg" size="md" />
           <div className="flex max-w-xl flex-col items-center gap-3">
             <h1 className="type-h1 text-balance">Application sent to {job.employer}</h1>
             <p className="type-body-lg text-muted-foreground">
@@ -717,7 +717,7 @@ export function MyApplicationsPage() {
             <Empty className="py-10">
               <EmptyHeader>
                 <EmptyMedia>
-                  <Illustration src="/illustrations/job-hunt.svg" size="md" />
+                  <Illustration src="/assets/illustrations/job-hunt.svg" size="md" />
                 </EmptyMedia>
                 <EmptyTitle>
                   <h2>You haven’t applied to any jobs yet</h2>
@@ -825,7 +825,7 @@ export function SavedJobsPage() {
             <Empty className="py-10">
               <EmptyHeader>
                 <EmptyMedia>
-                  <Illustration src="/illustrations/saved-jobs.svg" size="md" />
+                  <Illustration src="/assets/illustrations/saved-jobs.svg" size="md" />
                 </EmptyMedia>
                 <EmptyTitle>
                   <h2>No saved jobs yet</h2>

@@ -85,7 +85,7 @@ function ExpressivePalette() {
         <div className="grid gap-4 md:grid-cols-3">
           <figure className="flex flex-col gap-3 rounded-xl border p-4">
             <div className="flex flex-1 items-center justify-center rounded-lg bg-background py-2">
-              <Illustration src="/illustrations/saved-jobs.svg" size="md" />
+              <Illustration src="/assets/illustrations/saved-jobs.svg" size="md" />
             </div>
             <figcaption className="flex flex-col gap-1">
               <span className="type-label">Illustration accent</span>

@@ -6,6 +6,15 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Nov 30, 2026 — assets folder, SVG logo in the docs header
+
+### Design system
+- **New `public/assets/` folder.** The logo, illustrations and pricing images moved to `public/assets/brand`, `public/assets/illustrations` and `public/assets/pricing`. Old URLs redirect, so nothing breaks. ⚠️ API: `SiteHeader`'s default `logoSrc` is now `/assets/brand/onlinejobs-logo.png`, and the docs tell apps to save illustrations in `public/assets/illustrations/`. Apps that copied the logo to `public/brand/` should move it, or pass `logoSrc`.
+- **Logo is now an SVG** (`public/assets/brand/onlinejobs-logo.svg`, the owner's file from Figma, cropped to its edges). It replaces the PNG. `SiteHeader` shows it at 176×40. ⚠️ API: apps need to download the `.svg` and drop the old `.png`.
+
+### Docs
+- The docs header shows the real logo instead of the "OJ" square, with a "Design System" label next to it on wide screens.
+
 ## Nov 30, 2026 — logo in brand blue
 
 ### Design system

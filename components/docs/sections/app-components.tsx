@@ -156,7 +156,7 @@ export function UpgradeBannerSection() {
         className="block"
         code={`<UpgradeBanner
   title="Upgrade to hire staff"
-  illustration={<img src="/illustrations/staff.svg" alt="" />}
+  illustration={<img src="/assets/illustrations/staff.svg" alt="" />}
   action={<Button variant="inverse">Upgrade my account</Button>}
 >
   <p><strong>Note:</strong> You can't hire from a free account…

@@ -302,7 +302,7 @@ function InboxEmpty() {
       <Empty className="py-10">
         <EmptyHeader>
           <EmptyMedia>
-            <Illustration src="/illustrations/empty-mailbox.svg" size="md" />
+            <Illustration src="/assets/illustrations/empty-mailbox.svg" size="md" />
           </EmptyMedia>
           <EmptyTitle>
             <h2>No messages yet</h2>
@@ -1065,7 +1065,7 @@ function OfferAcceptedConfirmation({ offer }: { offer: Offer }) {
     <EmployerShell active="Hired workers" className="items-center md:py-12">
       <div className="flex w-full max-w-2xl flex-col gap-8">
         <section className="flex flex-col items-center gap-6 text-center">
-          <Illustration src="/illustrations/agreement.svg" size="md" />
+          <Illustration src="/assets/illustrations/agreement.svg" size="md" />
           <div className="flex flex-col gap-2">
             <h1 className="type-h1 text-balance">{maria.first} accepted your offer</h1>
             <p className="type-body-lg text-balance text-muted-foreground">

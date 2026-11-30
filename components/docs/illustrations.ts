@@ -2,7 +2,7 @@
  * Curated unDraw illustrations for OJPH screens (plus the odd `custom` one
  * drawn to match where unDraw has no fit). Display data for the docs
  * (like tokens.ts) — the SVGs themselves are downloaded per app from
- * undraw.co with the color set to #003399 and saved as /illustrations/<file>.
+ * undraw.co with the color set to #003399 and saved as /assets/illustrations/<file>.
  */
 export type IllustrationPick = {
   /** Title exactly as it appears on undraw.co (or our own name when `custom`). */

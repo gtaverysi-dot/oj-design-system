@@ -26,18 +26,18 @@ const sizes = [
 const standard = [
   { label: "Source", value: "unDraw (undraw.co)", note: "Flat shapes, soft grays, people doing the task. No 3D, photos, gradients or other packs." },
   { label: "Accent", value: "#003399", note: "Set unDraw’s color picker to primary blue before downloading. Keep its grays as they are." },
-  { label: "Format", value: "SVG", note: "Saved as public/illustrations/<name>.svg, rendered with <Illustration>." },
+  { label: "Format", value: "SVG", note: "Saved as public/assets/illustrations/<name>.svg, rendered with <Illustration>." },
   { label: "Surface", value: "White or #F2F6FD", note: "Never on brand blue — the accent disappears into it." },
 ]
 
-/** Files each app downloads into public/illustrations (checked at build time). */
+/** Files each app downloads into public/assets/illustrations (checked at build time). */
 const hasFile = (file: string) =>
-  existsSync(path.join(process.cwd(), "public", "illustrations", file))
+  existsSync(path.join(process.cwd(), "public", "assets", "illustrations", file))
 
 /** Real art when the file is there, otherwise a labelled slot. */
 function Art({ file, className, label }: { file: string; className: string; label: string }) {
   return hasFile(file) ? (
-    <Illustration src={`/illustrations/${file}`} className={className} />
+    <Illustration src={`/assets/illustrations/${file}`} className={className} />
   ) : (
     <IllustrationSlot className={className} label={label} />
   )
@@ -83,9 +83,9 @@ export function IllustrationSection() {
         title="Sizes"
         description="Three fixed heights; width follows the art. Pick by where the illustration lives, not by how much space is free."
         className="items-end gap-8"
-        code={`<Illustration src="/illustrations/empty-mailbox.svg" size="sm" />  // 96px
-<Illustration src="/illustrations/empty-mailbox.svg" />            // 160px (md, default)
-<Illustration src="/illustrations/page-not-found.svg" size="lg" /> // 240px, 160px on mobile`}
+        code={`<Illustration src="/assets/illustrations/empty-mailbox.svg" size="sm" />  // 96px
+<Illustration src="/assets/illustrations/empty-mailbox.svg" />            // 160px (md, default)
+<Illustration src="/assets/illustrations/page-not-found.svg" size="lg" /> // 240px, 160px on mobile`}
       >
         {sizes.map((s) => (
           <div key={s.size} className="flex flex-col items-start gap-2">
@@ -103,7 +103,7 @@ export function IllustrationSection() {
         code={`<Empty>
   <EmptyHeader>
     <EmptyMedia>
-      <Illustration src="/illustrations/empty-mailbox.svg" />
+      <Illustration src="/assets/illustrations/empty-mailbox.svg" />
     </EmptyMedia>
     <EmptyTitle>No messages yet</EmptyTitle>
     <EmptyDescription>When workers reply to your job post, their messages show up here.</EmptyDescription>

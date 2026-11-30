@@ -27,6 +27,15 @@ Keep this file current: when a decision changes, edit the entry rather than addi
 - **Pricing site:** a second Vercel project, `oj-pricing`, deploys the same code with `--build-env SITE=pricing` (home redirects to `/pricing`). Deploy it the same way from the copy: `npx vercel link --yes --project oj-pricing` then `npx vercel --prod --yes --build-env SITE=pricing`.
 - Don't add a `Co-Authored-By` line to commits; on the free plan a second author blocks deploys.
 
+## Assets (`public/assets`)
+
+All images the site serves live in `public/assets/`, one folder per kind:
+- `brand/`: the logo (`onlinejobs-logo.svg`, brand blue #003399, exported from Figma "OJ_Logo New Blue").
+- `illustrations/`: unDraw SVGs plus the custom `saved-jobs.svg`. Not in the registry (license).
+- `pricing/`: images used only by the pricing page.
+
+New images go in a matching subfolder; don't add loose files to `public/`. The old URLs (`/brand/…`, `/illustrations/…`, `/pricing/*.png`) redirect here via `next.config.ts`, so apps that still download from them keep working. `public/r` (registry) and `public/skill` stay where they are: their paths are the install API.
+
 ## Brand decisions
 
 These are the owner's spec, and they're final:
@@ -57,9 +66,9 @@ All tokens live only in `app/globals.css`. The display copy in `components/docs/
 
 - unDraw (undraw.co) is the style standard, recolored to #003399. The component is `components/ui/illustration.tsx`. Sizes are sm 96 / md 160 / lg 240px.
 - **License:** unDraw allows free use in products without attribution. It forbids redistributing the art "in packs", compiling it to replicate the library, using it for AI training, and automated scraping or downloading. So:
-  - Never put unDraw SVGs in the registry (`public/r`). Each app downloads its own into `public/illustrations/<file>.svg`.
+  - Never put unDraw SVGs in the registry (`public/r`). Each app downloads its own into `public/assets/illustrations/<file>.svg`.
   - Download them by hand in a normal browser. Automated downloading was tried once and blocked, which matches the license. Get the owner's OK before downloading files.
-- `public/illustrations/saved-jobs.svg` is custom art made with Paper's Quiver in the unDraw style, not an unDraw file. The docs mark it "Custom".
+- `public/assets/illustrations/saved-jobs.svg` is custom art made with Paper's Quiver in the unDraw style, not an unDraw file. The docs mark it "Custom".
 
 **Figma shaders (OJ v3):**
 - The plugin API only applies shaders from your own or subscribed libraries. Figma's built-in shaders (Dither, Fractal noise and others) aren't in `figma.listAvailableShaders()`, so they can only be added by hand in the Figma UI.

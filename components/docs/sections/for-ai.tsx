@@ -88,12 +88,12 @@ npx shadcn@latest add @ojph/button`}
           <li className="flex flex-col gap-2">
             <span>
               The registry can’t ship images. Download the logo into{" "}
-              <code>public/brand/</code>:
+              <code>public/assets/brand/</code>:
             </span>
             <div className="bg-background">
               <Code
-                code={`curl --create-dirs -o public/brand/onlinejobs-logo.png \\
-  ${SITE_URL}/brand/onlinejobs-logo.png`}
+                code={`curl --create-dirs -o public/assets/brand/onlinejobs-logo.svg \\
+  ${SITE_URL}/assets/brand/onlinejobs-logo.svg`}
               />
             </div>
           </li>

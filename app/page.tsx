@@ -108,14 +108,17 @@ export default function Page() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:px-8">
           <div className="flex items-center gap-3 md:gap-6">
             <a href="#top" className="flex items-center gap-3">
-              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary font-heading text-sm font-semibold text-primary-foreground">
-                OJ
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="type-h6">OnlineJobsPH</span>
-                <span className="type-caption text-muted-foreground">
-                  Design System
-                </span>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed */}
+              <img
+                src="/assets/brand/onlinejobs-logo.svg"
+                alt="OnlineJobs.ph"
+                width={141}
+                height={32}
+                className="h-7 w-auto sm:h-8"
+              />
+              <span aria-hidden="true" className="hidden h-6 w-px bg-border lg:block" />
+              <span className="hidden type-label text-muted-foreground lg:inline">
+                Design System
               </span>
             </a>
           </div>

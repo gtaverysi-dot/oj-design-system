@@ -66,7 +66,7 @@ Download the skill so AI agents follow the rules, and the logo (the registry can
 
 ```bash
 curl --create-dirs -o .claude/skills/ojph-design-system/SKILL.md https://oj-design-system.vercel.app/skill/ojph-design-system/SKILL.md
-curl --create-dirs -o public/brand/onlinejobs-logo.png https://oj-design-system.vercel.app/brand/onlinejobs-logo.png
+curl --create-dirs -o public/assets/brand/onlinejobs-logo.svg https://oj-design-system.vercel.app/assets/brand/onlinejobs-logo.svg
 ```
 
 Then add `<Toaster />` and `<TooltipProvider>` once in the root layout. Re-running `add` updates a component but overwrites local edits, so review the diff.

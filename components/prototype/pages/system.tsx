@@ -51,7 +51,7 @@ export function NotFoundPage() {
   const p = useProto()
   return (
     <SystemState
-      illustration="/illustrations/page-not-found.svg"
+      illustration="/assets/illustrations/page-not-found.svg"
       code="Error 404"
       title="We can’t find that page"
       description="The link may be old, or the job post may have been filled and taken down."
@@ -76,7 +76,7 @@ export function ServerErrorPage() {
   const p = useProto()
   return (
     <SystemState
-      illustration="/illustrations/server-down.svg"
+      illustration="/assets/illustrations/server-down.svg"
       code="Error 500"
       title="Something went wrong on our side"
       description="It’s not you — our servers hit a problem. Your account and messages are safe."
@@ -103,7 +103,7 @@ export function ServerErrorPage() {
 export function OfflinePage() {
   return (
     <SystemState
-      illustration="/illustrations/connection-lost.svg"
+      illustration="/assets/illustrations/connection-lost.svg"
       code="No connection"
       title="You’re offline"
       description="Check your Wi-Fi or mobile data, then try again."

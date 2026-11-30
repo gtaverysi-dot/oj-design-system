@@ -293,7 +293,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
             <div className="flex w-full flex-col items-center gap-6 rounded-2xl bg-background p-6 shadow-[0_4px_10px_0_rgba(0,0,0,0.1)] sm:flex-row sm:items-start sm:gap-8 sm:px-6 sm:py-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/pricing/guarantee-badge.png"
+                src="/assets/pricing/guarantee-badge.png"
                 alt="100% satisfaction guarantee"
                 width={140}
                 height={140}
@@ -349,7 +349,7 @@ export function PricingPage({ version }: { version: PlanVersion }) {
           <h2 className="type-h2 text-center">Companies using OnlineJobs</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/pricing/company-logos.png"
+            src="/assets/pricing/company-logos.png"
             alt="51Talk, Speedo, Google, Uber, Canva and ABS-CBN"
             // multiply drops the image's off-white backdrop onto the page white
             className="h-auto w-full max-w-[959px] mix-blend-multiply"

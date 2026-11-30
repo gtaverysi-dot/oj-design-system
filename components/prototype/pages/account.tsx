@@ -251,7 +251,7 @@ function ResetLinkSent() {
   const resend = useCountdown(RESEND_SECONDS, true)
   return (
     <>
-      <StateHeader src="/illustrations/message-sent.svg" title="Check your email">
+      <StateHeader src="/assets/illustrations/message-sent.svg" title="Check your email">
         If an account exists for <Email>{email}</Email>, we’ve sent a reset link. It expires in 1 hour.
       </StateHeader>
       <div className="flex flex-col gap-3">
@@ -504,7 +504,7 @@ export function VerifyEmailPage() {
             </>
           ) : (
             <>
-              <StateHeader src="/illustrations/message-sent.svg" title="Verify your email">
+              <StateHeader src="/assets/illustrations/message-sent.svg" title="Verify your email">
                 We sent a link to <Email>{email}</Email>. Open it to finish setting up your account.
               </StateHeader>
               <div className="flex flex-col gap-3">

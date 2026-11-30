@@ -7,7 +7,7 @@ import { cn } from "cn"
  *
  * unDraw is the standard: flat shapes, one accent color, soft grays, people
  * doing the task. Download each SVG from undraw.co with its color picker set
- * to the primary blue #003399, save it as public/illustrations/<name>.svg and
+ * to the primary blue #003399, save it as public/assets/illustrations/<name>.svg and
  * point `src` at it. The registry ships this component, never the art —
  * unDraw's license doesn't allow redistributing illustrations as a pack.
  *

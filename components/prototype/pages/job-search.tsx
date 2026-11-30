@@ -266,7 +266,7 @@ function NoResults({ onClear }: { onClear: () => void }) {
         <Empty>
           <EmptyHeader>
             <EmptyMedia>
-              <Illustration src="/illustrations/job-hunt.svg" />
+              <Illustration src="/assets/illustrations/job-hunt.svg" />
             </EmptyMedia>
             <EmptyTitle>No jobs match these filters</EmptyTitle>
             <EmptyDescription>Try removing a filter or searching for a broader skill.</EmptyDescription>

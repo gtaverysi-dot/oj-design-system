@@ -79,7 +79,7 @@ import {
  * names the count in its label), since Messages is hidden in the sheet.
  * `href` overrides every link (useful for demos); omit it for real routes.
  * `logoSrc` points at the official logo (every header). The registry
- * can't ship images — copy `public/brand/onlinejobs-logo.png` into your app.
+ * can't ship images — copy `public/assets/brand/onlinejobs-logo.svg` into your app.
  */
 type Audience = "public" | "employer" | "jobseeker"
 
@@ -160,11 +160,11 @@ const config: Record<
   },
 }
 
-/** Official OnlineJobs.ph logo in brand blue #003399 (1544×379 PNG, shown 40px tall). */
-function OjLogo({ src = "/brand/onlinejobs-logo.png" }: { src?: string }) {
+/** Official OnlineJobs.ph logo in brand blue #003399 (SVG, 836×190, shown 40px tall). */
+function OjLogo({ src = "/assets/brand/onlinejobs-logo.svg" }: { src?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- registry component, framework-agnostic
-    <img src={src} alt="OnlineJobs.ph" width={163} height={40} className="h-10 w-auto" />
+    <img src={src} alt="OnlineJobs.ph" width={176} height={40} className="h-10 w-auto" />
   )
 }
 

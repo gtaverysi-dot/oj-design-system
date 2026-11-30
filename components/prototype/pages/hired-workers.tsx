@@ -243,7 +243,7 @@ function NoHiredWorkers({ free }: { free: boolean }) {
         <Empty>
           <EmptyHeader>
             <EmptyMedia>
-              <Illustration src="/illustrations/agreement.svg" size="md" />
+              <Illustration src="/assets/illustrations/agreement.svg" size="md" />
             </EmptyMedia>
             <EmptyTitle>No hired workers yet</EmptyTitle>
             <EmptyDescription>

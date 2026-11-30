@@ -1341,7 +1341,7 @@ function EmptyA() {
       <Empty className="py-10">
         <EmptyHeader>
           <EmptyMedia>
-            <Illustration src="/illustrations/resume-folder.svg" />
+            <Illustration src="/assets/illustrations/resume-folder.svg" />
           </EmptyMedia>
           <EmptyTitle>
             <h2 className="type-h4">{copy.title}</h2>
@@ -1393,7 +1393,7 @@ function EmptyB() {
       <Card>
         <div className="flex flex-col gap-6 px-6">
           <div className="flex flex-col items-start gap-4">
-            <Illustration src="/illustrations/resume-folder.svg" />
+            <Illustration src="/assets/illustrations/resume-folder.svg" />
             <div className="flex flex-col gap-2">
               <h2 className="type-h4 text-foreground">Don&rsquo;t wait for applications</h2>
               <p className="max-w-md type-body text-muted-foreground">

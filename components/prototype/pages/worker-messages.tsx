@@ -437,7 +437,7 @@ export function WorkerInboxPage() {
             <Empty className="py-10">
               <EmptyHeader>
                 <EmptyMedia>
-                  <Illustration src="/illustrations/empty-mailbox.svg" size="md" />
+                  <Illustration src="/assets/illustrations/empty-mailbox.svg" size="md" />
                 </EmptyMedia>
                 <EmptyTitle>
                   <h2>No messages yet</h2>

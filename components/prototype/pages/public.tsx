@@ -283,7 +283,7 @@ export function LandingPage() {
       <section className="@container px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto grid w-full max-w-6xl gap-12 @4xl:grid-cols-[320px_1fr] @4xl:items-center">
           <div className="flex flex-col items-start gap-4">
-            <Illustration src="/illustrations/security-on.svg" size="md" />
+            <Illustration src="/assets/illustrations/security-on.svg" size="md" />
             <h2 className="type-h2 text-foreground">Safe hiring, both ways</h2>
             <p className="type-body text-muted-foreground">
               We check people and posts so you can spend your time on the work, not on wondering who’s real.
@@ -1074,7 +1074,7 @@ export function OnboardingProfilePage() {
 
           <Card className="@4xl:sticky @4xl:top-6">
             <CardContent className="flex flex-col gap-4">
-              <Illustration src="/illustrations/online-resume.svg" size="sm" className="self-start" />
+              <Illustration src="/assets/illustrations/online-resume.svg" size="sm" className="self-start" />
               <div className="flex flex-col gap-1">
                 <h2 className="type-h5 text-foreground">Complete profiles get more replies</h2>
                 <p className="type-body-sm text-muted-foreground">
@@ -1137,7 +1137,7 @@ export function WelcomePage() {
   return (
     <FocusShell area={role}>
       <div className="flex w-full max-w-xl flex-col items-center gap-8 text-center">
-        <Illustration src="/illustrations/welcome-aboard.svg" size="lg" />
+        <Illustration src="/assets/illustrations/welcome-aboard.svg" size="lg" />
         {role === "jobseeker" ? (
           <>
             <div className="flex flex-col gap-3">
