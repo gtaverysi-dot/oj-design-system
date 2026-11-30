@@ -17,7 +17,6 @@ import {
   PlusIcon,
   ReceiptIcon,
   RefreshCwIcon,
-  SearchIcon,
   SettingsIcon,
   TimerIcon,
   UserCheckIcon,
@@ -37,11 +36,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
+import { SearchField } from "@/components/ui/search-field"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -190,12 +185,7 @@ function OjMark() {
 
 function Search({ id, placeholder }: { id: string; placeholder: string }) {
   return (
-    <InputGroup data-density="compact">
-      <InputGroupAddon>
-        <SearchIcon />
-      </InputGroupAddon>
-      <InputGroupInput id={id} aria-label={placeholder} placeholder={placeholder} />
-    </InputGroup>
+    <SearchField id={id} size="compact" placeholder={placeholder} />
   )
 }
 

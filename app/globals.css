@@ -106,6 +106,26 @@
      movements only (tab indicator, switch thumb, save icon) — never large
      surfaces like dialogs or sheets. */
   --ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+
+  /* Motion durations — pick one by distance and size, never ad hoc.
+     instant: press/hover feedback · fast: color, opacity, small icons ·
+     base: menus, popovers, tooltips · slow: dialogs, sheets, page-level. */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+
+  /* Elevation — five levels (Refactoring UI). Each is two shadows: a tight one
+     for the edge and a soft one for height. Tinted with the brand navy hue
+     instead of pure black so they don't look dirty on #F2F6FD. Kept soft on
+     purpose (owner's pick, Nov 30, 2026): borders do most of the separating.
+     shadow-1 raised (sticky bars, hovered cards) · shadow-2 dropdowns, menus ·
+     shadow-3 popovers, date picker · shadow-4 toasts, drag · shadow-5 dialogs. */
+  --shadow-1: 0 1px 2px hsl(222 60% 15% / 0.03), 0 1px 3px hsl(222 60% 15% / 0.05);
+  --shadow-2: 0 2px 4px hsl(222 60% 15% / 0.03), 0 4px 8px hsl(222 60% 15% / 0.04);
+  --shadow-3: 0 4px 6px hsl(222 60% 15% / 0.025), 0 10px 20px hsl(222 60% 15% / 0.05);
+  --shadow-4: 0 6px 10px hsl(222 60% 15% / 0.025), 0 20px 30px hsl(222 60% 15% / 0.06);
+  --shadow-5: 0 10px 20px hsl(222 60% 15% / 0.03), 0 30px 60px hsl(222 60% 15% / 0.09);
 }
 
 /* --------------------------------------------------------------------------

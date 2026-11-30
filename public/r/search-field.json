@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-field",
+  "title": "Search Field",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://oj-design-system.vercel.app/r/ojph-theme.json",
+    "https://oj-design-system.vercel.app/r/input-group.json",
+    "https://oj-design-system.vercel.app/r/spinner.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/search-field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { SearchIcon, XIcon } from \"lucide-react\"\n\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n} from \"@/components/ui/input-group\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\n/**\n * SearchField — one search box for the whole product: worker search, job\n * search, \"Search your posts\", inbox, filter lists, the docs.\n *\n * Built on InputGroup, so it has the same surface and states as every text\n * field (hover, focus, disabled, white fill on tinted surfaces).\n *\n * - Magnifier on the left; a clear (×) button on the right once there is text.\n * - Escape clears; Enter calls `onSearch(value)`.\n * - `size=\"compact\"` → 40px (toolbars, filter bars, headers). Default 48px.\n * - `loading` swaps the magnifier for a spinner while results load.\n * - Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`).\n */\ntype SearchFieldProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"value\" | \"defaultValue\" | \"onChange\" | \"size\" | \"type\"\n> & {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  onSearch?: (value: string) => void\n  size?: \"default\" | \"compact\"\n  loading?: boolean\n  /** Classes for the outer field (width etc.). */\n  className?: string\n}\n\nfunction SearchField({\n  value: valueProp,\n  defaultValue = \"\",\n  onValueChange,\n  onSearch,\n  size = \"default\",\n  loading = false,\n  placeholder = \"Search\",\n  className,\n  disabled,\n  onKeyDown,\n  \"aria-label\": ariaLabel,\n  ...props\n}: SearchFieldProps) {\n  const [inner, setInner] = React.useState(defaultValue)\n  const controlled = valueProp !== undefined\n  const value = controlled ? valueProp : inner\n  const inputRef = React.useRef<HTMLInputElement>(null)\n\n  const setValue = (v: string) => {\n    if (!controlled) setInner(v)\n    onValueChange?.(v)\n  }\n\n  return (\n    <InputGroup\n      role=\"search\"\n      data-slot=\"search-field\"\n      data-density={size === \"compact\" ? \"compact\" : undefined}\n      className={className}\n    >\n      <InputGroupAddon>\n        {loading ? <Spinner className=\"size-5\" /> : <SearchIcon />}\n      </InputGroupAddon>\n      <InputGroupInput\n        ref={inputRef}\n        type=\"search\"\n        enterKeyHint=\"search\"\n        autoComplete=\"off\"\n        placeholder={placeholder}\n        aria-label={ariaLabel ?? placeholder}\n        disabled={disabled}\n        value={value}\n        onChange={(e) => setValue(e.target.value)}\n        onKeyDown={(e) => {\n          onKeyDown?.(e)\n          if (e.defaultPrevented) return\n          if (e.key === \"Enter\") onSearch?.(value)\n          if (e.key === \"Escape\" && value) {\n            e.preventDefault()\n            setValue(\"\")\n          }\n        }}\n        className=\"[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none\"\n        {...props}\n      />\n      {value && !disabled ? (\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton\n            size=\"icon-xs\"\n            aria-label=\"Clear search\"\n            onClick={() => {\n              setValue(\"\")\n              inputRef.current?.focus()\n            }}\n          >\n            <XIcon />\n          </InputGroupButton>\n        </InputGroupAddon>\n      ) : null}\n    </InputGroup>\n  )\n}\n\nexport { SearchField, type SearchFieldProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

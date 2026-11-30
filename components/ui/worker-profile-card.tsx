@@ -10,9 +10,10 @@ import { FieldInfo } from "@/components/ui/field"
 /**
  * WorkerProfileCard — one result in the worker profile search flow.
  *
- * Layout: avatar + ID Proof score on the left; a tinted (#F2F6FD) header band
- * with name, title and actions; then Looking for / Education / Last active,
- * a 2-line description, and top-skill chips.
+ * Layout: avatar + ID Proof score on the left; a white header row with name,
+ * title and actions, split from the details by a thin divider; then Looking
+ * for / Education / Last active, a 2-line description, and top-skill chips.
+ * No tinted band: it disappeared on light-blue (bg-secondary) pages.
  *
  *   nameHidden  blurs the name for free accounts (with an upgrade tooltip)
  *   pinned      pressed state of the Pin button (aria-pressed)
@@ -68,13 +69,7 @@ function WorkerProfileCard({
       {...props}
     >
       <div className="grid @xl/worker:grid-cols-[auto_1fr]">
-        {/* Tinted band behind the header row (and behind the avatar on mobile). */}
-        <div
-          aria-hidden="true"
-          className="col-span-full row-start-1 bg-secondary"
-        />
-
-        <div className="col-start-1 row-start-1 flex flex-col items-center gap-4 px-6 py-6 @xl/worker:row-end-3 @xl/worker:pr-8">
+        <div className="col-start-1 row-start-1 flex flex-col items-center gap-4 px-8 py-8 @xl/worker:row-end-3 @xl/worker:pr-8">
           <Avatar className="size-28 @3xl/worker:size-40">
             {avatarSrc && <AvatarImage src={avatarSrc} alt="" />}
             <AvatarFallback className="bg-blue-100 font-heading text-4xl font-semibold text-primary">
@@ -84,7 +79,7 @@ function WorkerProfileCard({
           <IdProofBadge score={idProofScore} />
         </div>
 
-        <div className="row-start-2 flex flex-wrap items-center justify-between gap-4 px-6 py-6 @xl/worker:col-start-2 @xl/worker:row-start-1 @xl/worker:pl-0">
+        <div className="relative row-start-2 flex flex-wrap items-center justify-between gap-4 px-8 pt-0 pb-8 @xl/worker:pt-8 after:absolute after:inset-x-8 after:bottom-0 after:h-px after:bg-border @xl/worker:col-start-2 @xl/worker:row-start-1 @xl/worker:pl-0 @xl/worker:after:left-0">
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex items-center gap-1.5">
               {nameHidden ? (
@@ -130,7 +125,7 @@ function WorkerProfileCard({
           </div>
         </div>
 
-        <div className="row-start-3 flex flex-col gap-5 px-6 pt-5 pb-6 @xl/worker:col-start-2 @xl/worker:row-start-2 @xl/worker:pl-0">
+        <div className="row-start-3 flex flex-col gap-5 px-8 pt-6 pb-8 @xl/worker:col-start-2 @xl/worker:row-start-2 @xl/worker:pl-0">
           <dl className="grid gap-5 @lg/worker:grid-cols-2 @3xl/worker:grid-cols-[1.4fr_1fr_1fr]">
             <Detail label="Looking for">{lookingFor}</Detail>
             <Detail label="Education">{education}</Detail>

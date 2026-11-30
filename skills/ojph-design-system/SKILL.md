@@ -52,6 +52,7 @@ Light theme only. Add `<Toaster />` (from `@/components/ui/sonner`) and
 
 Gotchas:
 - **`bg-highlight` + `text-highlight-foreground` is white-on-green at 3.5:1** — passes AA Large (3:1) but not full WCAG AA (4.5:1). Use it for short, bold labels (badges, CTAs), not for anything accessibility-critical or paragraph-length.
+- **Nested fills stay in one color family.** A fill on top of a tinted or grey surface is either white or the same hue a step deeper: on the grey field fill `bg-field` (#F7F7F7) use `bg-background` (+ `border`) or a darker grey; on `bg-secondary` (#F2F6FD) use white or `bg-accent` (#E6EDF8). Never a light tint of one hue on a light surface of another (e.g. `bg-secondary` circle on a `bg-field` drop area): almost the same lightness, different hue, so it looks like a mistake. On white, any `*-subtle`/`secondary` tint is fine.
 - shadcn's `accent` token is the **menu hover surface** (#E6EDF8), not the brand green. The green is `highlight`.
 - Tailwind's `blue-*`, `green-*`, `gray-*`, `red-*`, `amber-*`, `yellow-*`, `purple-*` scales are replaced with brand values (e.g. `blue-700` = #003399). Prefer semantic tokens; primitives are for illustration only.
 
@@ -131,6 +132,10 @@ Variants: `default` (blue, **one per view**), `secondary` (#F2F6FD), `outline`
 `inverse` (white with blue text — the CTA on brand-blue surfaces such as UpgradeBanner),
 `destructive` (confirming a delete), `link`.
 
+**Second action = `secondary`, not `ghost`.** Next to a primary button (empty states, cards,
+dialogs, page headers) the other action is `variant="secondary"`. Use `ghost` only when the
+page already has a secondary button and you need a third, quieter one.
+
 ```tsx
 <Button size="lg">Post a job</Button>              // hero / section
 <Button>Apply now</Button>                          // inside a card
@@ -179,6 +184,95 @@ built in — drive them with attributes, not classes:
 - **Compact density (40px).** Put `data-density="compact"` on a filter sidebar, toolbar, or dense form and every Input/Select/Textarea/InputGroup inside becomes 40px (default is 48px). Use `size="sm"` (40px) buttons in the same area. Don't set field heights with `h-*` classes.
 - **On tinted/colored backgrounds, fields turn white and muted text turns blue-grey (#525F7A).** Put `data-surface="tinted"` on any colored container (`bg-secondary`, `bg-primary`, etc.) and every field inside gets a white fill instead of #F7F7F7. `<Card variant="secondary">` does this automatically; a regular `<Card>` resets to gray, so the nearest surface always wins. Never override the fill with `bg-*` classes.
 
+## Multi-select
+
+`import { MultiSelect } from "@/components/ui/multi-select"`: pick several items from a long list with search (skills, languages, categories). Use it inside a `Field` like any input.
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="skills">Skills needed</FieldLabel>
+  <MultiSelect id="skills" options={skills} value={value} onValueChange={setValue}
+    placeholder="Choose skills" searchPlaceholder="Search skills" maxSelected={5} creatable />
+  <FieldDescription>Workers with these skills see your job first.</FieldDescription>
+</Field>
+```
+
+- `options` is `{ value, label }[]`; `value` is `string[]`.
+- Chips are purple (`chip="tag"`, default). `chip="secondary"` gives soft blue, but only use it where purple would clash.
+- `maxShown` (default 3) collapses the rest into "+N more"; `maxSelected` caps the choice and disables the other options; `creatable` adds "Add “…”" for items not in the list.
+- Same field surface and states as `Input` (48px, 40px under `data-density="compact"`, `aria-invalid` for errors, white on `data-surface="tinted"`).
+- Fewer than ~7 options that all fit → use checkboxes instead. One choice → `Select`.
+
+## File upload
+
+`import { FileUpload, FileUploadItem } from "@/components/ui/file-upload"`: pick or drop files. It checks type and size, then hands accepted files to `onFilesAdded` and failures to `onFilesRejected` (`{ file, reason }[]`). Uploading is up to the app.
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="resume">Resume</FieldLabel>
+  <FileUpload id="resume" accept=".pdf,.doc,.docx" maxSize={5 * 1024 * 1024} multiple
+    hint="PDF or Word, up to 5 MB each" onFilesAdded={upload} onFilesRejected={showErrors} />
+</Field>
+<ul className="flex flex-col gap-2">
+  <li><FileUploadItem name={f.name} size={f.size} progress={pct} error={err} previewUrl={thumb} onRemove={…} /></li>
+</ul>
+```
+
+- `variant="dropzone"` (default): dashed area on the field fill, white icon circle. Use when the file is the main input of a form (resume, ID proof, job attachments).
+- `variant="compact"`: one outline `sm` button ("Attach a file" / "Attach files"). Use in dense UI: message composer, settings rows, filters.
+- Always set `accept`, `maxSize` and a `hint` that says both ("PDF or Word, up to 5 MB").
+- List each file under the field with `FileUploadItem`: `progress` 0–100 while uploading (100 = done), `error` for a failed or rejected file (red row), `previewUrl` for an image thumbnail. Stack with `flex flex-col gap-2`.
+- Errors via `aria-invalid` on `FileUpload` + `data-invalid` on `Field`, same as inputs.
+
+## Stepper
+
+`import { Stepper } from "@/components/ui/stepper"`: where you are in a multi-step flow (post a job, sign up, ID verification). Numbered circles joined by a line: done steps get a check, the current step is outlined in blue, upcoming steps are grey.
+
+```tsx
+<Stepper steps={[{ title: "Job details", description: "Title and type" }, …]}
+  current={step} aria-label="Post a job" />                     // horizontal, top of the form
+<Stepper steps={steps} current={step} orientation="vertical" /> // side panel, longer flows
+```
+
+- `current` is 0-based. `showDescriptions={false}` hides the second line.
+- Not clickable. Always pair it with Back (`outline`) and Continue (`default`) buttons; the last step's button names the action ("Post job").
+- Horizontal turns into "Step 2 of 4 · Skills" below 40rem automatically; don't build a separate mobile version.
+- 3–6 steps. One stepper per page.
+
+## Search field
+
+Every search box: worker search, job search, "Search your posts", inbox, filters. `import { SearchField } from "@/components/ui/search-field"`
+
+```tsx
+<SearchField
+  placeholder="Search workers by skill or title"
+  value={q} onValueChange={setQ}          // or defaultValue (uncontrolled)
+  onSearch={(q) => router.push(`/workers?q=${q}`)}   // Enter
+  loading={isFetching}                    // spinner replaces the magnifier
+/>
+<SearchField size="compact" placeholder="Search your posts" />   // 40px, toolbars & filter bars
+```
+
+- Built on `InputGroup`: same surface, states and white-on-tinted fill as every text field. Don't rebuild search from `InputGroup` + `SearchIcon`.
+- Clear (×) button appears once there's text; Escape also clears. `role="search"` is on the wrapper; `aria-label` defaults to the placeholder.
+- `size="compact"` (40px) next to `sm` buttons; default 48px on search pages and forms.
+
+## Date picker
+
+`import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"`
+
+```tsx
+<DatePicker id="start" value={date} onValueChange={setDate} disabled={{ before: today }} clearable />
+<DateRangePicker id="period" value={range} onValueChange={setRange} presets clearable />  // range: { from?, to? }
+<DateRangePicker standalone value={range} onValueChange={setRange} presets />             // no field beside it
+```
+
+- **Single** for one day (start date, deadline); **range** for periods (timesheets, reports, payments).
+- **Height:** next to text fields it matches them — 48px, or 40px under `data-density="compact"`. On its own (report header, toolbar) add `standalone`: 40px on phones, 48px from 48rem up. Never set `h-*`.
+- Range shows 2 months from 40rem up (`months={1}` to force one). `presets` adds Today / Last 7 days / Last 30 days / This month / Last month, or pass `[{ label, range: () => ({ from, to }) }]`.
+- Dates read "Nov 25, 2026"; ranges "Nov 22 – 28, 2026". Use `formatDate` / `formatDateRange` wherever you print them.
+- Week starts Sunday (`weekStartsOn={1}` for Monday). Wrap in `Field` + `FieldLabel` like any field; errors use `aria-invalid`.
+
 ## Card
 
 ```tsx
@@ -211,6 +305,9 @@ For worker search results. `import { WorkerProfileCard } from "@/components/ui/w
 ```
 
 - Stack results with `flex flex-col gap-4`.
+- Saved-worker lists (Pinned, Hired) offer a Cards / Compact switch on desktop. **Phones always show the compact rows, with no switch.**
+- 32px padding inside (roomier than a regular 24px card — it carries a lot of detail).
+- White header row with a thin divider under it — no tinted band, so it reads on white and on light-blue (`bg-secondary`) pages alike.
 - `nameHidden` only blurs visually — for free accounts, send a placeholder name from the server, not the real one.
 
 ## Job post card

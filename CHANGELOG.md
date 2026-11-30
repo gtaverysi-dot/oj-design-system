@@ -6,6 +6,38 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
+## Unreleased
+
+_Nothing yet._
+
+## Nov 30, 2026 — search field, date picker, multi-select, stepper, file upload
+
+### Design system
+- **New: Multi-select** (`multi-select.tsx`, `@ojph/multi-select`), approved from the review tab. Searchable list with purple removable chips, "+N more" after 3, an optional limit (`maxSelected`) and "Add …" for items not in the list (`creatable`). Same field surface and states as `Input`. Once the limit is reached the field shows only the chips (no "5 of 5 chosen" label).
+- **New: Stepper** (`stepper.tsx`, `@ojph/stepper`), approved from the review tab. Numbered circles in both layouts: `orientation="horizontal"` (top of a form, turns into "Step 2 of 4" on phones) or `"vertical"` (side panel). The segmented-bar style was dropped.
+- **New: File upload** (`file-upload.tsx`, `@ojph/file-upload`), approved from the review tab. Two versions: `dropzone` (dashed area, white icon circle that matches the grey drop area) and `compact` (one outline button). Checks type and size; `FileUploadItem` shows each file's progress, error or image thumbnail.
+- All three are in the main docs (Components › Multi-select, File upload, Stepper) and SKILL.md, and are out of the New stuff tab.
+- **Changed: Worker profile card** (`@ojph/worker-profile-card`) drops the light-blue header band. The header is now white with a thin divider under it, because the band blended into light-blue (`bg-secondary`) pages and the card's top edge vanished. No API change.
+- **New: Search field** (`search-field.tsx`, `@ojph/search-field`). One search box for everything: magnifier, clear button, Escape clears, Enter calls `onSearch`, a `loading` spinner and `size="compact"` (40px). No keyboard shortcut built in. The top navigation's search now uses it.
+- **New: Date picker** (`date-picker.tsx` + `calendar.tsx`, `@ojph/date-picker`), approved from the review tab. `DatePicker` for one date, `DateRangePicker` for a range (two months, optional quick presets). Height matches the text fields beside it; the new `standalone` prop makes it 40px on phones and 48px from 48rem up when nothing sits next to it.
+- **Changed: Worker profile card** padding goes from 24px to 32px. No API change.
+- Leftover `#F5F9FA` mentions in comments and docs text now say `#F2F6FD` (the token values were already right).
+
+### Docs
+- **Search in the docs header.** Press ⌘K (Ctrl+K) or click the box, type, and jump to any component or section with the arrow keys and Enter. On phones it's a search icon that opens a dialog. New "Search field" and "Date picker" sections under Components. The date picker left the New stuff tab (now 2 items).
+
+### Design files
+- Paper employer pages: page headings are now H2 with no subtext. Worker cards rebuilt with 32px padding. New screens: Pinned workers · Compact (table-style rows with a Cards/Compact switch), plus a mobile screen that always uses the compact rows (no switch on phones) and a mobile worker card for reference. Empty-state second actions changed from ghost to secondary buttons.
+- **New rule: second action is a secondary button.** Ghost only when the page already has a secondary button. In SKILL.md (Button) and `docs/design-judgement.md` (#10).
+- Paper page "Employer · Job posts, pinned, hired": Job posts, Pinned workers and Hired workers screens, each with an empty state, plus the worker-card options board (C chosen). Paper's light-blue tokens synced to `#F2F6FD`.
+- **New color rule: nested fills stay in one color family.** A fill on a grey or tinted surface is white or the same hue a step deeper; never a light tint of another hue at the same lightness. In the Color docs, SKILL.md and `docs/design-judgement.md` (#9).
+
+### New stuff (in review at /new, local only — not on the live site)
+- **New "New stuff" tab** next to "Design system" in the docs header. It holds the additions still in review with live design controls, a notes box and a "Copy as prompt" button per section (plus "Copy all feedback"), so feedback can be pasted straight to Claude.
+- **Table** (`table.tsx`): 40/48/56px row heights, plain or tinted header, zebra rows, sticky header, `numeric` cells (right-aligned, tabular figures), footer totals.
+- **Date picker** (`date-picker.tsx`, `calendar.tsx`): single date and range, field-styled trigger, 1–2 months, Sunday/Monday week start, quick presets, clear button. Adds the `react-day-picker` dependency.
+- **Elevation & motion tokens** (`globals.css`): `shadow-1`…`shadow-5` (navy-tinted, two-part; softened to half strength per owner feedback) and `--duration-instant/fast/base/slow`. Existing components don't use them yet.
+
 ## Nov 30, 2026 — assets folder, SVG logo in the docs header
 
 ### Design system

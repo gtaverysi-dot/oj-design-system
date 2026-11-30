@@ -3,6 +3,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Toaster } from "@/components/ui/sonner"
+import { DocsSearch } from "@/components/docs/docs-search"
+import { DocsTabs } from "@/components/docs/docs-tabs"
 import { ButtonsSection } from "@/components/docs/sections/buttons"
 import { ColorsSection } from "@/components/docs/sections/colors"
 import {
@@ -12,6 +14,13 @@ import {
   SelectionSection,
 } from "@/components/docs/sections/components-misc"
 import { FieldsSection } from "@/components/docs/sections/fields"
+import {
+  DatePickerSection,
+  FileUploadSection,
+  MultiSelectSection,
+  SearchFieldSection,
+  StepperSection,
+} from "@/components/docs/sections/flow-components"
 import { ForAiSection } from "@/components/docs/sections/for-ai"
 import { IllustrationSection } from "@/components/docs/sections/illustration"
 import { ShapeSection } from "@/components/docs/sections/shape"
@@ -54,6 +63,10 @@ const nav = [
     items: [
       { id: "buttons", label: "Button" },
       { id: "text-fields", label: "Text fields" },
+      { id: "search-field", label: "Search field" },
+      { id: "multi-select", label: "Multi-select" },
+      { id: "date-picker", label: "Date picker" },
+      { id: "file-upload", label: "File upload" },
       { id: "selection", label: "Checkbox, radio & switch" },
       { id: "cards", label: "Card" },
       { id: "worker-profile-card", label: "Worker profile card" },
@@ -71,6 +84,7 @@ const nav = [
       { id: "apply-points-select", label: "Apply points picker" },
       { id: "detail-list", label: "Detail list" },
       { id: "pagination", label: "Pagination" },
+      { id: "stepper", label: "Stepper" },
       { id: "modals", label: "Modals" },
       { id: "feedback", label: "Feedback & status" },
     ],
@@ -121,8 +135,10 @@ export default function Page() {
                 Design System
               </span>
             </a>
+            <DocsTabs active="docs" />
           </div>
           <div className="flex items-center gap-3">
+            <DocsSearch nav={nav} />
             <Badge variant="highlight" className="hidden sm:inline-flex">
               v0.1
             </Badge>
@@ -217,6 +233,14 @@ export default function Page() {
           <Separator />
           <FieldsSection />
           <Separator />
+          <SearchFieldSection />
+          <Separator />
+          <MultiSelectSection />
+          <Separator />
+          <DatePickerSection />
+          <Separator />
+          <FileUploadSection />
+          <Separator />
           <SelectionSection />
           <Separator />
           <CardsSection />
@@ -250,6 +274,8 @@ export default function Page() {
           <DetailListSection />
           <Separator />
           <PaginationSection />
+          <Separator />
+          <StepperSection />
           <Separator />
           <ModalsSection />
           <Separator />

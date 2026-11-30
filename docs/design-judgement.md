@@ -79,6 +79,27 @@ the fix that worked. The example is the OJPH pricing page review (Nov 2026).
 - **Fix:** re-export the image with a transparent background. Flag it instead of hiding
   it with CSS.
 
+## 9. Nested fills stay in one color family
+
+- **Spot it:** a small tinted shape (icon circle, chip, badge) sits on a light surface of a
+  different hue at almost the same lightness, e.g. a #F2F6FD blue circle on the #F7F7F7 grey
+  drop area of File upload. It reads as an off color, not as contrast.
+- **Fix:** match the parent's family. On grey use white (plus a hairline border) or a darker
+  grey; on light blue use white or a deeper blue. Tints are only free on white.
+- **Owner's call (Nov 30, 2026):** asked for this as a standing color rule after the File
+  upload icon clash.
+
+---
+
+## 10. Second action is a secondary button; ghost only after that
+
+- **Spot it:** a primary button with a ghost or text-only button next to it, e.g. "Post a job"
+  + a ghost "See how it works" in an empty state. The ghost reads as a loose link, not a choice.
+- **Fix:** the second action is `variant="secondary"` (light-blue fill, blue text). Use
+  `ghost` only when the page already has a secondary button, for a third, quieter action.
+- **Owner's call (Nov 30, 2026):** asked for this on the employer empty states and for every
+  screen from now on.
+
 ---
 
 ## How these reviews were run

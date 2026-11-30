@@ -313,6 +313,16 @@ export function ColorsSection() {
           Use shadcn’s <code>accent</code> token for the brand green — here it
           is the menu hover surface. The green is <code>highlight</code>.
         </Rule>
+        <Rule kind="do">
+          Keep nested fills in the color family of the surface they sit on. On the
+          grey field fill (#F7F7F7) use white or a darker grey; on #F2F6FD use white
+          or a deeper blue. On white, any tint works.
+        </Rule>
+        <Rule kind="dont">
+          Put a light tint of one hue on a light surface of another, e.g. a #F2F6FD
+          icon circle on a #F7F7F7 drop area. Same lightness, different hue reads as
+          a mistake, not as contrast.
+        </Rule>
       </ul>
     </DocSection>
   )

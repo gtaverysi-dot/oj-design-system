@@ -35,7 +35,7 @@ export function WorkerProfileCardSection() {
       id="worker-profile-card"
       eyebrow="Components"
       title="Worker profile card"
-      description="One result in the worker profile search flow. Tinted header band with name, title, and actions; ID Proof score under the avatar; key details, a 2-line description, and top skills."
+      description="One result in the worker profile search flow. White header with name, title, and actions, split from the details by a thin line; ID Proof score under the avatar; key details, a 2-line description, and top skills."
     >
       <Example
         title="Free account — name hidden"
