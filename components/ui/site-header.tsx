@@ -160,11 +160,11 @@ const config: Record<
   },
 }
 
-/** Official OnlineJobs.ph logo (1869×432 PNG, shown 40px tall). */
+/** Official OnlineJobs.ph logo in brand blue #003399 (1544×379 PNG, shown 40px tall). */
 function OjLogo({ src = "/brand/onlinejobs-logo.png" }: { src?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- registry component, framework-agnostic
-    <img src={src} alt="OnlineJobs.ph" width={173} height={40} className="h-10 w-auto" />
+    <img src={src} alt="OnlineJobs.ph" width={163} height={40} className="h-10 w-auto" />
   )
 }
 

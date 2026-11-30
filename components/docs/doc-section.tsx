@@ -49,7 +49,7 @@ export function Example({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       {(title || description) && (
         <div className="flex flex-col gap-1">
           {title && <h3 className="type-h5">{title}</h3>}

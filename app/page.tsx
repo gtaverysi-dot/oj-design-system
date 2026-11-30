@@ -106,17 +106,19 @@ export default function Page() {
     <div className="min-h-svh bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:px-8">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary font-heading text-sm font-semibold text-primary-foreground">
-              OJ
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="type-h6">OnlineJobsPH</span>
-              <span className="type-caption text-muted-foreground">
-                Design System
+          <div className="flex items-center gap-3 md:gap-6">
+            <a href="#top" className="flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary font-heading text-sm font-semibold text-primary-foreground">
+                OJ
               </span>
-            </span>
-          </a>
+              <span className="flex flex-col leading-tight">
+                <span className="type-h6">OnlineJobsPH</span>
+                <span className="type-caption text-muted-foreground">
+                  Design System
+                </span>
+              </span>
+            </a>
+          </div>
           <div className="flex items-center gap-3">
             <Badge variant="highlight" className="hidden sm:inline-flex">
               v0.1
@@ -126,7 +128,7 @@ export default function Page() {
                 <a href="/prototype">Prototype</a>
               </Button>
             )}
-            <Button asChild size="xs" variant="secondary">
+            <Button asChild size="xs" variant="secondary" className="hidden sm:inline-flex">
               <a href="#for-ai">Install</a>
             </Button>
           </div>
@@ -155,21 +157,29 @@ export default function Page() {
           </nav>
         </aside>
 
-        <main id="top" className="flex min-w-0 flex-1 flex-col gap-16 py-10 md:py-14">
+        <main
+          id="top"
+          className="flex min-w-0 flex-1 flex-col gap-16 py-10 md:py-14"
+        >
           <section className="flex flex-col gap-6 rounded-xl bg-secondary p-6 md:p-10">
-            <h1 className="type-display max-w-3xl">
+            <h1 className="max-w-3xl type-display">
               One source of truth for OnlineJobsPH interfaces.
             </h1>
-            <p className="type-body-lg max-w-2xl text-muted-foreground">
-              Tokens, components, and usage rules for designers, developers,
-              and AI agents. Everything on this page is rendered with the real
+            <p className="max-w-2xl type-body-lg text-muted-foreground">
+              Tokens, components, and usage rules for designers, developers, and
+              AI agents. Everything on this page is rendered with the real
               components.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" asChild>
                 <a href="#buttons">Browse components</a>
               </Button>
-              <Button size="lg" variant="outline" className="bg-background" asChild>
+              <Button
+                size="lg"
+                variant="outline"
+                className="bg-background"
+                asChild
+              >
                 <a href="#for-ai">Install in a project</a>
               </Button>
             </div>
@@ -179,15 +189,17 @@ export default function Page() {
             aria-label="Sections"
             className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:hidden"
           >
-            {nav.flatMap((g) => g.items).map((item) => (
-              <a
-                key={item.id}
-                href={navHref(item.id)}
-                className="shrink-0 rounded-full border px-3 py-1.5 type-body-sm whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
+            {nav
+              .flatMap((g) => g.items)
+              .map((item) => (
+                <a
+                  key={item.id}
+                  href={navHref(item.id)}
+                  className="shrink-0 rounded-full border px-3 py-1.5 type-body-sm whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
 
           <ColorsSection />
@@ -245,7 +257,9 @@ export default function Page() {
           <UsageSection />
 
           <footer className="flex flex-col gap-1 border-t pt-8 type-caption text-muted-foreground">
-            <span>OnlineJobsPH Design System · maintained by the product design team</span>
+            <span>
+              OnlineJobsPH Design System · maintained by the product design team
+            </span>
             <span>Source of truth for tokens: app/globals.css</span>
           </footer>
         </main>

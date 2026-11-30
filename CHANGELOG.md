@@ -6,7 +6,16 @@ A summary of every major update to the OnlineJobsPH design system, docs site, re
 
 ---
 
-## Unreleased
+## Nov 30, 2026 — logo in brand blue
+
+### Design system
+- **Logo now in brand blue (#003399).** `public/brand/onlinejobs-logo.png` is replaced with the new logo from Figma, which was the old navy-teal #02446E. `SiteHeader` shows it at 163×40, down from 173×40. Apps that copied the old file should download it again.
+
+### Design files
+- **Site header components in Figma use the new blue logo**, in all 8 variants. Every screen built from them updated too.
+
+### Docs
+- Fixed the docs page scrolling sideways on phones (Tabs and Tooltip examples), and the header's Install button now hides on phones.
 
 ### Docs
 - **Code snippets are hidden by default.** Each example has a small code icon under it; click it to show or hide the snippet (copy button inside). The For AI setup commands stay visible.
